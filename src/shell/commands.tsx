@@ -79,7 +79,7 @@ const PROJECTS: ProjectEntry[] = projectData.projects;
 /** A link to a project's source, or a note that it is private, whichever is true today. */
 function sourceOf(folder: string): ReactNode {
   const project = PROJECTS.find(entry => entry.folder === folder);
-  return project?.url ? <Link href={project.url}>source</Link> : <Dim>(source is private)</Dim>;
+  return project?.url ? <Link href={project.url} of={project.name}>source</Link> : <Dim>(source is private)</Dim>;
 }
 
 /* Skills written by hand. `skills` adds anything new that src/data/stack.json
@@ -554,7 +554,8 @@ export const commands: Command[] = [
             [
               <Dim>Links</Dim>,
               <>
-                <Link href={LINKS.moodforecast}>live demo</Link> · <Link href={`${LINKS.github}/moodforecast_ai`}>source</Link>{' '}
+                <Link href={LINKS.moodforecast} of="MoodForecast AI">live demo</Link> ·{' '}
+                <Link href={`${LINKS.github}/moodforecast_ai`} of="MoodForecast AI">source</Link>{' '}
                 · <Cmd>mood nairobi</Cmd>
               </>,
             ],
@@ -568,7 +569,7 @@ export const commands: Command[] = [
         <Accent>Healing Hive</Accent> — mental-health support for young people in Kenya: therapy and peer
         counselling with vetted professionals, sessions booked around their calendars, private check-ins and
         journaling, and an AI companion whose crisis reply never depends on the AI being up. It began in 2025 as
-        MindConnect, built with a team (<Link href={LINKS.mindconnect}>v1</Link>); in October 2026 I kept building it
+        MindConnect, built with a team (<Link href={LINKS.mindconnect} of="MindConnect">v1</Link>); in October 2026 I kept building it
         on my own as v2: an API tested on every push and a twenty-four-page web app, for clients, professionals,
         institutions, and admins.{' '}
         {sourceOf('healing-hive')} · <Cmd>cat projects/healing-hive/what-changed.md</Cmd>
@@ -578,7 +579,7 @@ export const commands: Command[] = [
         “verified work”). The checks are written rules with no AI, the same for everyone, and nothing pasted is kept.
         A context pack to paste into any chatbot lets a person’s own AI coach them; a connector for Claude and ChatGPT
         is built but not on yet. Each person’s applications stay private, enforced by the database as well as the code;
-        it never applies for anyone or promises a job, and every cost has a hard cap. In early development. <Link href={LINKS.kazihakika}>live</Link> ·{' '}
+        it never applies for anyone or promises a job, and every cost has a hard cap. In early development. <Link href={LINKS.kazihakika} of="Kazi Hakika">live</Link> ·{' '}
         {sourceOf('kazi-hakika')} ·{' '}
         <Cmd>cat projects/kazi-hakika/README.md</Cmd>
         {'\n\n'}

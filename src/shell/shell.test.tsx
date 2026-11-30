@@ -973,12 +973,14 @@ describe('updates', () => {
     const { run } = shell();
     const output = await run('projects');
     // run() strips tags, so a link reads as the bare word and the note keeps its brackets
-    const note = (folder: string) =>
-      projectData.projects.find(project => project.folder === folder)!.url ? 'source (opens in a new tab)' : '(source is private)';
+    const note = (folder: string) => {
+      const project = projectData.projects.find(entry => entry.folder === folder)!;
+      return project.url ? `source, ${project.name} (opens in a new tab)` : '(source is private)';
+    };
     expect(output).toContain(`and admins. ${note('healing-hive')} ·`);
     expect(output).toContain(`private workspace. ${note('murengeti-lab')}\n`);
     expect(output).toContain(
-      `In early development. live (opens in a new tab) · ${note('kazi-hakika')} · cat projects/kazi-hakika/README.md`,
+      `In early development. live, Kazi Hakika (opens in a new tab) · ${note('kazi-hakika')} · cat projects/kazi-hakika/README.md`,
     );
   });
 
@@ -992,6 +994,13 @@ describe('updates', () => {
     const note = (await run('cat projects/kazi-hakika/README.md')).replace(/\s+/g, ' ');
     expect(note).toContain('a connector for Claude and ChatGPT, and Dira, opt-in career check-ins: both built, and switched off for now');
     expect(note).toContain('A connector is built too, and switched off: no app can connect');
+  });
+
+  it('names the project in every projects link, so a list of links tells them apart', async () => {
+    const { markup } = shell();
+    const names = [...(await markup('projects')).matchAll(/<a [^>]*>(.*?)<\/a>/g)].map(match => match[1].replace(/<[^>]+>/g, ''));
+    expect(names.length).toBeGreaterThan(4);
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('follows a project whose source turns public', async () => {

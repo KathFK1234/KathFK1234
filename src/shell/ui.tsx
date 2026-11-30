@@ -13,7 +13,8 @@ export function Cmd({ children, run }: { children: string; run?: string }) {
   );
 }
 
-export function Link({ href, children }: { href: string; children: ReactNode }) {
+/** `of` names what a short link such as "source" belongs to, for screen readers listing links out of their sentence. */
+export function Link({ href, children, of }: { href: string; children: ReactNode; of?: string }) {
   return (
     // An email address or a phone number opens the mail or phone app, not a tab.
     href.startsWith('mailto:') || href.startsWith('tel:') ? (
@@ -24,7 +25,7 @@ export function Link({ href, children }: { href: string; children: ReactNode }) 
       <a className="link" href={href} target="_blank" rel="noreferrer">
         {children}
         {/* Screen readers are told before a new tab takes them away from the terminal. */}
-        <span className="visually-hidden"> (opens in a new tab)</span>
+        <span className="visually-hidden">{of ? `, ${of}` : ''} (opens in a new tab)</span>
       </a>
     )
   );
