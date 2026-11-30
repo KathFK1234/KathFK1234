@@ -310,6 +310,11 @@ describe('commands', () => {
     expect((await run('head -n 1 README.md')).trim().split('\n')).toHaveLength(1);
     expect((await run('tail -2 contact.txt')).trim()).toMatch(/Email is the fastest route/);
     expect(await run('wc contact.txt')).toMatch(/contact\.txt$/);
+    // A count that is not a whole number, or is below zero, reads the usual ten lines
+    for (const bad of ['abc', '-3', '1.5']) {
+      expect(await run(`head -n ${bad} projects/kazi-hakika/README.md`), bad).toBe(await run('head projects/kazi-hakika/README.md'));
+      expect(await run(`tail -n ${bad} projects/kazi-hakika/README.md`), bad).toBe(await run('tail projects/kazi-hakika/README.md'));
+    }
     expect(await run('head -n')).toMatch(/option requires an argument -- n/);
     expect(await run('tail README.md -n')).toMatch(/option requires an argument -- n/);
   });
