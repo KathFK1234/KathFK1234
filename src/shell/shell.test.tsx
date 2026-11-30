@@ -403,6 +403,7 @@ describe('commands', () => {
     vi.stubGlobal('window', { open });
     for (const name of ['kazi-hakika', 'kazihakika', 'Kazi-Hakika', 'kazi hakika']) expect(await run(`open ${name}`), name).toMatch(/opening kazihakika/);
     expect(open).toHaveBeenCalledTimes(4);
+    expect(await run('open github now')).toMatch(/opening github/);
     expect(await run('open healing-hive')).toMatch(/no link or file called.*cat ~\/projects\/healing-hive\/README\.md/s);
     expect(await run('open nothing')).toMatch(/no link or file called.*try open github/s);
     vi.unstubAllGlobals();
@@ -419,6 +420,11 @@ describe('commands', () => {
     expect(await run('kazi')).toContain('open kazihakika');
     expect(await run('healing hive')).toContain('cat ~/projects/healing-hive/README.md');
     expect(await run('chema')).toContain('cat ~/projects/chema-backend/README.md');
+    expect(await run('Kazi_Hakika')).toContain('cat ~/projects/kazi-hakika/README.md');
+    expect(await run('HIRE')).toMatch(/did you mean hire-me or experience/);
+    expect(await run('moodforecast-ai')).toContain('open moodforecast?');
+    // Too short to name a project
+    expect(await run('kaz')).not.toContain('~/projects');
     // Everything offered works, from any folder
     await run('cd notes');
     expect(await run('kazi')).toContain('cat ~/projects/kazi-hakika/README.md');
