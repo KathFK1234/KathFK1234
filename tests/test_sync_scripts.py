@@ -120,6 +120,13 @@ class Checking(Quiet):
 
 
 class ReadingFromGitHub(unittest.TestCase):
+    def test_an_answer_that_is_not_json_keeps_what_was_known(self):
+        page = projects.GitHub(None)
+        answer = SimpleNamespace(status_code=200, json=lambda: json.loads("<html>Back soon</html>"))
+        page.http = SimpleNamespace(get=lambda *_, **__: answer)
+        with self.assertRaises(projects.Unavailable):
+            page.read({"repo": "a/b"})
+
     def test_merge_commits_stay_out_of_the_list(self):
         def commit(message, parents):
             return {"sha": message, "parents": [{}] * parents, "commit": {"message": message, "committer": {"date": "2026-11-27T10:00:00Z"}}}

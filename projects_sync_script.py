@@ -133,6 +133,11 @@ class GitHub:
             raise Missing("HTTP 404")
         if response.status_code != 200:
             raise Unavailable(f"HTTP {response.status_code}")
+        try:
+            response.json()
+        except ValueError as e:
+            # A maintenance page, say, sent with a 200
+            raise Unavailable("the answer was not JSON") from e
         return response
 
     def read(self, project: dict) -> dict:
