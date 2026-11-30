@@ -1,4 +1,4 @@
-# api-tests — small checks for reliable backend behavior
+# api-tests — small checks for reliable backend behaviour
 
 A habit more than a project: before trusting an endpoint, write the smallest test that would fail if it lied.
 

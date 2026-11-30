@@ -1638,7 +1638,7 @@ export const commands: Command[] = [
           <Dim>---------------------</Dim>{'\n'}
           <Rows
             rows={[
-              [<Accent2>OS</Accent2>, 'human-centered software'],
+              [<Accent2>OS</Accent2>, 'human-centred software'],
               [<Accent2>Host</Accent2>, 'build-with-purpose'],
               [<Accent2>Kernel</Accent2>, 'curiosity 3.0'],
               [<Accent2>Uptime</Accent2>, uptimeText(ctx)],
@@ -1701,7 +1701,7 @@ export const commands: Command[] = [
           <>
             <Warn>c9e4d2a</Warn>  build: more curiosity, less noise{'\n'}
             <Warn>b1027aa</Warn>  fix: psychology still matters{'\n'}
-            <Warn>a1980fd</Warn>  feat: became more human-centered{'\n'}
+            <Warn>a1980fd</Warn>  feat: became more human-centred{'\n'}
             <Dim>the real history:</Dim> <Link href={`${LINKS.repo}/commits/main`}>github.com/KathFK1234/KathFK1234</Link>
           </>
         );

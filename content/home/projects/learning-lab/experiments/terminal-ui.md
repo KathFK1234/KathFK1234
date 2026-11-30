@@ -1,4 +1,4 @@
-# terminal-ui — this portfolio and its shell behavior
+# terminal-ui — this portfolio and its shell behaviour
 
 You are inside this experiment right now.
 

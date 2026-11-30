@@ -1,6 +1,6 @@
 # Personality and friendship selection — undergraduate research study
 
-A behavioral research study on personality traits and friendship selection, carried out with a five-person team at Kenyatta University.
+A behavioural research study on personality traits and friendship selection, carried out with a five-person team at Kenyatta University.
 
   my role        coordinated survey collection, led the analysis
   respondents    150+
