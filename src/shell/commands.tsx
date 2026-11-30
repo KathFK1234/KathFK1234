@@ -276,7 +276,21 @@ function readFile(command: string, cwd: string[], target: string): { name: strin
     }
     return <Warn>{command}: {target}: No such file or directory</Warn>;
   }
-  if (node.type === 'dir') return <Warn>{command}: {target}: Is a directory</Warn>;
+  if (node.type === 'dir') {
+    const path = target.replace(/\/+$/, '') || '~';
+    return (
+      <>
+        <Warn>{command}: {target}: Is a directory</Warn>{'\n'}
+        <Dim>try</Dim>{' '}
+        {node.children.has('README.md') ? (
+          <>
+            <Cmd>{`${command} ${path}/README.md`}</Cmd> <Dim>or</Dim>{' '}
+          </>
+        ) : null}
+        <Cmd>{`ls ${path}`}</Cmd>
+      </>
+    );
+  }
   return { name: node.name, text: node.content };
 }
 
@@ -1280,7 +1294,9 @@ export const commands: Command[] = [
     group: 'files',
     completes: Object.keys(LINKS),
     run: (args, ctx) => {
-      const target = (args[0] ?? '').toLowerCase();
+      const asked = (args[0] ?? '').toLowerCase();
+      // `kazi-hakika` and `kazi hakika` are the link kazihakika
+      const target = linkNamed(asked) ?? linkNamed(args.join('')) ?? asked;
       if (Object.hasOwn(LINKS, target)) {
         const url = LINKS[target as keyof typeof LINKS];
         if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener,noreferrer');
@@ -1304,6 +1320,12 @@ export const commands: Command[] = [
       return (
         <>
           <Warn>{args[0] ? `open: no link or file called “${args[0]}”` : 'open: say what to open'}</Warn>{'\n'}
+          {args[0] && projectNamed(args[0]) ? (
+            <>
+              <Dim>the project's notes:</Dim> <Cmd>{lookInto(`~/projects/${projectNamed(args[0])}`)}</Cmd>
+              {'\n'}
+            </>
+          ) : null}
           <Dim>try</Dim>{' '}
           {Object.keys(LINKS).map(name => (
             <Fragment key={name}><Cmd>{`open ${name}`}</Cmd> </Fragment>

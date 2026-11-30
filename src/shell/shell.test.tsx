@@ -385,6 +385,25 @@ describe('commands', () => {
     expect(await run('ABOUT')).toMatch(/Katheu Kilonzo/);
   });
 
+  it('says what to do next when a folder is read as a file, and opens a link however it is hyphenated', async () => {
+    const { run } = shell();
+    expect(await run('cat projects/kazi-hakika')).toMatch(/Is a directory\s*try cat projects\/kazi-hakika\/README\.md or ls projects\/kazi-hakika/);
+    expect(await run('head projects/kazi-hakika/')).toMatch(/try head projects\/kazi-hakika\/README\.md or ls projects\/kazi-hakika/);
+    expect(await run('cat projects')).toMatch(/Is a directory\s*try ls projects/);
+    expect(await run('cat projects')).not.toContain('README');
+    await run('cd projects');
+    expect(await run('cat kazi-hakika')).toContain('cat kazi-hakika/README.md');
+    expect(await run('cat kazi-hakika/README.md')).toContain('Kazi Hakika');
+    await run('cd ~');
+    const open = vi.fn();
+    vi.stubGlobal('window', { open });
+    for (const name of ['kazi-hakika', 'kazihakika', 'Kazi-Hakika', 'kazi hakika']) expect(await run(`open ${name}`), name).toMatch(/opening kazihakika/);
+    expect(open).toHaveBeenCalledTimes(4);
+    expect(await run('open healing-hive')).toMatch(/no link or file called.*cat ~\/projects\/healing-hive\/README\.md/s);
+    expect(await run('open nothing')).toMatch(/no link or file called.*try open github/s);
+    vi.unstubAllGlobals();
+  });
+
   it('points a word for a link, a project or hiring at what answers it, rather than guessing at a typo', async () => {
     const { run } = shell();
     expect(await run('github')).toMatch(/did you mean open github/);
