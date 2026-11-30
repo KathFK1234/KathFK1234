@@ -975,6 +975,10 @@ describe('updates', () => {
     expect(output).toContain('a public “Is this job real?” checker and a shared board of checked roles');
     expect(output).toContain('a connector for Claude and ChatGPT is built but not on yet');
     expect(output).not.toMatch(/\bdira\b/i);
+    // The note names the features that are built and off, and must say so until they are on
+    const note = (await run('cat projects/kazi-hakika/README.md')).replace(/\s+/g, ' ');
+    expect(note).toContain('a connector for Claude and ChatGPT, and Dira, opt-in career check-ins: both built, and switched off for now');
+    expect(note).toContain('A connector is built too, and switched off: no app can connect');
   });
 
   it('follows a project whose source turns public', async () => {
