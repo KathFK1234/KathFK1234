@@ -578,7 +578,7 @@ def main():
     formatted = fetcher.format_languages_for_readme(curated)
     formatted += "\n\n" + fetcher.format_chart_for_readme(curated)
 
-    # Keep the old date unless something actually changed, so a daily run
+    # Keep the old date unless something actually changed, so a run
     # with nothing new produces no diff at all.
     data = fetcher.build_data()
     previous = load_previous_data(args.data)

@@ -5,8 +5,8 @@
 // then that an answer that cannot be drawn leaves the terminal working and that history -c reaches every open tab,
 // that no line of output is over 100 characters wide,
 // then that a line sounding like crisis shows helplines and is not saved, as does one about being hurt or threatened
-// (the GBV and Child lines), that in high-contrast mode the caret
-// the word grep found, the completion Tab has picked and the focus on a command name still show, and that nothing still moves after five seconds. The mood service is answered from fixed data, so no network is needed.
+// (the GBV and Child lines), that in high-contrast mode the caret, the word grep found, the completion Tab has
+// picked and the focus on a command name still show, and that nothing still moves after five seconds. The mood service is answered from fixed data, so no network is needed.
 // Usage: npm run build && npx vite preview --port 4791 & node e2e/check.mjs http://localhost:4791/
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
