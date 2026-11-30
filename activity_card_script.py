@@ -27,7 +27,6 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import requests
 from requests import RequestException
 
 from sync_http import http

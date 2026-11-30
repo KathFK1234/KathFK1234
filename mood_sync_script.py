@@ -38,7 +38,6 @@ import re
 import sys
 from pathlib import Path
 
-import requests
 from requests import RequestException
 
 from sync_http import http

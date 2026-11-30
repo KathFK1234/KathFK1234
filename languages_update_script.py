@@ -41,7 +41,6 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
-import requests
 from requests import RequestException
 
 from sync_http import http
