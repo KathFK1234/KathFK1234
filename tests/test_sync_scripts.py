@@ -235,6 +235,12 @@ class CommitSubjects(unittest.TestCase):
 
     def test_code_keeps_its_characters(self):
         self.assertEqual(projects.cell("use `a<b>` here"), "use `a<b>` here")
+        self.assertEqual(projects.cell("use ``a`[b]`` here"), "use ``a`[b]`` here")
+
+    def test_backticks_that_do_not_pair_are_not_code(self):
+        self.assertEqual(projects.cell("see `` [a](b) ` <i>"), "see `` \\[a\\](b) ` &lt;i&gt;")
+        self.assertEqual(projects.cell("odd ` [a](b)"), "odd ` \\[a\\](b)")
+        self.assertEqual(projects.cell("``"), "``")
 
     def test_the_subject_is_the_first_line(self):
         self.assertEqual(projects.subject("  Title\n\nBody"), "Title")

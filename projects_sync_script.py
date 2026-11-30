@@ -314,10 +314,11 @@ def cell(text: str) -> str:
     so `<`, `>` and `&` are escaped, and so are the marks that would make a link, an image,
     bold, italics or a strikethrough. Those last three stay in an address, which they would break.
     Inside `code` they already show as typed."""
-    parts = re.split(r"(`[^`]+`)", text)
+    # Code ends at a run of as many backticks as opened it
+    parts = [m[0] for m in re.finditer(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|`+|[^`]+", text)]
     escaped = (
         part
-        if part.startswith("`")
+        if part.startswith("`") and part.strip("`")
         else MARKS.sub(lambda m: m[0] if m["address"] else f"\\{m[0]}", part).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         for part in parts
     )
