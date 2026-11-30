@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-11-26",
-      "commits": 103,
+      "updated": "2026-11-27",
+      "commits": 126,
       "recent": [
         {
-          "date": "2026-11-26",
-          "subject": "Show a rejected field's error under that field and focus it"
+          "date": "2026-11-27",
+          "subject": "Fold the board's extra filters so roles show on the first phone screen"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Show validation errors without the raw field key"
+          "date": "2026-11-27",
+          "subject": "Smoke-test the board and the checker after each deploy"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Let password managers save the email as the login"
+          "date": "2026-11-27",
+          "subject": "Load the moderation queue's reports in one query"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Separate stage history from the edit form's buttons"
+          "date": "2026-11-27",
+          "subject": "Run at most 8 job-check lookups at once"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Keep header nav items on one line at 320 px"
+          "date": "2026-11-27",
+          "subject": "Test that every API route keeps its guard"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Give the landing page's board illustration its own class names"
+          "date": "2026-11-27",
+          "subject": "Keep the agency name out of stored check details"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Point signed-out visitors on a not-found page to the home page"
+          "date": "2026-11-27",
+          "subject": "Move focus to a rejected ideal-role answer on the check-in"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Make every control at least a 44 px touch target"
+          "date": "2026-11-27",
+          "subject": "Document the board, checker, moderation and Dira"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Stop the tracker scrolling the whole page sideways on phones"
+          "date": "2026-11-27",
+          "subject": "Check links on internationalised domains instead of crashing"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Update certifi to 2026.11.20"
+          "date": "2026-11-27",
+          "subject": "Add the Dira pages: check-in, timeline, patterns, entries, support (3b)"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Report an unreachable site as one FAIL line in the smoke test"
+          "date": "2026-11-27",
+          "subject": "Remind users when their Dira check-in is due (3b.7)"
         },
         {
-          "date": "2026-11-26",
-          "subject": "Smoke-test the theme script and asset caching"
+          "date": "2026-11-27",
+          "subject": "Add the Dira API: check-ins, entries, patterns and tags (3b.2-3b.6, 3b.9)"
         }
       ]
     },
