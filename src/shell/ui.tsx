@@ -1,5 +1,5 @@
 // Building blocks for command output.
-import { createContext, Fragment, useContext, type ReactNode } from 'react';
+import { Component, createContext, Fragment, useContext, type ReactNode } from 'react';
 
 /** Lets any command name in the output run itself when clicked or tapped. */
 export const RunContext = createContext<(line: string) => void>(() => {});
@@ -49,3 +49,15 @@ export const Accent = ({ children }: { children: ReactNode }) => <span className
 export const Accent2 = ({ children }: { children: ReactNode }) => <span className="accent2">{children}</span>;
 export const Dim = ({ children }: { children: ReactNode }) => <span className="dim">{children}</span>;
 export const Warn = ({ children }: { children: ReactNode }) => <span className="warn">{children}</span>;
+
+/** Around each piece of output: one that cannot be drawn (a service answering in a shape nobody expected) says so in
+    its place, instead of taking the whole terminal down with it. */
+export class Drawn extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <Warn>this answer came in a form the terminal cannot show.</Warn> : this.props.children;
+  }
+}

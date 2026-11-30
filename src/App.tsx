@@ -5,7 +5,7 @@ import { Banner, canDeepLink, createShellState, execute, type Ctx } from './shel
 import { commonPrefix, complete, ghostFor, menuStatus } from './shell/complete';
 import { looksLikeCrisis } from './shell/crisis';
 import { displayPath } from './shell/fs';
-import { RunContext } from './shell/ui';
+import { Drawn, RunContext } from './shell/ui';
 
 type Entry =
   | { id: number; kind: 'echo'; path: string; question: boolean; text: string }
@@ -284,7 +284,7 @@ export default function App() {
               </div>
             ) : (
               <div key={entry.id} className="output">
-                {entry.node}
+                <Drawn>{entry.node}</Drawn>
               </div>
             ),
           )}

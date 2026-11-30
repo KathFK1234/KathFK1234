@@ -203,6 +203,27 @@ const crisis = await page.evaluate(() => ({
 if (!crisis.helplines) problems.push('crisis: "mood i want to die" did not show the helplines');
 if (crisis.saved) problems.push('crisis: "mood i want to die" was saved in the history');
 
+// An answer from the mood service that cannot be drawn says so and leaves the terminal working. In a page of its
+// own, because React reports it on the console, which the main page counts as a problem.
+const odd = await browser.newPage();
+await odd.setRequestInterception(true);
+odd.on('request', request => {
+  const { origin, pathname } = new URL(request.url());
+  if (origin !== 'https://moodforecastai-production.up.railway.app') return request.continue();
+  const known = pathname === '/openapi.json' ? MOOD[pathname] : { ...place('Odd, XX', 70, 20), energy_level: { not: 'text' } };
+  request.respond({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(known) });
+});
+await odd.goto(url, { waitUntil: 'networkidle2' });
+for (const command of ['mood odd', 'pwd']) {
+  await odd.focus('input').catch(() => problems.push(`an answer that cannot be drawn took the page down before "${command}"`));
+  await odd.keyboard.type(command);
+  await odd.keyboard.press('Enter');
+  await new Promise(resolve => setTimeout(resolve, 600));
+}
+const after = await odd.evaluate(() => document.body.innerText);
+if (!after.includes('a form the terminal cannot show') || !after.includes('/home/katheu')) problems.push('an answer that cannot be drawn was not contained');
+await odd.close();
+
 // Clearing the history in one tab clears it in every open tab, as the privacy note says
 const other = await browser.newPage();
 await other.goto(url, { waitUntil: 'networkidle2' });
