@@ -394,6 +394,8 @@ describe('commands', () => {
     expect(await run('cat projects')).toMatch(/Is a directory\s*try ls projects/);
     expect(await run('cat projects')).not.toContain('README');
     await run('cd projects');
+    expect(await run('cat ""')).toMatch(/try ls \.$/m);
+    expect(await run('cat /')).toMatch(/try cat ~\/README\.md or ls ~$/m);
     expect(await run('cat kazi-hakika')).toContain('cat kazi-hakika/README.md');
     expect(await run('cat kazi-hakika/README.md')).toContain('Kazi Hakika');
     await run('cd ~');

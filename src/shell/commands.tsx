@@ -277,7 +277,7 @@ function readFile(command: string, cwd: string[], target: string, again = comman
     return <Warn>{command}: {target}: No such file or directory</Warn>;
   }
   if (node.type === 'dir') {
-    const path = target.replace(/\/+$/, '') || '~';
+    const path = target.replace(/\/+$/, '') || (target ? '~' : '.');
     return (
       <>
         <Warn>{command}: {target}: Is a directory</Warn>{'\n'}
