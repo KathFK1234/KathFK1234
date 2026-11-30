@@ -315,5 +315,68 @@ class Icons(unittest.TestCase):
         self.assertEqual(set(languages.BASE_ICONS.values()), {"AWS", "Linux", "Git", "GitHub"})
 
 
+class ScanningRepositories(Quiet):
+    """What the languages script prints lands in public workflow logs, and a gap in it would shrink the README."""
+
+    def repo(self, **over):
+        return {"name": "diary", "full_name": "me/diary", "private": False, "fork": False, "owner": {"login": "me"}, **over}
+
+    def scan(self, repos, outcome):
+        fetcher = languages.GitHubLanguageFetcher("me")
+        fetcher.fetch_repositories = lambda: repos
+
+        def scan_repository(repo):
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+        fetcher.scan_repository = scan_repository
+        fetcher.fetch_all_languages()
+
+    def failure(self, status):
+        return languages.RequestException("https://api.github.com/repos/me/diary", response=SimpleNamespace(status_code=status))
+
+    def test_a_private_repository_is_never_named(self):
+        self.scan([self.repo(private=True)], ({"Python": 1}, {}))
+        self.assertIn("(private repository)", self.printed.getvalue())
+        self.assertNotIn("diary", self.printed.getvalue())
+
+    def test_a_private_repository_that_fails_is_not_named_either(self):
+        with self.assertRaises(SystemExit) as stopped:
+            self.scan([self.repo(private=True)], self.failure(500))
+        self.assertNotIn("diary", str(stopped.exception.code) + self.printed.getvalue())
+
+    def test_an_empty_repository_is_skipped(self):
+        for status in (404, 409):
+            self.scan([self.repo()], self.failure(status))
+        self.assertIn("diary: empty", self.printed.getvalue())
+
+    def test_any_other_failure_stops_the_run(self):
+        with self.assertRaises(SystemExit):
+            self.scan([self.repo()], self.failure(403))
+
+    def test_forks_and_other_peoples_repositories_are_left_out(self):
+        batch = [self.repo(), self.repo(name="fork", fork=True), self.repo(name="theirs", owner={"login": "them"})]
+        fetcher = languages.GitHubLanguageFetcher("me")
+        fetcher._get = lambda url, **_: SimpleNamespace(json=lambda: batch)
+        self.assertEqual([repo["name"] for repo in fetcher.fetch_repositories()], ["diary"])
+
+    def test_a_file_that_is_gone_is_skipped_and_any_other_failure_is_not(self):
+        fetcher = languages.GitHubLanguageFetcher("me")
+
+        def answer(status):
+            def raise_for_status():
+                if status >= 400:
+                    raise languages.RequestException("failed")
+
+            return lambda *_, **__: SimpleNamespace(status_code=status, text="{}", raise_for_status=raise_for_status)
+
+        repo = self.repo(default_branch="main")
+        with patch.object(languages.http, "get", answer(404)):
+            self.assertIsNone(fetcher.fetch_file(repo, "package.json"))
+        with patch.object(languages.http, "get", answer(500)), self.assertRaises(languages.RequestException):
+            fetcher.fetch_file(repo, "package.json")
+
+
 if __name__ == "__main__":
     unittest.main()
