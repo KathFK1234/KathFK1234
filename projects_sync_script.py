@@ -97,8 +97,14 @@ def day(stamp: str) -> str:
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(timezone.utc).date().isoformat()
 
 
+# Control characters, and the marks that turn the direction of the text around them: in a
+# commit subject they can only make a public page show something other than what was written.
+UNSEEN = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+
+
 def subject(message: str) -> str:
-    return message.strip().splitlines()[0].strip() if message.strip() else ""
+    line = message.strip().splitlines()[0] if message.strip() else ""
+    return UNSEEN.sub("", line).strip()
 
 
 # --- reading from GitHub ---------------------------------------------------
@@ -223,7 +229,7 @@ class Local:
             "updated": day(git(clone, "log", "-n1", "--format=%cI")),
             "commits": int(git(clone, "rev-list", "--count", "HEAD")),
             "recent": [
-                {"date": day(stamp), "subject": text}
+                {"date": day(stamp), "subject": subject(text)}
                 for stamp, text in (line.split("\x1f", 1) for line in log.splitlines())
             ],
         }
@@ -240,7 +246,7 @@ class Local:
         except Unavailable:
             pass
         try:
-            new = git(clone, "log", "--no-merges", "--format=%s", f"{sha}..HEAD").splitlines()
+            new = [subject(line) for line in git(clone, "log", "--no-merges", "--format=%s", f"{sha}..HEAD").splitlines()]
             found.update(new=new, count=len(new))
         except Unavailable:
             found["lost"] = True

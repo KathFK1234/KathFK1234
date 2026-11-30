@@ -216,6 +216,11 @@ class CommitSubjects(unittest.TestCase):
         self.assertEqual(projects.subject("  Title\n\nBody"), "Title")
         self.assertEqual(projects.subject("  "), "")
 
+    def test_the_subject_holds_nothing_unseen_that_changes_how_it_reads(self):
+        self.assertEqual(projects.subject("Add \u202egnp.evil\u202c \x1b[31mred\x07"), "Add gnp.evil [31mred")
+        self.assertEqual(projects.subject("\u202e"), "")
+        self.assertEqual(projects.subject("Zoë’s café, 👍 ok"), "Zoë’s café, 👍 ok")
+
     def test_a_date_is_read_in_utc(self):
         self.assertEqual(projects.day("2026-10-30T23:30:00-03:00"), "2026-10-31")
 
