@@ -403,7 +403,7 @@ describe('commands', () => {
     vi.stubGlobal('window', { open });
     for (const name of ['kazi-hakika', 'kazihakika', 'Kazi-Hakika', 'kazi hakika']) expect(await run(`open ${name}`), name).toMatch(/opening kazihakika/);
     expect(open).toHaveBeenCalledTimes(4);
-    expect(await run('open github now')).toMatch(/opening github/);
+    expect(await run('open git-hub now')).toMatch(/opening github/);
     expect(await run('open healing-hive')).toMatch(/no link or file called.*cat ~\/projects\/healing-hive\/README\.md/s);
     expect(await run('open nothing')).toMatch(/no link or file called.*try open github/s);
     vi.unstubAllGlobals();
