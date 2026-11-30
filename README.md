@@ -347,6 +347,7 @@ Dates and commit lists look after themselves; the paragraphs I wrote about a pro
 python3 projects_sync_script.py --check              # ask GitHub (GITHUB_TOKEN needed for private projects)
 python3 projects_sync_script.py --check --local ..   # ask the clones next to this one
 python3 projects_sync_script.py --mark-reviewed      # after revising the write-ups
+python3 projects_sync_script.py --mark-reviewed kazi-hakika@10289d4   # when the project has moved on since it was read
 ```
 
 To add a project, add a line to `PROJECTS` in the script and a folder for it under `content/home/projects/`.

@@ -53,6 +53,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 # Add a project here and it is picked up everywhere.
 #   folder   its folder under content/home/projects
@@ -150,6 +151,11 @@ class GitHub:
             ][:RECENT],
         }
 
+    def commit(self, project: dict, ref: str) -> dict:
+        """One commit, as a mark."""
+        found = self.get(f"/repos/{project['repo']}/commits/{quote(ref, safe='')}").json()
+        return {"head": found["sha"], "updated": day(found["commit"]["committer"]["date"])}
+
     def since(self, project: dict, sha: str) -> dict:
         """What has been pushed since the commit a write-up was revised at."""
         repo = project["repo"]
@@ -219,6 +225,10 @@ class Local:
                 for stamp, text in (line.split("\x1f", 1) for line in log.splitlines())
             ],
         }
+
+    def commit(self, project: dict, ref: str) -> dict:
+        sha = git(self.clone(project), "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}")
+        return {"head": sha, "updated": day(git(self.clone(project), "log", "-n1", "--format=%cI", sha))}
 
     def since(self, project: dict, sha: str) -> dict:
         clone = self.clone(project)
@@ -387,7 +397,12 @@ def check(reader, reviewed: dict, quiet: bool) -> None:
         print("Every project write-up is up to date with its repository.")
 
 
-def mark_reviewed(reader, reviewed: dict, folders: list[str]) -> None:
+def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
+    # folder, or folder@commit: a project can gain commits between reading it and marking it
+    wanted = dict(mark.partition("@")[::2] for mark in marks)
+    folders = list(wanted)
+    if any(mark.endswith("@") for mark in marks):
+        sys.exit("Error: say which commit after the @. Nothing was marked.")
     unknown = sorted(set(folders) - {project["folder"] for project in PROJECTS})
     if unknown:
         # A slip here would otherwise look like success, with the mark left where it was
@@ -397,7 +412,8 @@ def mark_reviewed(reader, reviewed: dict, folders: list[str]) -> None:
         if folders and project["folder"] not in folders:
             continue
         try:
-            read = reader.read(project)
+            at = wanted.get(project["folder"])
+            read = reader.commit(project, at) if at else reader.read(project)
         except Unavailable as e:
             print(f"Warning: {project['name']} left as it was ({e})")
             left.append(project["name"])
@@ -422,8 +438,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Say which write-ups are behind their repository")
     parser.add_argument("--quiet", action="store_true", help="With --check, say nothing when nothing is behind")
     parser.add_argument(
-        "--mark-reviewed", nargs="*", metavar="FOLDER", default=None,
-        help="Record that the write-ups (all, or the folders named) are up to date",
+        "--mark-reviewed", nargs="*", metavar="FOLDER[@COMMIT]", default=None,
+        help="Record that the write-ups (all, or the folders named) are up to date, with the newest commit or the one named",
     )
     parser.add_argument("--dry-run", action="store_true", help="Show what would be written without modifying files")
     args = parser.parse_args()

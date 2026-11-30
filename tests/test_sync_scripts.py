@@ -61,6 +61,38 @@ class MarkReviewed(Quiet):
         self.assertEqual(written["mindconnect"]["sha"], "new")
 
 
+    def test_a_named_commit_is_marked_even_when_the_project_has_moved_past_it(self):
+        class Reader:
+            def read(self, project):
+                return {"head": "newest, never read", "updated": "2026-11-30"}
+
+            def commit(self, project, ref):
+                return {"head": f"{ref}-in-full", "updated": "2026-11-27"}
+
+        reviewed = {"kazi-hakika": {"sha": "old", "date": "2026-11-01"}}
+        with tempfile.TemporaryDirectory() as folder, patch.object(projects, "REVIEWED", f"{folder}/reviewed.json"):
+            projects.mark_reviewed(Reader(), reviewed, ["kazi-hakika@e0b4ccb"])
+        self.assertEqual(reviewed["kazi-hakika"], {"sha": "e0b4ccb-in-full", "date": "2026-11-27"})
+
+    def test_a_missing_commit_after_the_at_sign_marks_nothing(self):
+        reviewed = {"kazi-hakika": {"sha": "old", "date": "2026-11-01"}}
+        with self.assertRaises(SystemExit):
+            projects.mark_reviewed(None, reviewed, ["kazi-hakika@"])
+        self.assertEqual(reviewed["kazi-hakika"]["sha"], "old")
+
+    def test_github_is_asked_for_exactly_the_commit_named(self):
+        reader = projects.GitHub.__new__(projects.GitHub)
+        asked = []
+
+        def get(path, **_):
+            asked.append(path)
+            return SimpleNamespace(json=lambda: {"sha": "abc", "commit": {"committer": {"date": "2026-11-27T10:00:00Z"}}})
+
+        reader.get = get
+        self.assertEqual(reader.commit({"repo": "a/b"}, "x/../y?z"), {"head": "abc", "updated": "2026-11-27"})
+        self.assertEqual(asked, ["/repos/a/b/commits/x%2F..%2Fy%3Fz"])
+
+
 class ComparingWithTheMark(unittest.TestCase):
     PROJECT = {"repo": "a/b", "folder": "b"}
 
