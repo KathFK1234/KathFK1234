@@ -965,6 +965,13 @@ describe('updates', () => {
     );
   });
 
+  it('describes Kazi Hakika by what is live, and not by what is switched off', async () => {
+    const { run } = shell();
+    const output = (await run('projects')).replace(/\s+/g, ' ');
+    expect(output).toContain('a public “Is this job real?” checker and a shared board of checked roles');
+    expect(output).not.toMatch(/\bdira\b/i);
+  });
+
   it('follows a project whose source turns public', async () => {
     vi.resetModules();
     vi.doMock('../data/projects.json', async importOriginal => {
