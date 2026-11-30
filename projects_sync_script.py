@@ -35,6 +35,8 @@ at (projects_reviewed.json) and can say what has changed since:
     python3 projects_sync_script.py --check --local ..       # ask the clones next to this one,
                                                              # including work not pushed yet
     python3 projects_sync_script.py --mark-reviewed          # after revising the write-ups
+    python3 projects_sync_script.py --mark-reviewed kazi-hakika@10289d4
+                                                             # the same, up to the commit that was read
 
 Usage:
     python3 projects_sync_script.py --dry-run
