@@ -11,6 +11,7 @@ It is live and in early development. The private tracker, the checker and the bo
   board        roles other job seekers found, each run through the same checks, to save to your tracker in one tap
   reminders    one email a morning with the deadlines in the next three days, if you ask for it
   your data    export everything as JSON, or delete your account for good
+  not on yet   Dira, opt-in career check-ins: built, and switched off for now
   coming later a connector so your own AI assistant can help with your applications
 
 Visitors who are not signed in get a landing page that says what it is. The app comes in light and dark, with its font served by the app itself, so a visit makes no request to a font service. Buttons, menu links and text fields are at least 44 pixels tall for a finger, nothing scrolls sideways on a 320-pixel phone, and a field the server refuses shows its error underneath and takes the focus, without the raw field name. Password managers can save the email as the login.
