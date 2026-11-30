@@ -385,6 +385,26 @@ describe('commands', () => {
     expect(await run('ABOUT')).toMatch(/Katheu Kilonzo/);
   });
 
+  it('points a word for a link, a project or hiring at what answers it, rather than guessing at a typo', async () => {
+    const { run } = shell();
+    expect(await run('github')).toMatch(/did you mean open github/);
+    expect(await run('email')).toMatch(/did you mean open email/);
+    for (const word of ['hire', 'hiring', 'job', 'jobs', 'work']) expect(await run(word), word).toMatch(/did you mean hire-me or experience/);
+    for (const word of ['kazi', 'kazi hakika', 'Kazi-Hakika', 'kazihakika']) {
+      expect(await run(word), word).toContain('cat ~/projects/kazi-hakika/README.md');
+    }
+    expect(await run('kazi')).toContain('open kazihakika');
+    expect(await run('healing hive')).toContain('cat ~/projects/healing-hive/README.md');
+    expect(await run('chema')).toContain('cat ~/projects/chema-backend/README.md');
+    // Everything offered works, from any folder
+    await run('cd notes');
+    expect(await run('kazi')).toContain('cat ~/projects/kazi-hakika/README.md');
+    expect(await run('cat ~/projects/kazi-hakika/README.md')).toContain('Kazi Hakika');
+    // Other words are answered as before
+    expect(await run('abuot')).toMatch(/did you mean about/);
+    for (const word of ['constructor', '__proto__', 'zzzz']) expect(await run(word)).not.toMatch(/did you mean/);
+  });
+
   it('suggests a close match for typos and documents every command', async () => {
     const { run } = shell();
     expect(await run('abuot')).toMatch(/did you mean about/);

@@ -1933,7 +1933,47 @@ function closestCommand(name: string): string | undefined {
   return near ? closest.candidate : undefined;
 }
 
+const HIRING_WORDS = new Set(['hire', 'hiring', 'recruit', 'recruiter', 'job', 'jobs', 'work', 'career']);
+const squeezed = (name: string) => name.toLowerCase().replace(/[-_]/g, '');
+
+/** The project folder a word names, from its start: `kazi`, `kazihakika` and `kazi-hakika` all do. */
+function projectNamed(word: string): string | undefined {
+  const wanted = squeezed(word);
+  const projects = getNode(['projects']);
+  if (wanted.length < 4 || projects?.type !== 'dir') return undefined;
+  return listDir(projects).find(node => node.type === 'dir' && squeezed(node.name).startsWith(wanted))?.name;
+}
+
+/** The link a word names, however it is hyphenated. */
+function linkNamed(word: string): string | undefined {
+  return Object.keys(LINKS).find(name => name === squeezed(word));
+}
+
+/** What answers a word that is not a command but names a link, a project or a reason to be here. */
+function commandsFor(word: string): string[] {
+  if (HIRING_WORDS.has(word.toLowerCase())) return ['hire-me', 'experience'];
+  const project = projectNamed(word);
+  const link = linkNamed(word) ?? (project && Object.keys(LINKS).find(name => squeezed(project).startsWith(name)));
+  return [...(project ? [`cat ~/projects/${project}/README.md`] : []), ...(link ? [`open ${link}`] : [])];
+}
+
 function unknownCommand(name: string): ReactNode {
+  const answers = commandsFor(name);
+  if (answers.length) {
+    return (
+      <>
+        <Warn>ksh: command not found: {name}</Warn>{'\n'}
+        <Dim>did you mean</Dim>{' '}
+        {answers.map((answer, index) => (
+          <Fragment key={answer}>
+            {index ? <Dim> or </Dim> : null}
+            <Cmd>{answer}</Cmd>
+          </Fragment>
+        ))}
+        <Dim>?</Dim>
+      </>
+    );
+  }
   const closest = closestCommand(name);
   const hints = [
     'this interface rewards curiosity more than precision.',
