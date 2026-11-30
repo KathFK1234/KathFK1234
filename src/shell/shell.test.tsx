@@ -412,7 +412,7 @@ describe('commands', () => {
     const { run } = shell();
     expect(await run('github')).toMatch(/did you mean open github/);
     expect(await run('email')).toMatch(/did you mean open email/);
-    for (const word of ['hire', 'hiring', 'job', 'jobs', 'work']) expect(await run(word), word).toMatch(/did you mean hire-me or experience/);
+    for (const word of ['hire', 'hiring', 'recruiting', 'job', 'jobs', 'work', 'career', 'careers']) expect(await run(word), word).toMatch(/did you mean hire-me or experience/);
     for (const word of ['kazi', 'kazi hakika', 'Kazi-Hakika', 'kazihakika']) {
       expect(await run(word), word).toContain('cat ~/projects/kazi-hakika/README.md');
     }

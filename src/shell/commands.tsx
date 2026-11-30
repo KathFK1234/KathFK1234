@@ -1955,7 +1955,7 @@ function closestCommand(name: string): string | undefined {
   return near ? closest.candidate : undefined;
 }
 
-const HIRING_WORDS = new Set(['hire', 'hiring', 'recruit', 'recruiter', 'job', 'jobs', 'work', 'career']);
+const HIRING_WORDS = new Set(['hire', 'hiring', 'recruit', 'recruiter', 'recruiting', 'job', 'jobs', 'work', 'career', 'careers']);
 const squeezed = (name: string) => name.toLowerCase().replace(/[-_]/g, '');
 
 /** The project folder a word names, from its start: `kazi`, `kazihakika` and `kazi-hakika` all do. */
