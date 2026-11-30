@@ -337,6 +337,10 @@ describe('commands', () => {
     expect(await run('ls | wc')).toMatch(/pipes, redirects and chains.*ls/s);
     expect(await run('ls; pwd')).toMatch(/one command at a time/);
     expect(await run('cat README.md > x')).toMatch(/pipes, redirects/);
+    // A line that starts with the operator has no command to offer; help is offered, never an empty button.
+    for (const line of [';', '|', '&& ls', '> x']) {
+      expect(await run(line), line).toMatch(/pipes, redirects.*start with help/s);
+    }
     // Suggestions only when most of the word matched.
     expect(await run(';x')).not.toMatch(/did you mean/);
     expect(await run('!!')).not.toMatch(/did you mean/);

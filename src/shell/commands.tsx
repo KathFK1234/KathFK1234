@@ -2038,11 +2038,13 @@ export async function execute(line: string, ctx: Ctx): Promise<void> {
   const expanded = SHORTCUTS[trimmed.toLowerCase()] ?? trimmed;
   const [name, ...args] = tokenize(expanded);
   if ([name, ...args].some(word => SHELL_OPERATORS.has(word)) || /;$/.test(name)) {
+    // A line that starts with an operator names no command to start with.
+    const start = SHELL_OPERATORS.has(name) ? '' : name.replace(/;$/, '');
     ctx.print(
       <>
         <Warn>ksh: pipes, redirects and chains are not wired up in this universe.</Warn>{'\n'}
         <Dim>one command at a time. it is more mindful that way. start with</Dim>{' '}
-        <Cmd>{name.replace(/;$/, '')}</Cmd>
+        <Cmd>{start || 'help'}</Cmd>
       </>,
     );
     return;
