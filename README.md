@@ -208,7 +208,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Kazi Hakika | 2026-11-30 | Test that only passed checks are listed as passed |
+| Kazi Hakika | 2026-11-30 | Wait for the title in the landing page test |
 | Healing Hive | 2026-11-26 | Test that the Railway settings file keeps every deploy setting the API needs |
 | MoodForecast AI | 2026-11-26 | Give the Railway CLI version that .railway/railway.ts needs |
 | Murengeti Lab System | 2026-11-26 | Say in the README how to go back after a Railway settings change that breaks a deploy |

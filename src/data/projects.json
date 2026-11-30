@@ -188,55 +188,55 @@
       "team": false,
       "started": "2026-11-20",
       "updated": "2026-11-30",
-      "commits": 181,
+      "commits": 211,
       "recent": [
         {
           "date": "2026-11-30",
-          "subject": "Test that only passed checks are listed as passed"
+          "subject": "Wait for the title in the landing page test"
         },
         {
           "date": "2026-11-30",
-          "subject": "Keep unconfirmed accounts that were used in any way"
+          "subject": "Start the consent page afresh for each request"
         },
         {
           "date": "2026-11-30",
-          "subject": "Send password-reset emails after answering"
+          "subject": "Keep Dira's older entries when one is added"
         },
         {
           "date": "2026-11-30",
-          "subject": "Show every Dira entry, 100 at a time"
+          "subject": "Say in the preview too that there is more"
         },
         {
           "date": "2026-11-30",
-          "subject": "Count deleted posts towards 5 a day"
+          "subject": "Sign out with the session's current token"
         },
         {
           "date": "2026-11-30",
-          "subject": "Answer invalid_grant when an exchange's app or account has gone"
+          "subject": "Show nobody signed in once an account is deleted"
         },
         {
           "date": "2026-11-30",
-          "subject": "Ignore a trailing slash in MCP_ALLOWED_ORIGINS"
+          "subject": "Read invisible characters as nothing and as a space"
         },
         {
           "date": "2026-11-30",
-          "subject": "Say in the reset email that apps are disconnected"
+          "subject": "Read licence numbers and expiry dates as they are"
         },
         {
           "date": "2026-11-30",
-          "subject": "Send only the checks that say something in board searches"
+          "subject": "Say which permission a refused tool needs"
         },
         {
           "date": "2026-11-30",
-          "subject": "Show every post under My posts"
+          "subject": "Ask for the permissions held as well as the missing ones"
         },
         {
           "date": "2026-11-30",
-          "subject": "Keep day-long limits when the rate limiter fills up"
+          "subject": "Start the write permissions unticked"
         },
         {
           "date": "2026-11-30",
-          "subject": "Count an IPv6 /64 as one address in every rate limit"
+          "subject": "Keep Dira's older entries and comparison"
         }
       ]
     },
