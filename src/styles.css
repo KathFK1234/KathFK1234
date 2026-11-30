@@ -209,6 +209,8 @@ body {
 
 .output {
   margin: 2px 0 14px;
+  /* On a wide screen a full-width line is too long to find the next one from */
+  max-width: 100ch;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   animation: appear 0.16s ease-out;

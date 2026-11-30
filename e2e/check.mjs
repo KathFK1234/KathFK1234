@@ -91,6 +91,16 @@ const look = async label => {
     const terminal = document.querySelector('.terminal');
     return terminal.scrollWidth - terminal.clientWidth;
   });
+  // Lines of output stay readable on a wide screen: 100 characters at most
+  const widest = await page.evaluate(() => {
+    const ruler = document.createElement('span');
+    ruler.style.cssText = 'position:absolute;width:100ch';
+    document.querySelector('.terminal').append(ruler);
+    const limit = ruler.getBoundingClientRect().width;
+    ruler.remove();
+    return Math.max(...[...document.querySelectorAll('.output')].map(node => node.getBoundingClientRect().width)) - limit;
+  });
+  if (widest > 1) problems.push(`${label}: output is ${Math.round(widest)}px wider than 100 characters`);
   if (cut > 0) problems.push(`${label}: ${cut}px cut off at the terminal's right edge`);
   // A half-typed command, so the grey suggestion after it is measured too; Ctrl+U clears it again
   await page.focus('input');
