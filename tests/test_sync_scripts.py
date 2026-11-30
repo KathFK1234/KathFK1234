@@ -241,6 +241,9 @@ class CommitSubjects(unittest.TestCase):
         self.assertEqual(projects.cell("see `` [a](b) ` <i>"), "see `` \\[a\\](b) ` &lt;i&gt;")
         self.assertEqual(projects.cell("odd ` [a](b)"), "odd ` \\[a\\](b)")
         self.assertEqual(projects.cell("``"), "``")
+        # A longer run neither ends a shorter one nor holds its end
+        self.assertEqual(projects.cell("`a`` [b](c)"), "`a`` \\[b\\](c)")
+        self.assertEqual(projects.cell("`[a]``b` [c]"), "`[a]``b` \\[c\\]")
 
     def test_the_subject_is_the_first_line(self):
         self.assertEqual(projects.subject("  Title\n\nBody"), "Title")
