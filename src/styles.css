@@ -407,6 +407,13 @@ body {
     color: CanvasText;
     outline-color: CanvasText;
   }
+  /* The same for what a colour alone marks out: the word grep found, and the completion Tab has picked */
+  .match,
+  .tab-menu button.active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 
 /* Receives the keystrokes; the visible text is the mirror beside it. */

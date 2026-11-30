@@ -268,6 +268,18 @@ const forced = await page.evaluate(() => {
 if (!forced.caret) problems.push(`high contrast: the caret is the colour of the page (${forced.colours})`);
 if (!forced.ring) problems.push('high contrast: a focused command name shows no focus ring');
 
+await page.goto(`${url}?cmd=${encodeURIComponent('grep friction')}`, { waitUntil: 'networkidle2' });
+await page.focus('input');
+await page.keyboard.type('c');
+await page.keyboard.press('Tab');
+await page.keyboard.press('Tab');
+const marked = await page.evaluate(() => {
+  const paint = selector => getComputedStyle(document.querySelector(selector)).backgroundColor;
+  return { match: paint('.match') !== paint('body'), picked: paint('.tab-menu .active') !== paint('.tab-menu button:not(.active)') };
+});
+if (!marked.match) problems.push('high contrast: the word grep found looks like the text around it');
+if (!marked.picked) problems.push('high contrast: the completion Tab has picked looks like the others');
+
 // Nothing blinks or pulses for more than five seconds on its own (WCAG 2.2.2)
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
 await page.goto(url, { waitUntil: 'networkidle2' });
