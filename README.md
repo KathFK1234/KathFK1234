@@ -187,7 +187,7 @@ Built at Chakula (now Nawiri) · source is private
 
 ### Kazi Hakika
 
-A free job-application tracker with a board of verified roles, built first for tech job seekers in Kenya; *kazi hakika* is Kiswahili for "verified work". Each person's applications stay private, enforced by the database as well as the code. It never applies for anyone or promises a job, and every cost has a hard cap. In early development.
+A free job-application tracker, a public "Is this job real?" checker and a shared board of checked roles, built first for tech job seekers in Kenya; *kazi hakika* is Kiswahili for "verified work". The checks are written rules with no AI, the same for everyone, and nothing pasted is kept. Each person's applications stay private, enforced by the database as well as the code. It never applies for anyone or promises a job, and every cost has a hard cap. In early development.
 
 `Python` `FastAPI` `PostgreSQL` `React` `TypeScript` `Railway`
 
