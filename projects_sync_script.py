@@ -305,15 +305,20 @@ def format_changelog(entry: dict) -> str:
     return "\n".join(lines)
 
 
+# What Markdown would act on in a commit subject. An underscore inside a word does nothing.
+MARKS = re.compile(r"[\\\[\]!]|(?P<address>https?://[^\s\\\[\]!]+)|[*~]|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])")
+
+
 def cell(text: str) -> str:
     """A commit subject as a table cell. GitHub strips anything shaped like an HTML tag,
-    so `<`, `>` and `&` are escaped, and so are the marks that would make a link or an image.
+    so `<`, `>` and `&` are escaped, and so are the marks that would make a link, an image,
+    bold, italics or a strikethrough. Those last three stay in an address, which they would break.
     Inside `code` they already show as typed."""
     parts = re.split(r"(`[^`]+`)", text)
     escaped = (
         part
         if part.startswith("`")
-        else re.sub(r"[\\\[\]!]", r"\\\g<0>", part).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        else MARKS.sub(lambda m: m[0] if m["address"] else f"\\{m[0]}", part).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         for part in parts
     )
     return "".join(escaped).replace("|", "\\|")

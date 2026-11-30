@@ -225,6 +225,14 @@ class CommitSubjects(unittest.TestCase):
         self.assertEqual(projects.cell("\\[here](x)"), "\\\\\\[here\\](x)")
         self.assertEqual(projects.cell("Stop! `a[0]!`"), "Stop\\! `a[0]!`")
 
+    def test_bold_italics_and_strikethrough_are_shown_as_typed(self):
+        self.assertEqual(projects.cell("Add __init__ to x"), "Add \\_\\_init\\_\\_ to x")
+        self.assertEqual(projects.cell("Take *args* and ~~no~~"), "Take \\*args\\* and \\~\\~no\\~\\~")
+        self.assertEqual(projects.cell("rename snake_case_name"), "rename snake_case_name")
+        # An address must still lead where it did, and cannot hide a link
+        self.assertEqual(projects.cell("see https://x.example/_a_*"), "see https://x.example/_a_*")
+        self.assertEqual(projects.cell("https://x.example/[a](b)"), "https://x.example/\\[a\\](b)")
+
     def test_code_keeps_its_characters(self):
         self.assertEqual(projects.cell("use `a<b>` here"), "use `a<b>` here")
 
