@@ -203,6 +203,19 @@ const crisis = await page.evaluate(() => ({
 if (!crisis.helplines) problems.push('crisis: "mood i want to die" did not show the helplines');
 if (crisis.saved) problems.push('crisis: "mood i want to die" was saved in the history');
 
+// Clearing the history in one tab clears it in every open tab, as the privacy note says
+const other = await browser.newPage();
+await other.goto(url, { waitUntil: 'networkidle2' });
+await other.focus('input');
+await other.keyboard.type('history -c');
+await other.keyboard.press('Enter');
+await new Promise(resolve => setTimeout(resolve, 300));
+await other.close();
+await page.bringToFront();
+await run('pwd');
+const kept = await page.evaluate(() => localStorage.getItem('katheu:history'));
+if (kept !== '["pwd"]') problems.push(`history: cleared in another tab, this one still saved ${kept?.slice(0, 80)}`);
+
 // Someone hurt or threatened by another person gets the violence lines, and the line is not saved either
 await page.focus('input');
 await page.keyboard.type('mood my husband beats me');

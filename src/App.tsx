@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { applyPrefs, loadHistory, loadPrefs, saveHistory, savePrefs, type Prefs } from './prefs';
+import { applyPrefs, loadHistory, loadPrefs, onHistoryChange, saveHistory, savePrefs, type Prefs } from './prefs';
 import { Prompt, Ps1 } from './Prompt';
 import { Banner, canDeepLink, createShellState, execute, type Ctx } from './shell/commands';
 import { commonPrefix, complete, ghostFor, menuStatus } from './shell/complete';
@@ -40,6 +40,15 @@ export default function App() {
   const lastEcho = useRef<HTMLDivElement>(null);
 
   useEffect(() => applyPrefs(prefs), [prefs]);
+
+  useEffect(
+    () =>
+      onHistoryChange(() => {
+        shell.history.splice(0, shell.history.length, ...loadHistory());
+        historyIndex.current = null;
+      }),
+    [shell],
+  );
 
   // autoFocus can land before the focus listener is attached, so sync once on mount.
   useEffect(() => {

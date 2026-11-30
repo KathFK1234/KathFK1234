@@ -78,3 +78,12 @@ export function loadHistory(): string[] {
 export function saveHistory(history: string[]): void {
   write(HISTORY_KEY, history.slice(-HISTORY_LIMIT));
 }
+
+/** Runs when another tab changes the history (or clears the site's storage), so `history -c` there is not undone from here. */
+export function onHistoryChange(changed: () => void): () => void {
+  const listen = (event: StorageEvent) => {
+    if (event.key === HISTORY_KEY || event.key === null) changed();
+  };
+  window.addEventListener('storage', listen);
+  return () => window.removeEventListener('storage', listen);
+}
