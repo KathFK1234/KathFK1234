@@ -318,7 +318,7 @@ def cell(text: str) -> str:
     parts = [m[0] for m in re.finditer(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|`+|[^`]+", text)]
     escaped = (
         part
-        if part.startswith("`") and part.strip("`")
+        if part.startswith("`")
         else MARKS.sub(lambda m: m[0] if m["address"] else f"\\{m[0]}", part).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         for part in parts
     )
