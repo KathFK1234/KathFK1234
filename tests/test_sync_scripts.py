@@ -93,6 +93,46 @@ class MarkReviewed(Quiet):
         self.assertEqual(asked, ["/repos/a/b/commits/x%2F..%2Fy%3Fz"])
 
 
+    def test_naming_one_project_leaves_the_others_marks_alone(self):
+        reader = SimpleNamespace(read=lambda project: {"head": "new", "updated": "2026-11-30"})
+        reviewed = {"healing-hive": {"sha": "old", "date": "2026-10-01"}}
+        with tempfile.TemporaryDirectory() as folder, patch.object(projects, "REVIEWED", f"{folder}/reviewed.json"):
+            projects.mark_reviewed(reader, reviewed, ["kazi-hakika"])
+        self.assertEqual(reviewed["healing-hive"]["sha"], "old")
+        self.assertEqual(reviewed["kazi-hakika"]["sha"], "new")
+
+
+class Checking(Quiet):
+    def check(self, error, quiet):
+        def since(project, sha):
+            raise error
+
+        reviewed = {project["folder"]: {"sha": "x", "date": "2026-11-01"} for project in projects.PROJECTS}
+        projects.check(SimpleNamespace(since=since), reviewed, quiet)
+        return self.printed.getvalue()
+
+    def test_a_project_that_could_not_be_read_is_said_even_when_quiet(self):
+        self.assertIn("Could not check", self.check(projects.Unavailable("HTTP 504"), True))
+
+    def test_a_project_not_cloned_here_is_only_said_when_asked_in_full(self):
+        self.assertEqual(self.check(projects.NoClone("no clone found"), True), "")
+        self.assertIn("no clone found", self.check(projects.NoClone("no clone found"), False))
+
+
+class ReadingFromGitHub(unittest.TestCase):
+    def test_merge_commits_stay_out_of_the_list(self):
+        def commit(message, parents):
+            return {"sha": message, "parents": [{}] * parents, "commit": {"message": message, "committer": {"date": "2026-11-27T10:00:00Z"}}}
+
+        commits = [commit("Merge branch", 2), commit("Real work", 1)]
+        reader = projects.GitHub.__new__(projects.GitHub)
+        reader.get = lambda path, **_: SimpleNamespace(
+            headers={}, json=lambda: commits if "/commits" in path else {"private": False, "html_url": "https://github.com/a/b"})
+        read = reader.read({"repo": "a/b"})
+        self.assertEqual([entry["subject"] for entry in read["recent"]], ["Real work"])
+        self.assertEqual(read["head"], "Merge branch")
+
+
 class ComparingWithTheMark(unittest.TestCase):
     PROJECT = {"repo": "a/b", "folder": "b"}
 
