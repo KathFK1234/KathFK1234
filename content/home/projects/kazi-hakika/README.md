@@ -19,17 +19,17 @@ Visitors who are not signed in get a landing page that says what it is. The app 
 
 The checker runs nine rules, written by hand, with no AI. Five are about the link: whether there is one, where it goes (a hiring site or the company's own website, or a short link, a chat, an online form or a bare number address), whether it matches the company named, how long ago the website was registered, and whether it opens. Four are about the ad's words: asking for money, in English or Kiswahili, M-Pesa tills and paybills included; a personal email address; a phone or WhatsApp number as the only contact; and jobs abroad through an agency that is not on the National Employment Authority's licensed list. Until that list is loaded, the answer for an agency is "unknown", with the address to check it yourself.
 
-A request for money flags the ad as a likely scam. "Verified" needs every rule to pass, anything in between is "unverified", and a rule that could not be answered says so. Nobody is turned away when the website lookups reach their limit: the other rules still run. Nothing pasted is stored; only a website's domain and when it was registered are kept for a while, so the next check is quick.
+A request for money, or an agency missing from the licensed list, flags the ad as a likely scam. "Verified" needs every rule to pass, anything in between is "unverified", and a rule that could not be answered says so. Nobody is turned away when the website lookups reach their limit: the other rules still run. Nothing pasted is stored; only a website's domain and when it was registered are kept for a while, so the next check is quick.
 
 Checking a link means the server opens an address a stranger typed, so it is careful about where it goes. Every address is resolved first, redirects too, and refused unless it is public; the request then goes to exactly the address that was checked, with a five-second limit and at most three redirects, and the page itself is never read.
 
 ## The board
 
-Anyone can read it, and filter by words, place, deadline, remote or verified only. A role shared there goes through the checker first, and the ad's text and the agency's name are used for the checks and not kept. A flagged role never appears, and no moderator can overrule the rules. New people's posts wait for a moderator until the account is a week old and has two approved. Anyone with a confirmed email can report a role, and three reports take it off the board until a moderator has looked. Once a day links are tried again and labels updated, and a role leaves the board after its deadline, or after 60 days if it has none.
+Anyone can read it, and filter by words, place, deadline, remote or verified only. A role shared there goes through the checker first, and the ad's text and the agency's name are used for the checks and not kept. A post shows the handle its poster chose, never an email. A flagged role never appears, and no moderator can overrule the rules. New people's posts wait for a moderator until the account is a week old and has two approved. Anyone with a confirmed email can report a role, and three reports take it off the board until a moderator has looked. Once a day links are tried again and labels updated, and a role leaves the board after its deadline, or after 60 days if it has none.
 
 ## The rules it keeps
 
-The AI coaches; it never applies: nothing here submits an application or emails an employer. It holds tracker data only, with no CVs, no phone numbers and no AI model running on its side. Everything is private by default, checking a role is rule-based so everyone gets the same answer, and everything works without AI. It is free to use, cheap to run, and has a hard cap on every cost.
+The AI coaches; it never applies: nothing here submits an application or emails an employer. It holds what you track and the roles you share, with no CVs, no phone numbers and no AI model running on its side. Everything is private by default, checking a role is rule-based so everyone gets the same answer, and everything works without AI. It is free to use, cheap to run, and has a hard cap on every cost.
 
 ## Privacy
 
