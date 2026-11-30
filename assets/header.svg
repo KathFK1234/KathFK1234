@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="Terminal window: whoami answers Katheu Kilonzo, software engineer, backend and AI systems, psychology graduate">
   <style>
     text { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 15px; fill: #d8e3e0; }
-    .dim { fill: #6f8280; }
+    .dim { fill: #748785; }
     .accent { fill: #5eead4; }
     .accent2 { fill: #8ca9ff; }
     .name { font-size: 34px; font-weight: 700; fill: #5eead4; letter-spacing: 1px; }
