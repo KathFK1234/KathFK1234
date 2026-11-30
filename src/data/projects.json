@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-11-27",
-      "commits": 126,
+      "updated": "2026-11-30",
+      "commits": 181,
       "recent": [
         {
-          "date": "2026-11-27",
-          "subject": "Fold the board's extra filters so roles show on the first phone screen"
+          "date": "2026-11-30",
+          "subject": "Test that only passed checks are listed as passed"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Smoke-test the board and the checker after each deploy"
+          "date": "2026-11-30",
+          "subject": "Keep unconfirmed accounts that were used in any way"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Load the moderation queue's reports in one query"
+          "date": "2026-11-30",
+          "subject": "Send password-reset emails after answering"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Run at most 8 job-check lookups at once"
+          "date": "2026-11-30",
+          "subject": "Show every Dira entry, 100 at a time"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Test that every API route keeps its guard"
+          "date": "2026-11-30",
+          "subject": "Count deleted posts towards 5 a day"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Keep the agency name out of stored check details"
+          "date": "2026-11-30",
+          "subject": "Answer invalid_grant when an exchange's app or account has gone"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Move focus to a rejected ideal-role answer on the check-in"
+          "date": "2026-11-30",
+          "subject": "Ignore a trailing slash in MCP_ALLOWED_ORIGINS"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Document the board, checker, moderation and Dira"
+          "date": "2026-11-30",
+          "subject": "Say in the reset email that apps are disconnected"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Check links on internationalised domains instead of crashing"
+          "date": "2026-11-30",
+          "subject": "Send only the checks that say something in board searches"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Add the Dira pages: check-in, timeline, patterns, entries, support (3b)"
+          "date": "2026-11-30",
+          "subject": "Show every post under My posts"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Remind users when their Dira check-in is due (3b.7)"
+          "date": "2026-11-30",
+          "subject": "Keep day-long limits when the rate limiter fills up"
         },
         {
-          "date": "2026-11-27",
-          "subject": "Add the Dira API: check-ins, entries, patterns and tags (3b.2-3b.6, 3b.9)"
+          "date": "2026-11-30",
+          "subject": "Count an IPv6 /64 as one address in every rate limit"
         }
       ]
     },

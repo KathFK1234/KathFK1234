@@ -208,7 +208,7 @@ A free job-application tracker, a public "Is this job real?" checker and a share
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Kazi Hakika | 2026-11-27 | Fold the board's extra filters so roles show on the first phone screen |
+| Kazi Hakika | 2026-11-30 | Test that only passed checks are listed as passed |
 | Healing Hive | 2026-11-26 | Test that the Railway settings file keeps every deploy setting the API needs |
 | MoodForecast AI | 2026-11-26 | Give the Railway CLI version that .railway/railway.ts needs |
 | Murengeti Lab System | 2026-11-26 | Say in the README how to go back after a Railway settings change that breaks a deploy |

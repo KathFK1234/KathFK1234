@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  126 commits · first 2026-11-20 · latest 2026-11-27
+  181 commits · first 2026-11-20 · latest 2026-11-30
 
-  2026-11-27  Fold the board's extra filters so roles show on the first phone screen
-  2026-11-27  Smoke-test the board and the checker after each deploy
-  2026-11-27  Load the moderation queue's reports in one query
-  2026-11-27  Run at most 8 job-check lookups at once
-  2026-11-27  Test that every API route keeps its guard
-  2026-11-27  Keep the agency name out of stored check details
-  2026-11-27  Move focus to a rejected ideal-role answer on the check-in
-  2026-11-27  Document the board, checker, moderation and Dira
-  2026-11-27  Check links on internationalised domains instead of crashing
-  2026-11-27  Add the Dira pages: check-in, timeline, patterns, entries, support (3b)
-  2026-11-27  Remind users when their Dira check-in is due (3b.7)
-  2026-11-27  Add the Dira API: check-ins, entries, patterns and tags (3b.2-3b.6, 3b.9)
+  2026-11-30  Test that only passed checks are listed as passed
+  2026-11-30  Keep unconfirmed accounts that were used in any way
+  2026-11-30  Send password-reset emails after answering
+  2026-11-30  Show every Dira entry, 100 at a time
+  2026-11-30  Count deleted posts towards 5 a day
+  2026-11-30  Answer invalid_grant when an exchange's app or account has gone
+  2026-11-30  Ignore a trailing slash in MCP_ALLOWED_ORIGINS
+  2026-11-30  Say in the reset email that apps are disconnected
+  2026-11-30  Send only the checks that say something in board searches
+  2026-11-30  Show every post under My posts
+  2026-11-30  Keep day-long limits when the rate limiter fills up
+  2026-11-30  Count an IPv6 /64 as one address in every rate limit
 
 From anywhere in this terminal, `updates` shows the same for every project.
