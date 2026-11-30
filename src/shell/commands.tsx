@@ -261,8 +261,8 @@ function uptimeText(ctx: Ctx): string {
   return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
 }
 
-/** Resolve a path operand to a file, or explain why it cannot be read. */
-function readFile(command: string, cwd: string[], target: string): { name: string; text: string } | ReactNode {
+/** Resolve a path operand to a file, or explain why it cannot be read. `again` is the command with its options. */
+function readFile(command: string, cwd: string[], target: string, again = command): { name: string; text: string } | ReactNode {
   const segments = resolvePath(cwd, target);
   const node = segments && getNode(segments);
   if (!node) {
@@ -284,7 +284,7 @@ function readFile(command: string, cwd: string[], target: string): { name: strin
         <Dim>try</Dim>{' '}
         {node.children.has('README.md') ? (
           <>
-            <Cmd>{`${command} ${path}/README.md`}</Cmd> <Dim>or</Dim>{' '}
+            <Cmd>{`${again} ${path}/README.md`}</Cmd> <Dim>or</Dim>{' '}
           </>
         ) : null}
         <Cmd>{`ls ${path}`}</Cmd>
@@ -1085,7 +1085,7 @@ export const commands: Command[] = [
           </>
         );
       }
-      const result = readFile('head', ctx.state.cwd, operands[0]);
+      const result = readFile('head', ctx.state.cwd, operands[0], count !== 10 ? `head -n ${count}` : 'head');
       if (!isFile(result)) return result;
       if (!count) return;
       return <FileText name={result.name} text={result.text.split('\n').slice(0, count).join('\n')} />;
@@ -1108,7 +1108,7 @@ export const commands: Command[] = [
           </>
         );
       }
-      const result = readFile('tail', ctx.state.cwd, operands[0]);
+      const result = readFile('tail', ctx.state.cwd, operands[0], count !== 10 ? `tail -n ${count}` : 'tail');
       if (!isFile(result)) return result;
       if (!count) return;
       return <FileText name={result.name} text={result.text.replace(/\n$/, '').split('\n').slice(-count).join('\n')} />;

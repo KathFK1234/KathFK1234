@@ -389,6 +389,8 @@ describe('commands', () => {
     const { run } = shell();
     expect(await run('cat projects/kazi-hakika')).toMatch(/Is a directory\s*try cat projects\/kazi-hakika\/README\.md or ls projects\/kazi-hakika/);
     expect(await run('head projects/kazi-hakika/')).toMatch(/try head projects\/kazi-hakika\/README\.md or ls projects\/kazi-hakika/);
+    expect(await run('head -n 3 projects/kazi-hakika')).toContain('try head -n 3 projects/kazi-hakika/README.md');
+    expect(await run('tail -2 projects/kazi-hakika')).toContain('try tail -n 2 projects/kazi-hakika/README.md');
     expect(await run('cat projects')).toMatch(/Is a directory\s*try ls projects/);
     expect(await run('cat projects')).not.toContain('README');
     await run('cd projects');
