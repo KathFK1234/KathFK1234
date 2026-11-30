@@ -84,7 +84,7 @@ describe('how the preview describes Katheu', () => {
     expect(person.url).toBe(SITE);
   });
 
-  it('never calls Katheu a psychologist: she holds a BA in Psychology, not a licence', () => {
+  it('never calls Katheu a psychologist: a BA in Psychology is not a licence', () => {
     expect(html).not.toMatch(/psychologist/i);
   });
 });

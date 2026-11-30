@@ -198,7 +198,7 @@ describe('commands', () => {
     expect(await run('volunteer')).not.toMatch(/Admissions/);
   });
 
-  it('tells about from the LinkedIn About: both projects, what she is learning, and what she is open to', async () => {
+  it('tells about from the LinkedIn About: both projects, what Katheu is learning, and what Katheu is open to', async () => {
     const { run } = shell();
     const about = await run('about');
     expect(about).toMatch(/I build backend and AI systems by starting with people\./);
