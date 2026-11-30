@@ -218,6 +218,13 @@ class CommitSubjects(unittest.TestCase):
     def test_a_pipe_cannot_end_the_cell(self):
         self.assertEqual(projects.cell("a | b"), "a \\| b")
 
+    def test_a_link_or_an_image_is_shown_as_typed(self):
+        self.assertEqual(projects.cell("see [here](https://x.example)"), "see \\[here\\](https://x.example)")
+        self.assertEqual(projects.cell("![x](https://x.example/p.png)"), "\\!\\[x\\](https://x.example/p.png)")
+        # A backslash already there must not undo the one added
+        self.assertEqual(projects.cell("\\[here](x)"), "\\\\\\[here\\](x)")
+        self.assertEqual(projects.cell("Stop! `a[0]!`"), "Stop\\! `a[0]!`")
+
     def test_code_keeps_its_characters(self):
         self.assertEqual(projects.cell("use `a<b>` here"), "use `a<b>` here")
 

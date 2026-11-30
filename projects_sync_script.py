@@ -307,10 +307,13 @@ def format_changelog(entry: dict) -> str:
 
 def cell(text: str) -> str:
     """A commit subject as a table cell. GitHub strips anything shaped like an HTML tag,
-    so `<`, `>` and `&` are escaped, except inside `code`, where they already show as typed."""
+    so `<`, `>` and `&` are escaped, and so are the marks that would make a link or an image.
+    Inside `code` they already show as typed."""
     parts = re.split(r"(`[^`]+`)", text)
     escaped = (
-        part if part.startswith("`") else part.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        part
+        if part.startswith("`")
+        else re.sub(r"[\\\[\]!]", r"\\\g<0>", part).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         for part in parts
     )
     return "".join(escaped).replace("|", "\\|")
