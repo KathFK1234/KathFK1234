@@ -430,7 +430,8 @@ describe('commands', () => {
   });
 
   it('starts clean from corrupted or blocked storage', () => {
-    for (const value of ['{not json', 'null', '"text"', '[1]']) {
+    // A name that is not text cannot even be turned into one to look it up
+    for (const value of ['{not json', 'null', '"text"', '[1]', '{"theme":{"toString":1},"font":{"toString":1}}', '{"theme":["amber"],"font":["vt323"]}']) {
       vi.stubGlobal('localStorage', { getItem: () => value });
       expect(loadPrefs()).toEqual(DEFAULT_PREFS);
       expect(loadHistory()).toEqual([]);
