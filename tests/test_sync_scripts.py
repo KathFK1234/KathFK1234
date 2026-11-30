@@ -378,5 +378,36 @@ class ScanningRepositories(Quiet):
             fetcher.fetch_file(repo, "package.json")
 
 
+class ActivityCard(unittest.TestCase):
+    def card(self, day="2026-11-30", count=1, level="FOURTH_QUARTILE"):
+        return activity.render({
+            "pullRequests": {"totalCount": 3},
+            "repositories": {"totalCount": 31},
+            "contributionsCollection": {
+                "totalCommitContributions": 1200,
+                "restrictedContributionsCount": 34,
+                "contributionCalendar": {
+                    "totalContributions": 2000,
+                    "weeks": [{"contributionDays": [{"date": day, "contributionCount": count, "contributionLevel": level}]}],
+                },
+            },
+        })
+
+    def test_commits_count_the_private_ones_too(self):
+        self.assertIn(">1,234<", self.card())
+
+    def test_the_week_starts_on_sunday_as_on_the_profile_page(self):
+        for day, row in (("2026-11-29", 0), ("2026-11-30", 1), ("2026-12-05", 6)):
+            y = activity.GRID_TOP + row * activity.STEP
+            self.assertRegex(self.card(day), rf'y="{y}"[^>]*><title>{day}:')
+
+    def test_a_shade_github_adds_later_is_drawn_as_an_empty_day(self):
+        self.assertRegex(self.card(level="SOMETHING_NEW"), r'fill="#131c1c"><title>2026-11-30')
+
+    def test_one_contribution_is_not_plural(self):
+        self.assertIn("2026-11-30: 1 contribution<", self.card())
+        self.assertIn("2026-11-30: 2 contributions<", self.card(count=2))
+
+
 if __name__ == "__main__":
     unittest.main()
