@@ -510,5 +510,47 @@ class ReadingAClone(unittest.TestCase):
         self.assertTrue(self.reader.since(self.PROJECT, "0" * 40)["lost"])
 
 
+class WritingTheToolbox(unittest.TestCase):
+    """What the languages script writes into the README and the site's data."""
+
+    def setUp(self):
+        self.fetcher = fetcher = languages.GitHubLanguageFetcher("me")
+        fetcher.repo_count = 3
+        fetcher.language_bytes.update({"Python": 6000, "C": 3000, "Shell": 900, "Dockerfile": 100})
+        fetcher.language_repos.update({"Python": 2, "C": 1, "Shell": 1, "Dockerfile": 1})
+        for name, info, repos in (("FastAPI", ("Backend", "fastapi"), 1), ("pytest", ("Testing", None), 2), ("Django", ("Backend", "django"), 2)):
+            fetcher.tool_info[name] = info
+            fetcher.tool_repos[name] = repos
+
+    def test_build_files_are_not_languages(self):
+        curated = self.fetcher.get_curated_languages(list(self.fetcher.language_repos.elements()))
+        self.assertEqual(curated, ["Python", "C"])
+        self.assertEqual([entry["name"] for entry in self.fetcher.build_data()["languages"]], ["Python", "C", "Shell"])
+
+    def test_the_chart_shares_add_up_over_the_languages_shown(self):
+        chart = self.fetcher.format_chart_for_readme(["C", "Python"])
+        self.assertIn('"Python · 66.7%" : 5.9', chart)
+        self.assertIn('"C · 33.3%" : 2.9', chart)
+        self.assertLess(chart.index("Python"), chart.index('"C'))
+
+    def test_tools_are_grouped_with_the_most_used_first(self):
+        self.assertEqual(self.fetcher.tools_by_category(), [("Backend", ["Django", "FastAPI"]), ("Testing", ["pytest"])])
+
+    def test_private_repositories_are_mentioned_only_when_they_were_counted(self):
+        self.assertIn("from 3 public repositories", self.fetcher.format_stack_for_readme(["Python"], "2026-11-30"))
+        self.fetcher.private_count = 1
+        self.assertIn("from 3 repositories (public and private)", self.fetcher.format_stack_for_readme(["Python"], "2026-11-30"))
+        self.assertTrue(self.fetcher.build_data()["includesPrivate"])
+
+    def test_a_readme_missing_a_marker_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            readme = Path(folder, "README.md")
+            readme.write_text("[a]\nold\n[/a]\n", encoding="utf-8")
+            self.assertFalse(languages.update_readme(readme, [("[a]", "[/a]", "new"), ("[b]", "[/b]", "new")]))
+            self.assertEqual(readme.read_text(encoding="utf-8"), "[a]\nold\n[/a]\n")
+            self.assertTrue(languages.update_readme(readme, [("[a]", "[/a]", "new")]))
+            self.assertEqual(readme.read_text(encoding="utf-8"), "[a]\nnew\n[/a]\n")
+
+
 if __name__ == "__main__":
     unittest.main()
