@@ -1949,12 +1949,18 @@ function linkNamed(word: string): string | undefined {
   return Object.keys(LINKS).find(name => name === squeezed(word));
 }
 
+/** How to read a folder: its README if it has one, otherwise what is in it. */
+function lookInto(path: string): string {
+  const segments = resolvePath([], `${path}/README.md`);
+  return segments ? `cat ${path}/README.md` : `ls ${path}`;
+}
+
 /** What answers a word that is not a command but names a link, a project or a reason to be here. */
 function commandsFor(word: string): string[] {
   if (HIRING_WORDS.has(word.toLowerCase())) return ['hire-me', 'experience'];
   const project = projectNamed(word);
   const link = linkNamed(word) ?? (project && Object.keys(LINKS).find(name => squeezed(project).startsWith(name)));
-  return [...(project ? [`cat ~/projects/${project}/README.md`] : []), ...(link ? [`open ${link}`] : [])];
+  return [...(project ? [lookInto(`~/projects/${project}`)] : []), ...(link ? [`open ${link}`] : [])];
 }
 
 function unknownCommand(name: string): ReactNode {

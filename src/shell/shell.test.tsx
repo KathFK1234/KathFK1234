@@ -400,6 +400,11 @@ describe('commands', () => {
     await run('cd notes');
     expect(await run('kazi')).toContain('cat ~/projects/kazi-hakika/README.md');
     expect(await run('cat ~/projects/kazi-hakika/README.md')).toContain('Kazi Hakika');
+    for (const { node } of walk(['projects']).filter(entry => entry.segments.length === 2 && entry.node.type === 'dir')) {
+      const offered = (await run(node.name)).match(/(?:cat|ls) ~\/projects\/[^ ?]+/)?.[0];
+      expect(offered, node.name).toBeDefined();
+      expect(await run(offered!), offered).not.toMatch(/No such file|Is a directory/);
+    }
     // Other words are answered as before
     expect(await run('abuot')).toMatch(/did you mean about/);
     for (const word of ['constructor', '__proto__', 'zzzz']) expect(await run(word)).not.toMatch(/did you mean/);
