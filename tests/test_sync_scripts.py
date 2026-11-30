@@ -250,10 +250,6 @@ class MoodSync(Quiet):
         self.assertEqual(mood.read_vocabulary({"a.py": "def ("}), ({}, []))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Retries(unittest.TestCase):
     def test_retries_only_what_a_second_try_can_fix(self):
         retry = sync_http.RETRY
@@ -285,3 +281,7 @@ class Retries(unittest.TestCase):
 class Icons(unittest.TestCase):
     def test_the_hand_set_icons_are_skills_on_linkedin(self):
         self.assertEqual(set(languages.BASE_ICONS.values()), {"AWS", "Linux", "Git", "GitHub"})
+
+
+if __name__ == "__main__":
+    unittest.main()
