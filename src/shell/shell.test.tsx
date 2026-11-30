@@ -911,6 +911,14 @@ describe('mood', () => {
     expect(listed).toMatch(/mood week &lt;place&gt;/);
   });
 
+  it('asks the service again after it failed to answer once, rather than giving up for the visit', async () => {
+    serve({});
+    const { run } = shell();
+    expect(await run('mood api')).toMatch(/did not answer/);
+    serve({ '/openapi.json': { paths: { '/api/wellbeing/{location}': { get: {} } } } });
+    expect(await run('mood api')).toMatch(/what the live service offers right now/);
+  });
+
   it('explains an unknown place, a failing service and no connection', async () => {
     serve({ '/api/wellbeing/atlantis': "Location 'atlantis' not found" });
     const { run } = shell();
