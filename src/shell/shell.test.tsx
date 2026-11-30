@@ -969,6 +969,7 @@ describe('updates', () => {
     const { run } = shell();
     const output = (await run('projects')).replace(/\s+/g, ' ');
     expect(output).toContain('a public “Is this job real?” checker and a shared board of checked roles');
+    expect(output).toContain('a connector for Claude and ChatGPT is built but not on yet');
     expect(output).not.toMatch(/\bdira\b/i);
   });
 
