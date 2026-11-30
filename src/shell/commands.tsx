@@ -1857,6 +1857,9 @@ const MAN_NOTES: Record<string, string> = {
 const SHELL_OPERATORS = new Set(['|', '||', '&&', ';', '>', '>>', '<', '&']);
 const SHORTCUTS: Record<string, string> = { ll: 'ls -l', la: 'ls -a', '..': 'cd ..', '~': 'cd ~' };
 
+/** A shortcut written out in full, or the line as it is. */
+const expandShortcut = (line: string) => (Object.hasOwn(SHORTCUTS, line.toLowerCase()) ? SHORTCUTS[line.toLowerCase()] : line);
+
 export function findCommand(name: string): Command | undefined {
   return commands.find(command => command.name === name || command.aliases?.includes(name));
 }
@@ -1964,7 +1967,7 @@ const DEEP_LINK_COMMANDS = new Set([
 
 export function canDeepLink(line: string): boolean {
   const trimmed = line.trim();
-  const name = tokenize(SHORTCUTS[trimmed.toLowerCase()] ?? trimmed)[0]?.toLowerCase();
+  const name = tokenize(expandShortcut(trimmed))[0]?.toLowerCase();
   const command = name ? findCommand(name) : undefined;
   return !!command && DEEP_LINK_COMMANDS.has(command.name);
 }
@@ -2036,7 +2039,7 @@ export async function execute(line: string, ctx: Ctx): Promise<void> {
     }
   }
 
-  const expanded = SHORTCUTS[trimmed.toLowerCase()] ?? trimmed;
+  const expanded = expandShortcut(trimmed);
   const [name, ...args] = tokenize(expanded);
   if ([name, ...args].some(word => SHELL_OPERATORS.has(word)) || /;$/.test(name)) {
     // A line that starts with an operator names no command to start with.

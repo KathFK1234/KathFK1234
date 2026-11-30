@@ -469,6 +469,14 @@ describe('commands', () => {
     vi.unstubAllGlobals();
   });
 
+  it('answers a line that is a built-in object name as any other unknown command', async () => {
+    const { run } = shell();
+    for (const name of ['__proto__', 'constructor', 'toString', 'valueOf']) {
+      expect(await run(name)).toContain(`command not found: ${name}`);
+      expect(canDeepLink(name)).toBe(false);
+    }
+  });
+
   it('forgets a saved theme or font that is not one of its own', () => {
     const saved = JSON.stringify({ theme: 'constructor', font: 'toString', crt: true });
     vi.stubGlobal('localStorage', { getItem: () => saved });
