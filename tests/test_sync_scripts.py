@@ -2,6 +2,8 @@
 
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -459,6 +461,53 @@ class ActivityCard(unittest.TestCase):
     def test_one_contribution_is_not_plural(self):
         self.assertIn("2026-11-30: 1 contribution<", self.card())
         self.assertIn("2026-11-30: 2 contributions<", self.card(count=2))
+
+
+class ReadingAClone(unittest.TestCase):
+    """--local, against a real git repository."""
+
+    PROJECT = {"repo": "Me/App", "folder": "app"}
+
+    def git(self, *args, date="2026-11-27T10:00:00Z"):
+        env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date, "GIT_CONFIG_GLOBAL": os.devnull}
+        subprocess.run(["git", "-C", self.clone, "-c", "user.name=t", "-c", "user.email=t@example.com", *args], check=True, capture_output=True, env=env)
+
+    def commit(self, subject, date):
+        self.git("commit", "--allow-empty", "-m", subject, date=date)
+        return subprocess.run(["git", "-C", self.clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+
+    def setUp(self):
+        self.root = self.enterContext(tempfile.TemporaryDirectory())
+        self.clone = os.path.join(self.root, "a-folder-named-anything")
+        os.mkdir(self.clone)
+        self.git("init", "-b", "main")
+        self.git("remote", "add", "origin", "git@github.com:me/app.git")
+        self.first = self.commit("First", "2026-11-20T10:00:00Z")
+        self.second = self.commit("Second", "2026-11-27T23:30:00Z")
+        self.reader = projects.Local(self.root)
+
+    def test_a_clone_is_found_by_its_remote_whatever_its_folder_is_called(self):
+        read = self.reader.read(self.PROJECT)
+        self.assertEqual((read["head"], read["started"], read["updated"], read["commits"]), (self.second, "2026-11-20", "2026-11-27", 2))
+        self.assertEqual([entry["subject"] for entry in read["recent"]], ["Second", "First"])
+        self.assertIsNone(read["private"])
+        with self.assertRaises(projects.NoClone):
+            self.reader.read({"repo": "me/other", "folder": "other"})
+
+    def test_a_mark_can_name_any_commit_in_full_or_short(self):
+        self.assertEqual(self.reader.commit(self.PROJECT, self.first[:8]), {"head": self.first, "updated": "2026-11-20"})
+
+    def test_a_name_that_is_no_commit_is_refused(self):
+        for name in ("0" * 40, "--output=x", "main:README.md"):
+            with self.assertRaises(projects.Unavailable, msg=name):
+                self.reader.commit(self.PROJECT, name)
+
+    def test_what_is_new_since_a_mark_and_not_committed_is_counted(self):
+        Path(self.clone, "draft").write_text("x", encoding="utf-8")
+        self.assertEqual(self.reader.since(self.PROJECT, self.first), {"uncommitted": 1, "new": ["Second"], "count": 1})
+
+    def test_a_mark_the_clone_does_not_have_is_said_to_be_lost(self):
+        self.assertTrue(self.reader.since(self.PROJECT, "0" * 40)["lost"])
 
 
 if __name__ == "__main__":
