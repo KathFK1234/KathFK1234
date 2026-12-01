@@ -558,6 +558,11 @@ describe('commands', () => {
       for (const arg of odd) expect(await warnings(`${name} ${arg}`), `${name} ${arg}`).not.toMatch(/went wrong/);
   });
 
+  it('takes only a true for scanlines turned on', () => {
+    vi.stubGlobal('localStorage', { getItem: () => '{"crt":"off"}' });
+    expect(loadPrefs().crt).toBe(false);
+  });
+
   it('keeps at most 100 history entries, and only strings', () => {
     const saved = new Map<string, string>();
     vi.stubGlobal('localStorage', { getItem: (key: string) => saved.get(key) ?? null, setItem: (key: string, value: string) => saved.set(key, value) });
@@ -761,6 +766,34 @@ describe('mood', () => {
     serve({ '/api/wellbeing/nairobi': { ...NAIROBI, curiosity } });
     const { run } = shell();
     expect(await run('mood nairobi')).toMatch(/See how chilly Nuuk is right now\. mood nuuk/);
+  });
+
+  it('draws a score outside 0 to 100 as an empty or a full bar', async () => {
+    for (const [score, bar] of [[150, '█'.repeat(20)], [-5, '░'.repeat(20)]] as const) {
+      serve({ '/api/wellbeing/nairobi': { ...NAIROBI, mood_score: score } });
+      const { run } = shell();
+      expect(await run('mood nairobi')).toContain(bar);
+    }
+  });
+
+  it('says it is night only when the service does, and counts a place once', async () => {
+    serve({ '/api/wellbeing/nairobi': { ...NAIROBI, weather: { ...NAIROBI.weather, is_day: false } } });
+    const { ctx, run } = shell();
+    expect(await run('mood nairobi')).toContain('km/h, night');
+    await run('mood nairobi');
+    expect(ctx.state.mood.checked).toBe(1);
+    serve({ '/api/wellbeing/nairobi': NAIROBI });
+    expect(await run('mood nairobi')).not.toContain('km/h, night');
+  });
+
+  it('does not look for places like a single letter', async () => {
+    const calls = serve({
+      '/openapi.json': { paths: { '/api/locations': { get: {} }, '/api/wellbeing/{location}': { get: {} } } },
+      '/api/wellbeing/x': 'no such place',
+    });
+    const { run } = shell();
+    expect(await run('mood x')).toContain('no such place');
+    expect(calls).toEqual(['/api/wellbeing/x']);
   });
 
   it('picks a place for the visitor', async () => {
@@ -1332,6 +1365,8 @@ describe('completion', () => {
     ]);
     expect(complete('cat READ', []).lines).toEqual(['cat README.md']);
     expect(complete('cd READ', []).lines).toEqual([]);
+    expect(complete('cat ', []).labels).not.toContain('.secrets');
+    expect(complete('cat .', []).labels).toEqual(['.secrets']);
     expect(complete('ls ', ['projects']).labels).toContain('chema-backend/');
   });
 
