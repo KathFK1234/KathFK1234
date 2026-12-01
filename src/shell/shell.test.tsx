@@ -373,6 +373,7 @@ describe('commands', () => {
     expect(await run(';x')).not.toMatch(/did you mean/);
     expect(await run('!!')).not.toMatch(/did you mean/);
     expect(await run('projcts')).toMatch(/did you mean projects/);
+    for (const typo of ['Projcts', 'PROJCTS']) expect(await run(typo), typo).toMatch(/did you mean projects/);
     expect(await run('sl')).not.toMatch(/did you mean/);
   });
 

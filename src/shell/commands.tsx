@@ -1956,7 +1956,7 @@ function whoamiAnswer(answer: string): ReactNode {
 function closestCommand(name: string): string | undefined {
   const names = commands.flatMap(command => [command.name, ...(command.aliases ?? [])]);
   const closest = names
-    .map(candidate => ({ candidate, distance: editDistance(name, candidate) }))
+    .map(candidate => ({ candidate, distance: editDistance(name.toLowerCase(), candidate) }))
     .sort((a, b) => a.distance - b.distance)[0];
   // A one- or two-character slip is only a slip if most of the word survived it.
   const near = closest && closest.distance <= 2 && closest.distance <= Math.max(name.length, closest.candidate.length) / 2;
