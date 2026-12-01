@@ -150,6 +150,49 @@ class ReadingFromGitHub(unittest.TestCase):
         with self.assertRaises(projects.Unavailable):
             page.read({"repo": "a/b"})
 
+    def test_an_answer_that_is_not_a_success_keeps_what_was_known(self):
+        for status in (403, 429, 500, 503):
+            page = projects.GitHub(None)
+            answer = SimpleNamespace(status_code=status, json=lambda: {"message": "no"})
+            page.http = SimpleNamespace(get=lambda *_, answer=answer, **__: answer)
+            with self.assertRaises(projects.Unavailable):
+                page.read({"repo": "a/b"})
+
+    def test_the_first_commit_is_found_on_the_last_page_and_the_list_is_kept_short(self):
+        def commit(number):
+            return {"sha": f"c{number}", "parents": [{}],
+                    "commit": {"message": f"commit {number}", "committer": {"date": f"2026-{number // 28 + 1:02}-{number % 28 + 1:02}T10:00:00Z"}}}
+
+        def get(path, per_page=0, page=1, **_):
+            if not path.endswith("/commits"):
+                return SimpleNamespace(json=lambda: {"private": False, "html_url": "https://github.com/a/b"})
+            newest_first = [commit(number) for number in reversed(range(40))]
+            return SimpleNamespace(
+                headers={"Link": '<https://api.github.com/x?per_page=1&page=40>; rel="last"'},
+                json=lambda: newest_first[(page - 1) * per_page:page * per_page])
+
+        reader = projects.GitHub.__new__(projects.GitHub)
+        reader.get = get
+        read = reader.read({"repo": "a/b"})
+        self.assertEqual((read["commits"], read["started"], read["updated"]), (40, "2026-01-01", "2026-02-12"))
+        self.assertEqual([entry["subject"] for entry in read["recent"]], [f"commit {number}" for number in range(39, 27, -1)])
+
+    def test_a_404_is_told_apart_from_every_other_failure(self):
+        # check() reads a 404 on a comparison as a lost mark
+        page = projects.GitHub(None)
+        page.http = SimpleNamespace(get=lambda *_, **__: SimpleNamespace(status_code=404))
+        with self.assertRaises(projects.Missing):
+            page.get("/repos/a/b")
+
+    def test_what_is_new_is_listed_newest_first(self):
+        def get(path, **_):
+            compared = [{"commit": {"message": message}, "parents": [{}]} for message in ("older", "newer")]
+            return SimpleNamespace(json=lambda: {"ahead_by": 2, "commits": compared, "default_branch": "main", "private": False})
+
+        reader = projects.GitHub.__new__(projects.GitHub)
+        reader.get = get
+        self.assertEqual(reader.since({"repo": "a/b"}, "old")["new"], ["newer", "older"])
+
     def test_merge_commits_stay_out_of_the_list(self):
         def commit(message, parents):
             return {"sha": message, "parents": [{}] * parents, "commit": {"message": message, "committer": {"date": "2026-11-27T10:00:00Z"}}}
