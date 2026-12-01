@@ -48,6 +48,7 @@ environment variable. Without one they keep the data they already had.
 """
 
 import argparse
+import html
 import json
 import os
 import re
@@ -305,24 +306,28 @@ def format_changelog(entry: dict) -> str:
     return "\n".join(lines)
 
 
-# What Markdown would act on in a commit subject. An underscore inside a word does nothing.
-MARKS = re.compile(r"[\\\[\]!]|(?P<address>https?://[^\s\\\[\]!]+)|[*~]|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])")
+# What GitHub would act on in a commit subject. An underscore inside a word does nothing.
+MARKS = re.compile(
+    r"(?P<tag>[<>&])"
+    # Maths, :emoji:, https:, mailto:, www. and an email address: a backslash does not stop these, a tag around the mark does
+    r"|(?P<drawn>\$|:(?=\S)|@(?=\S)|(?i:(?<=www))\.)"
+    r"|[\\\[\]!*~]|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])"
+)
+
+
+def typed(mark: re.Match) -> str:
+    """A mark, written so that GitHub shows it as it is."""
+    if mark["tag"]:
+        return html.escape(mark[0])
+    return f"<span>{mark[0]}</span>" if mark["drawn"] else f"\\{mark[0]}"
 
 
 def cell(text: str) -> str:
-    """A commit subject as a table cell. GitHub strips anything shaped like an HTML tag,
-    so `<`, `>` and `&` are escaped, and so are the marks that would make a link, an image,
-    bold, italics or a strikethrough. Those last three stay in an address, which they would break.
-    Inside `code` they already show as typed."""
+    """A commit subject as a table cell, shown as typed: no tag, link, image, emphasis, emoji or
+    maths comes of it. Inside `code` everything already shows as typed."""
     # Code ends at a run of as many backticks as opened it
     parts = [m[0] for m in re.finditer(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|`+|[^`]+", text)]
-    escaped = (
-        part
-        if part.startswith("`")
-        else MARKS.sub(lambda m: m[0] if m["address"] else f"\\{m[0]}", part).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        for part in parts
-    )
-    return "".join(escaped).replace("|", "\\|")
+    return "".join(part if part.startswith("`") else MARKS.sub(typed, part) for part in parts).replace("|", "\\|")
 
 
 def format_lately(entries: list[dict]) -> str:

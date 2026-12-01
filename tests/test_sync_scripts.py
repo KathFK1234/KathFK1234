@@ -219,8 +219,8 @@ class CommitSubjects(unittest.TestCase):
         self.assertEqual(projects.cell("a | b"), "a \\| b")
 
     def test_a_link_or_an_image_is_shown_as_typed(self):
-        self.assertEqual(projects.cell("see [here](https://x.example)"), "see \\[here\\](https://x.example)")
-        self.assertEqual(projects.cell("![x](https://x.example/p.png)"), "\\!\\[x\\](https://x.example/p.png)")
+        self.assertEqual(projects.cell("see [here](https://x.example)"), "see \\[here\\](https<span>:</span>//x.example)")
+        self.assertEqual(projects.cell("![x](https://x.example/p.png)"), "\\!\\[x\\](https<span>:</span>//x.example/p.png)")
         # A backslash already there must not undo the one added
         self.assertEqual(projects.cell("\\[here](x)"), "\\\\\\[here\\](x)")
         self.assertEqual(projects.cell("Stop! `a[0]!`"), "Stop\\! `a[0]!`")
@@ -229,9 +229,21 @@ class CommitSubjects(unittest.TestCase):
         self.assertEqual(projects.cell("Add __init__ to x"), "Add \\_\\_init\\_\\_ to x")
         self.assertEqual(projects.cell("Take *args* and ~~no~~"), "Take \\*args\\* and \\~\\~no\\~\\~")
         self.assertEqual(projects.cell("rename snake_case_name"), "rename snake_case_name")
-        # An address must still lead where it did, and cannot hide a link
-        self.assertEqual(projects.cell("see https://x.example/_a_*"), "see https://x.example/_a_*")
-        self.assertEqual(projects.cell("https://x.example/[a](b)"), "https://x.example/\\[a\\](b)")
+        self.assertEqual(projects.cell("https://x.example/_a_"), "https<span>:</span>//x.example/\\_a\\_")
+
+    def test_a_bare_address_is_not_made_a_link(self):
+        self.assertEqual(projects.cell("www.x.example"), "www<span>.</span>x.example")
+        self.assertEqual(projects.cell("WWW.x.example"), "WWW<span>.</span>x.example")
+        self.assertEqual(projects.cell("me@x.example"), "me<span>@</span>x.example")
+        self.assertEqual(projects.cell("mailto:me@x.example"), "mailto<span>:</span>me<span>@</span>x.example")
+        # A full stop, a colon or an at sign that starts nothing is left alone
+        self.assertEqual(projects.cell("Fix a.b: c @ d."), "Fix a.b: c @ d.")
+
+    def test_emoji_names_and_maths_are_shown_as_typed(self):
+        self.assertEqual(projects.cell("Add :tada: here"), "Add <span>:</span>tada: here")
+        self.assertEqual(projects.cell("from $x^2$"), "from <span>$</span>x^2<span>$</span>")
+        self.assertEqual(projects.cell("$`y`$"), "<span>$</span>`y`<span>$</span>")
+        self.assertEqual(projects.cell("run `$HOME:/x@y`"), "run `$HOME:/x@y`")
 
     def test_code_keeps_its_characters(self):
         self.assertEqual(projects.cell("use `a<b>` here"), "use `a<b>` here")
