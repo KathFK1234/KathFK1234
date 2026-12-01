@@ -748,6 +748,94 @@ class DrawingTheCard(Quiet):
         self.assertEqual([month for month in activity.MONTHS if f">{month}<" in card], ["Oct", "Nov"])
 
 
+class ReadingRepositories(unittest.TestCase):
+    """What the languages script asks GitHub for, and what it takes from the answers."""
+
+    def listing(self, count, **kwargs):
+        fetcher = languages.GitHubLanguageFetcher("me", **kwargs)
+        repos = [{"name": f"r{n}", "fork": False, "private": n == 0, "owner": {"login": "Me"}} for n in range(count)]
+        asked = []
+
+        def get(url, per_page, page, **_):
+            asked.append(url)
+            return SimpleNamespace(json=lambda: repos[(page - 1) * per_page:page * per_page])
+
+        fetcher._get = get
+        return fetcher, fetcher.fetch_repositories(), asked
+
+    def test_every_page_is_read(self):
+        fetcher, repos, asked = self.listing(250)
+        self.assertEqual((len(repos), len(asked), fetcher.private_count), (250, 3, 1))
+
+    def test_private_repositories_are_asked_for_only_when_wanted(self):
+        self.assertEqual(self.listing(1)[2], ["https://api.github.com/users/me/repos"])
+        self.assertEqual(self.listing(1, token="t", include_private=True)[2], ["https://api.github.com/user/repos"])
+
+    def test_a_failed_listing_stops_the_run(self):
+        fetcher = languages.GitHubLanguageFetcher("me")
+        fetcher._get = lambda *_, **__: (_ for _ in ()).throw(languages.RequestException("down"))
+        with self.assertRaises(SystemExit):
+            fetcher.fetch_repositories()
+
+    def test_vendored_files_are_not_mine_and_a_repository_is_not_read_without_end(self):
+        paths = ["node_modules/x/package.json", "vendor/y/package.json", *(f"app{n}/package.json" for n in range(20))]
+        fetcher = languages.GitHubLanguageFetcher("me")
+        tree = {"tree": [{"path": path, "type": "blob"} for path in paths]}
+        fetcher._get = lambda url, **_: SimpleNamespace(json=lambda: tree if "/git/trees/" in url else {"Python": 1})
+        read = []
+        fetcher.fetch_file = lambda repo, path: read.append(path) or "{}"
+        fetcher.scan_repository({"languages_url": "l", "url": "u", "default_branch": "main"})
+        self.assertEqual(read, [f"app{n}/package.json" for n in range(languages.MAX_MANIFESTS_PER_REPO)])
+
+
+class UpdatingTheToolbox(Quiet):
+    """A whole run of the languages script."""
+
+    README = "".join(f"{marker}\n" for marker in (
+        languages.STACK_START_MARKER, "old", languages.STACK_END_MARKER, languages.START_MARKER, "old", languages.END_MARKER))
+
+    def run_with(self, found, previous, *args):
+        where = self.enterContext(tempfile.TemporaryDirectory())
+        self.readme, self.data = Path(where, "README.md"), Path(where, "stack.json")
+        self.readme.write_text(self.README, encoding="utf-8")
+        if previous:
+            self.data.write_text(json.dumps(previous), encoding="utf-8")
+
+        def fetch(fetcher):
+            fetcher.repo_count = 1
+            for name in found:
+                fetcher.language_bytes[name] += 10
+                fetcher.language_repos[name] += 1
+            return list(found)
+
+        argv = ["languages_update_script.py", "--token", "", "--readme", str(self.readme), "--data", str(self.data), *args]
+        with patch.object(languages.GitHubLanguageFetcher, "fetch_all_languages", fetch), patch.object(sys, "argv", argv):
+            return languages.main()
+
+    def test_the_date_moves_only_when_something_changed(self):
+        self.assertEqual(self.run_with(["Python"], None), 0)
+        first = json.loads(self.data.read_text(encoding="utf-8"))
+        old = {**first, "updated": "2026-01-01"}
+        self.run_with(["Python"], old)
+        self.assertEqual(json.loads(self.data.read_text(encoding="utf-8")), old)
+        self.run_with(["Python", "C"], old)
+        self.assertNotEqual(json.loads(self.data.read_text(encoding="utf-8"))["updated"], "2026-01-01")
+
+    def test_nothing_found_fails_the_step_and_writes_nothing(self):
+        self.assertEqual(self.run_with([], None), 1)
+        self.assertEqual(self.readme.read_text(encoding="utf-8"), self.README)
+        self.assertFalse(self.data.exists())
+
+    def test_a_dry_run_writes_nothing(self):
+        self.assertEqual(self.run_with(["Python"], None, "--dry-run"), 0)
+        self.assertEqual(self.readme.read_text(encoding="utf-8"), self.README)
+        self.assertFalse(self.data.exists())
+
+    def test_private_repositories_need_a_token(self):
+        self.assertEqual(self.run_with(["Python"], None, "--include-private"), 1)
+        self.assertFalse(self.data.exists())
+
+
 class ReadingAClone(unittest.TestCase):
     """--local, against a real git repository."""
 
@@ -803,7 +891,7 @@ class WritingTheToolbox(unittest.TestCase):
         fetcher.repo_count = 3
         fetcher.language_bytes.update({"Python": 6000, "C": 3000, "Shell": 900, "Dockerfile": 100})
         fetcher.language_repos.update({"Python": 2, "C": 1, "Shell": 1, "Dockerfile": 1})
-        for name, info, repos in (("FastAPI", ("Backend", "fastapi"), 1), ("pytest", ("Testing", None), 2), ("Django", ("Backend", "django"), 2)):
+        for name, info, repos in (("FastAPI", ("Backend", "fastapi"), 2), ("pytest", ("Testing", None), 2), ("Django", ("Backend", "django"), 1)):
             fetcher.tool_info[name] = info
             fetcher.tool_repos[name] = repos
 
@@ -819,13 +907,25 @@ class WritingTheToolbox(unittest.TestCase):
         self.assertLess(chart.index("Python"), chart.index('"C'))
 
     def test_tools_are_grouped_with_the_most_used_first(self):
-        self.assertEqual(self.fetcher.tools_by_category(), [("Backend", ["Django", "FastAPI"]), ("Testing", ["pytest"])])
+        self.assertEqual(self.fetcher.tools_by_category(), [("Backend", ["FastAPI", "Django"]), ("Testing", ["pytest"])])
 
     def test_private_repositories_are_mentioned_only_when_they_were_counted(self):
         self.assertIn("from 3 public repositories", self.fetcher.format_stack_for_readme(["Python"], "2026-11-30"))
         self.fetcher.private_count = 1
         self.assertIn("from 3 repositories (public and private)", self.fetcher.format_stack_for_readme(["Python"], "2026-11-30"))
         self.assertTrue(self.fetcher.build_data()["includesPrivate"])
+        self.fetcher.private_count = 0
+        self.assertFalse(self.fetcher.build_data()["includesPrivate"])
+
+    def test_the_list_of_languages_is_kept_short(self):
+        names = [f"Language {number}" for number in range(20)]
+        self.assertEqual(len(self.fetcher.get_curated_languages(names, 5)), 5)
+
+    def test_the_icons_are_languages_then_tools_that_have_one_each_once(self):
+        self.fetcher.tool_info["Python tool"] = ("Testing", "python")
+        entries = self.fetcher.icon_entries(["Python"])
+        self.assertEqual([icon for icon, *_ in entries], ["python", "bash", "fastapi", "django", *languages.BASE_ICONS])
+        self.assertEqual(entries[0][1], "Python")
 
     def test_a_readme_missing_a_marker_is_left_alone(self):
         with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
