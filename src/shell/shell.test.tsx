@@ -344,6 +344,21 @@ describe('commands', () => {
     expect(await run('tree -L10')).toBe(await run('tree -L 10'));
   });
 
+  it('answers --help and help <command> with the manual, and sends nothing anywhere', async () => {
+    const calls = serve({});
+    const { run } = shell();
+    for (const name of commandNames().filter(name => name !== 'echo')) {
+      const manual = (await run(`man ${name}`));
+      const asked = [await run(`${name} --help`), await run(`help ${name}`)];
+      expect(manual, name).toContain(`${name.toUpperCase()}(1)`);
+      expect(asked, name).toEqual([manual, manual]);
+    }
+    expect(await run('cv --help')).toBe(await run('man resume'));
+    expect(await run('help nope')).toMatch(/No manual entry for nope/);
+    expect(await run('echo --help')).toBe('--help');
+    expect(calls).toEqual([]);
+  });
+
   it('searches real file contents and names', async () => {
     const { run } = shell();
     expect(await run('grep friction')).toMatch(/\.\/notes\/systems-thinking\/friction\.md:\d+:/);

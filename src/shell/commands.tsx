@@ -1348,8 +1348,10 @@ export const commands: Command[] = [
     name: 'help',
     summary: 'show this list',
     group: 'system',
+    usage: 'help [command]',
     aliases: ['?', 'commands'],
-    run: () => (
+    completes: 'commands',
+    run: (args, ctx, rest) => args.length ? findCommand('man')!.run(args, ctx, rest) : (
       <>
         {(Object.keys(GROUP_TITLES) as Group[]).map(group => (
           <Fragment key={group}>
@@ -2139,7 +2141,9 @@ export async function execute(line: string, ctx: Ctx): Promise<void> {
 
   const rest = expanded.slice(expanded.indexOf(name) + name.length).trim();
   try {
-    const output = await command.run(args, ctx, rest);
+    // Asked for help, a command answers with its manual instead of reading --help as a file or a place
+    const manual = args[0] === '--help' && command.name !== 'echo' ? findCommand('man') : undefined;
+    const output = await (manual ?? command).run(manual ? [command.name] : args, ctx, rest);
     if (output !== undefined && output !== null) ctx.print(output);
   } catch {
     ctx.print(<Warn>{command.name}: something went wrong. the universe apologises.</Warn>);
