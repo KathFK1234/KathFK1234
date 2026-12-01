@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  211 commits · first 2026-11-20 · latest 2026-11-30
+  225 commits · first 2026-11-20 · latest 2026-12-01
 
-  2026-11-30  Wait for the title in the landing page test
-  2026-11-30  Start the consent page afresh for each request
-  2026-11-30  Keep Dira's older entries when one is added
-  2026-11-30  Say in the preview too that there is more
-  2026-11-30  Sign out with the session's current token
-  2026-11-30  Show nobody signed in once an account is deleted
-  2026-11-30  Read invisible characters as nothing and as a space
-  2026-11-30  Read licence numbers and expiry dates as they are
-  2026-11-30  Say which permission a refused tool needs
-  2026-11-30  Ask for the permissions held as well as the missing ones
-  2026-11-30  Start the write permissions unticked
-  2026-11-30  Keep Dira's older entries and comparison
+  2026-12-01  Clear an error once the next try works
+  2026-12-01  Test the limits and filters nothing tested
+  2026-12-01  Count patterns from the few columns they need
+  2026-12-01  Give the web tests longer to wait
+  2026-12-01  Clear the error once deleting a check-in works
+  2026-12-01  List Dira in what the download holds
+  2026-12-01  Say that a connected app may see a check-in too
+  2026-12-01  Replace the NEA list whole or not at all
+  2026-12-01  Limit the size of request headers
+  2026-12-01  Give request headers a deadline
+  2026-12-01  Read look-alike letters as the Latin ones people see
+  2026-12-01  Make logins from one address take turns
 
 From anywhere in this terminal, `updates` shows the same for every project.

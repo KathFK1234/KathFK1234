@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-11-30",
-      "commits": 211,
+      "updated": "2026-12-01",
+      "commits": 225,
       "recent": [
         {
-          "date": "2026-11-30",
-          "subject": "Wait for the title in the landing page test"
+          "date": "2026-12-01",
+          "subject": "Clear an error once the next try works"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Start the consent page afresh for each request"
+          "date": "2026-12-01",
+          "subject": "Test the limits and filters nothing tested"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Keep Dira's older entries when one is added"
+          "date": "2026-12-01",
+          "subject": "Count patterns from the few columns they need"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Say in the preview too that there is more"
+          "date": "2026-12-01",
+          "subject": "Give the web tests longer to wait"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Sign out with the session's current token"
+          "date": "2026-12-01",
+          "subject": "Clear the error once deleting a check-in works"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Show nobody signed in once an account is deleted"
+          "date": "2026-12-01",
+          "subject": "List Dira in what the download holds"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Read invisible characters as nothing and as a space"
+          "date": "2026-12-01",
+          "subject": "Say that a connected app may see a check-in too"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Read licence numbers and expiry dates as they are"
+          "date": "2026-12-01",
+          "subject": "Replace the NEA list whole or not at all"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Say which permission a refused tool needs"
+          "date": "2026-12-01",
+          "subject": "Limit the size of request headers"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Ask for the permissions held as well as the missing ones"
+          "date": "2026-12-01",
+          "subject": "Give request headers a deadline"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Start the write permissions unticked"
+          "date": "2026-12-01",
+          "subject": "Read look-alike letters as the Latin ones people see"
         },
         {
-          "date": "2026-11-30",
-          "subject": "Keep Dira's older entries and comparison"
+          "date": "2026-12-01",
+          "subject": "Make logins from one address take turns"
         }
       ]
     },
