@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from contextlib import redirect_stdout
+from contextlib import chdir, redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -209,6 +209,73 @@ class PrivateProjects(unittest.TestCase):
     def test_a_team_project_stays_out_of_the_table(self):
         entry = projects.public_entry({"name": "Team", "folder": "team", "team": True}, {**READ, "private": False})
         self.assertNotIn("Team", projects.format_lately([entry]))
+
+
+class ReadingAllProjects(Quiet):
+    """A whole run: what is written, what is kept and what is not published."""
+
+    ONE = {"name": "Secret", "repo": "me/secret", "folder": "secret"}
+    TWO = {"name": "Open", "repo": "me/open", "folder": "open"}
+
+    def run_with(self, answers, known=(), *args):
+        """Run main() in an empty folder. `answers` maps a folder to what is read, or to the error reading it gives."""
+        def read(project):
+            answer = answers[project["folder"]]
+            if isinstance(answer, Exception):
+                raise answer
+            return dict(answer)
+
+        where = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(chdir(where))
+        data = Path(projects.DATA)
+        data.parent.mkdir(parents=True)
+        data.write_text(json.dumps({"projects": list(known)}))
+        Path(projects.README).write_text(f"{projects.START_MARKER}\n{projects.END_MARKER}\n")
+        wanted = [project for project in (self.ONE, self.TWO) if project["folder"] in answers]
+        with (
+            patch.object(projects, "PROJECTS", wanted),
+            patch.object(projects, "Local", lambda root: SimpleNamespace(read=read)),
+            patch.object(projects.os, "chdir"),
+            patch.object(sys, "argv", ["projects_sync_script.py", "--local", "..", *args]),
+        ):
+            projects.main()
+        return json.loads(data.read_text())["projects"]
+
+    def entry(self, project, **changes):
+        return {**projects.public_entry(project, {**READ, "private": False}), **changes}
+
+    def test_a_clone_of_a_project_github_never_described_is_taken_for_private(self):
+        [written] = self.run_with({"secret": {**READ, "private": None}})
+        self.assertTrue(written["private"])
+        self.assertIsNone(written["url"])
+        self.assertEqual(written["recent"], [])
+        self.assertNotIn("Add a secret thing", Path(projects.README).read_text())
+        self.assertNotIn("Add a secret thing", Path("content/home/projects/secret/CHANGELOG.md").read_text())
+
+    def test_a_clone_keeps_what_github_last_said(self):
+        [written] = self.run_with({"open": {**READ, "private": None}}, [self.entry(self.TWO)])
+        self.assertFalse(written["private"])
+        self.assertEqual(written["recent"], READ["recent"])
+
+    def test_a_project_that_cannot_be_read_keeps_its_last_data(self):
+        known = self.entry(self.TWO, commits=99)
+        written = self.run_with({"secret": READ, "open": projects.Unavailable("HTTP 504")}, [known])
+        self.assertEqual(written[1], known)
+
+    def test_a_project_never_read_is_left_out_and_the_rest_are_written(self):
+        written = self.run_with({"secret": projects.Unavailable("HTTP 504"), "open": {**READ, "private": False}})
+        self.assertEqual([entry["folder"] for entry in written], ["open"])
+
+    def test_nothing_read_fails_the_run_and_writes_nothing(self):
+        with self.assertRaises(SystemExit):
+            self.run_with({"secret": projects.Unavailable("HTTP 504")})
+        self.assertEqual(json.loads(Path(projects.DATA).read_text()), {"projects": []})
+        self.assertFalse(Path(projects.CONTENT).exists())
+
+    def test_a_dry_run_writes_nothing(self):
+        self.assertEqual(self.run_with({"open": {**READ, "private": False}}, (), "--dry-run"), [])
+        self.assertFalse(Path(projects.CONTENT).exists())
+        self.assertEqual(Path(projects.README).read_text(), f"{projects.START_MARKER}\n{projects.END_MARKER}\n")
 
 
 class CommitSubjects(unittest.TestCase):
