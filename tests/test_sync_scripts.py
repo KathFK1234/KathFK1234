@@ -120,6 +120,27 @@ class Checking(Quiet):
         self.assertEqual(self.check(projects.NoClone("no clone found"), True), "")
         self.assertIn("no clone found", self.check(projects.NoClone("no clone found"), False))
 
+    def report(self, found):
+        one = {"name": "Open", "repo": "me/open", "folder": "open"}
+        with patch.object(projects, "PROJECTS", [one]):
+            projects.check(SimpleNamespace(since=lambda *_: found), {"open": {"sha": "x", "date": "2026-11-01"}}, False)
+        return self.printed.getvalue()
+
+    def test_a_lost_mark_is_said_with_its_date(self):
+        self.assertIn("history rewritten or not fetched since the write-up was revised on 2026-11-01", self.report({"lost": True}))
+
+    def test_a_long_list_is_cut_and_says_so(self):
+        said = self.report({"count": 8, "new": [f"commit {number}" for number in range(8)]})
+        self.assertIn("8 new commits", said)
+        self.assertIn("commit 4\n", said)
+        self.assertNotIn("commit 5", said)
+        self.assertIn("... and 3 more", said)
+
+    def test_a_list_that_fits_is_shown_whole(self):
+        said = self.report({"count": 5, "new": [f"commit {number}" for number in range(5)]})
+        self.assertIn("commit 4\n", said)
+        self.assertNotIn("more", said)
+
 
 class ReadingFromGitHub(unittest.TestCase):
     def test_an_answer_that_is_not_json_keeps_what_was_known(self):
@@ -205,6 +226,12 @@ class PrivateProjects(unittest.TestCase):
         table = projects.format_lately([entry])
         self.assertIn("private work · 12 commits so far", table)
         self.assertNotIn("Add a secret thing", table)
+
+    def test_the_project_that_changed_last_comes_first(self):
+        older, newer = ({**projects.public_entry({"name": name, "folder": name}, READ), "updated": updated}
+                        for name, updated in (("Older", "2026-10-30"), ("Newer", "2026-11-02")))
+        table = projects.format_lately([older, newer])
+        self.assertLess(table.index("Newer"), table.index("Older"))
 
     def test_a_team_project_stays_out_of_the_table(self):
         entry = projects.public_entry({"name": "Team", "folder": "team", "team": True}, {**READ, "private": False})
