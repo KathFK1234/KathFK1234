@@ -636,6 +636,60 @@ class ActivityCard(unittest.TestCase):
         self.assertIn("2026-11-30: 2 contributions<", self.card(count=2))
 
 
+class DrawingTheCard(Quiet):
+    """A whole run of the activity card script."""
+
+    def run_with(self, status, payload, *args):
+        def raise_for_status():
+            if status >= 400:
+                raise activity.RequestException("failed", response=SimpleNamespace(status_code=status))
+
+        where = self.enterContext(tempfile.TemporaryDirectory())
+        self.card = Path(where, "activity.svg")
+        answer = SimpleNamespace(raise_for_status=raise_for_status, json=lambda: payload)
+        with (
+            patch.object(activity, "http", SimpleNamespace(post=lambda *_, **__: answer)),
+            patch.object(sys, "argv", ["activity_card_script.py", "--token", "t", "--output", str(self.card), *args]),
+        ):
+            return activity.main()
+
+    def weeks(self, *sundays):
+        return [{"contributionDays": [{"date": day, "contributionCount": 1, "contributionLevel": "NONE"}]} for day in sundays]
+
+    def answer(self, *sundays):
+        return {"data": {"user": {
+            "pullRequests": {"totalCount": 3}, "repositories": {"totalCount": 31},
+            "contributionsCollection": {"totalCommitContributions": 1, "restrictedContributionsCount": 1,
+                                        "contributionCalendar": {"totalContributions": 5, "weeks": self.weeks(*sundays)}},
+        }}}
+
+    def test_a_good_answer_is_drawn(self):
+        self.assertEqual(self.run_with(200, self.answer("2026-11-29")), 0)
+        self.assertIn("<svg", self.card.read_text(encoding="utf-8"))
+
+    def test_a_refused_or_failed_request_draws_nothing_and_fails_the_step(self):
+        self.assertEqual(self.run_with(401, self.answer("2026-11-29")), 1)
+        self.assertFalse(self.card.exists())
+
+    def test_an_answer_with_errors_draws_nothing_even_with_data_in_it(self):
+        with self.assertRaises(SystemExit):
+            self.run_with(200, {**self.answer("2026-11-29"), "errors": [{"message": "rate limited"}]})
+        self.assertFalse(self.card.exists())
+
+    def test_without_a_token_nothing_is_asked(self):
+        self.assertEqual(self.run_with(200, self.answer("2026-11-29"), "--token", ""), 1)
+        self.assertFalse(self.card.exists())
+
+    def test_a_dry_run_draws_nothing(self):
+        self.assertEqual(self.run_with(200, self.answer("2026-11-29"), "--dry-run"), 0)
+        self.assertFalse(self.card.exists())
+
+    def test_a_month_is_named_where_it_starts_but_not_in_a_cramped_first_or_last_column(self):
+        self.run_with(200, self.answer("2026-09-27", "2026-10-04", "2026-10-11", "2026-11-01", "2026-11-29", "2026-12-06"))
+        card = self.card.read_text(encoding="utf-8")
+        self.assertEqual([month for month in activity.MONTHS if f">{month}<" in card], ["Oct", "Nov"])
+
+
 class ReadingAClone(unittest.TestCase):
     """--local, against a real git repository."""
 
