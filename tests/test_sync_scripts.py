@@ -480,12 +480,12 @@ class MoodSync(Quiet):
         self.assertEqual(places, {"cold": ["Oslo"]})
         self.assertEqual(activities, [{"name": "Walk", "category": "outdoor", "aliases": ["hike"]}])
 
-    def run_main(self, document, sources):
+    def run_main(self, document, sources, *args):
         with tempfile.TemporaryDirectory() as folder:
             data, notes = Path(folder, "mood.json"), Path(folder, "API.md")
             data.write_text("last known", encoding="utf-8")
-            argv = ["mood_sync_script.py", "--data", str(data), "--notes", str(notes)]
-            with patch.object(sys, "argv", argv), patch.object(mood, "read_openapi", return_value=document), \
+            argv = ["mood_sync_script.py", "--data", str(data), "--notes", str(notes), *args]
+            with patch.object(sys, "argv", argv), patch.object(mood, "read_openapi", side_effect=[document]), \
                     patch.object(mood, "github_sources", return_value=sources):
                 try:
                     mood.main()
@@ -504,6 +504,64 @@ class MoodSync(Quiet):
         code, data = self.run_main(document, {"a.py": source})
         self.assertEqual(code, 0)
         self.assertIn("Oslo", data)
+
+    DOCUMENT = {"paths": {"/api/wellbeing/{location}": {"get": {"description": "Mood"}}}}
+    PLACES = 'COLD_PLACES = ("Oslo",)\n'
+    ACTIVITIES = 'ACTIVITIES = (Activity("Walk", "outdoor", ("hike",)),)\n'
+
+    def test_an_answer_missing_any_one_part_keeps_the_last_data(self):
+        for document, source in (({"paths": {}}, self.PLACES + self.ACTIVITIES), (self.DOCUMENT, self.PLACES), (self.DOCUMENT, self.ACTIVITIES)):
+            self.assertEqual(self.run_main(document, {"a.py": source}), (1, "last known"))
+
+    def test_a_dry_run_keeps_the_last_data(self):
+        self.assertEqual(self.run_main(self.DOCUMENT, {"a.py": self.PLACES + self.ACTIVITIES}, "--dry-run"), (0, "last known"))
+
+    def test_no_answer_keeps_the_last_data(self):
+        for error in (mood.RequestException("down"), OSError("no clone"), ValueError("not JSON")):
+            self.assertEqual(self.run_main(error, {}), (1, "last known"))
+
+    def test_a_list_holding_anything_but_names_is_left_out(self):
+        source = 'COLD_PLACES = ("Oslo", 3)\nODD_PLACES = 7\nACTIVITIES = (1, Activity("Walk", "outdoor", (4,)), Activity("Run", "outdoor", ("jog",)))\n'
+        places, activities = mood.read_vocabulary({"a.py": source})
+        self.assertEqual(places, {})
+        self.assertEqual([activity["name"] for activity in activities], ["Run"])
+
+    def test_the_notes_list_every_method_by_path(self):
+        document = {"paths": {
+            "/b": {"post": {"summary": "Sends"}, "get": {"summary": "Reads"}, "parameters": {}},
+            "/a": {"delete": {"summary": "Removes"}, "put": {"summary": "Replaces"}, "patch": {"summary": "Changes"}},
+        }}
+        rows = [line.split() for line in mood.format_api_notes(document).splitlines() if line.startswith("  ")]
+        self.assertEqual([row[:2] for row in rows], [["DELETE", "/a"], ["PATCH", "/a"], ["PUT", "/a"], ["GET", "/b"], ["POST", "/b"]])
+
+    def sources(self, failing=""):
+        """github_sources() against GitHub answering, with the address containing `failing` refused."""
+        listing = [{"type": kind, "name": name, "download_url": f"https://raw.example/{name}"}
+                   for kind, name in (("file", "a.py"), ("file", "notes.txt"), ("dir", "old.py"))]
+
+        def get(url, **_):
+            def raise_for_status():
+                if failing and failing in url:
+                    raise mood.RequestException("HTTP 500")
+            return SimpleNamespace(raise_for_status=raise_for_status, json=lambda: listing, text="x = 1")
+
+        with patch.object(mood, "http", SimpleNamespace(get=get)):
+            return mood.github_sources("me/app", None, None)
+
+    def test_only_python_files_are_read_from_the_repository(self):
+        self.assertEqual(self.sources(), {"a.py": "x = 1"})
+
+    def test_an_error_page_is_never_read_as_a_listing_a_module_or_the_service(self):
+        for failing in ("api.github.com", "raw.example"):
+            with self.assertRaises(mood.RequestException):
+                self.sources(failing)
+
+        def refuse():
+            raise mood.RequestException("HTTP 503")
+
+        answer = SimpleNamespace(raise_for_status=refuse, json=lambda: self.DOCUMENT)
+        with patch.object(mood, "http", SimpleNamespace(get=lambda *_, **__: answer)), self.assertRaises(mood.RequestException):
+            mood.read_openapi("https://api.example")
 
     def test_a_module_that_cannot_be_parsed_is_skipped(self):
         self.assertEqual(mood.read_vocabulary({"a.py": "def ("}), ({}, []))
