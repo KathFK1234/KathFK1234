@@ -298,19 +298,21 @@ function isFile(result: ReturnType<typeof readFile>): result is { name: string; 
   return typeof result === 'object' && result !== null && 'text' in result;
 }
 
-/** `-n 5` or `-5`. `missing` is set when `-n` comes last, with no number after it. */
+/** `-n 5`, `-n5` or `-5`. `missing` is set when `-n` comes last, with no number after it. */
 function lineCount(args: string[]): { count: number; operands: string[]; missing: boolean } {
   const operands: string[] = [];
   let count = 10;
   let missing = false;
+  const ask = (text: string) => {
+    const asked = Number(text);
+    count = Number.isInteger(asked) && asked >= 0 ? asked : 10;
+  };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '-n') {
       if (i + 1 >= args.length) missing = true;
-      else {
-        const asked = Number(args[++i]);
-        count = Number.isInteger(asked) && asked >= 0 ? asked : 10;
-      }
+      else ask(args[++i]);
     }
+    else if (args[i].startsWith('-n')) ask(args[i].slice(2));
     else if (/^-\d+$/.test(args[i])) count = Number(args[i].slice(1));
     else operands.push(args[i]);
   }

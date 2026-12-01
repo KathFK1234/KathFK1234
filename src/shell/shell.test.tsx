@@ -315,6 +315,12 @@ describe('commands', () => {
       expect(await run(`head -n ${bad} projects/kazi-hakika/README.md`), bad).toBe(await run('head projects/kazi-hakika/README.md'));
       expect(await run(`tail -n ${bad} projects/kazi-hakika/README.md`), bad).toBe(await run('tail projects/kazi-hakika/README.md'));
     }
+    // The count may sit right against the -n
+    const readme = 'projects/kazi-hakika/README.md';
+    for (const command of ['head', 'tail']) {
+      for (const n of ['0', '2', '12', 'abc', '-3']) expect(await run(`${command} -n${n} ${readme}`), n).toBe(await run(`${command} -n ${n} ${readme}`));
+    }
+    expect(await run(`head -n2 ${readme}`)).not.toBe(await run(`head ${readme}`));
     expect(await run('head -n')).toMatch(/option requires an argument -- n/);
     expect(await run('tail README.md -n')).toMatch(/option requires an argument -- n/);
   });
