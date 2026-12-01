@@ -1401,7 +1401,8 @@ export const commands: Command[] = [
 
       const command = findCommand(name);
       if (!command) {
-        const closest = closestCommand(name);
+        // A word that names a link, a project or hiring is not a slip for a command
+        const closest = commandsFor(name).length ? undefined : closestCommand(name);
         return (
           <>
             <Warn>No manual entry for {name}.</Warn>{'\n'}

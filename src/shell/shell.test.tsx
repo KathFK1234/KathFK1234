@@ -259,6 +259,7 @@ describe('commands', () => {
     expect(await run('man')).toMatch(/What manual page do you want\?.*man [a-z]+.*man man.*help/s);
     expect(await run('man grpe')).toMatch(/No manual entry for grpe.*did you mean man grep\?/s);
     expect(await run('man zzzzzz')).not.toMatch(/did you mean/);
+    expect(await run('man mail')).not.toMatch(/did you mean/);
     expect(await run('man grep')).toMatch(/GREP\(1\).*NAME.*SYNOPSIS.*EXAMPLES.*grep psychology.*NOTES.*SEE ALSO.*man find/s);
     expect(await run('man languages')).toMatch(/STACK\(1\).*ALIASES\s+languages/s);
 
