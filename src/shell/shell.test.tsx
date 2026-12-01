@@ -402,6 +402,67 @@ describe('commands', () => {
     expect(ctx.state.mode).toBeNull();
   });
 
+  it('answers a line that sounds like crisis before the open question, and drops the question', async () => {
+    const { ctx, run } = shell();
+    await run('whoami');
+    expect(await run('i want to die')).toMatch(/Kenya Red Cross/);
+    expect(ctx.state.mode).toBeNull();
+    expect(await run('pwd')).toBe('/home/katheu');
+  });
+
+  it('takes hire-me for an answer to the open question', async () => {
+    const { run } = shell();
+    await run('whoami');
+    expect(await run('hire-me')).toMatch(/hiring profile/);
+  });
+
+  it('cuts a long search and says how much it left out, whatever the case', async () => {
+    const { run } = shell();
+    const found = await run('grep e');
+    const [hits, more] = [found.match(/:\d+: /g)!.length, Number(/… and (\d+) more matches/.exec(found)![1])];
+    const all = walk([]).reduce((sum, { node }) => sum + (node.type === 'file' ? node.content.split('\n').filter(line => /e/i.test(line)).length : 0), 0);
+    expect(hits).toBe(30);
+    expect(hits + more).toBe(all);
+    expect(await run('grep PSYCHOLOGY')).toBe((await run('grep psychology')));
+    expect(await run('grep zzzznotthere')).not.toMatch(/more matches/);
+  });
+
+  it('draws a tree to the depth asked for, folders first, and says when there is more below', async () => {
+    const { run } = shell();
+    const shallow = await run('tree -L 1');
+    expect(shallow).not.toMatch(/│ {3}|^ {4}/m);
+    expect(shallow).toMatch(/go deeper with tree -L 2/);
+    expect(shallow.indexOf('research/')).toBeLessThan(shallow.indexOf('contact.txt'));
+    expect(await run('tree projects/kazi-hakika')).not.toMatch(/go deeper/);
+  });
+
+  it('shows three changes a project, the latest project first, and the whole list of one asked for', async () => {
+    const { run } = shell();
+    const known = projectData.projects.filter(project => project.recent.length > 3);
+    const overview = await run('updates');
+    const order = [...projectData.projects].sort((a, b) => b.updated.localeCompare(a.updated)).map(project => overview.indexOf(project.name + ' —'));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order[0]).toBeGreaterThanOrEqual(0);
+    const dates = (text: string) => text.match(/\d{4}-\d{2}-\d{2}(?! ·)/g)!.length;
+    for (const { folder, recent } of known) expect(dates(await run(`updates ${folder}`)), folder).toBeGreaterThanOrEqual(recent.length);
+    expect(dates(overview)).toBeLessThanOrEqual(projectData.projects.length * 5);
+  });
+
+  it('says how long the visit has lasted in seconds, minutes, then hours', async () => {
+    const { ctx, run } = shell();
+    for (const [seconds, said] of [[5, 'up 5 sec,'], [59, 'up 59 sec,'], [60, 'up 1 min,'], [59 * 60, 'up 59 min,'], [3660, 'up 1 h 1 min,']] as const) {
+      ctx.state.startedAt = Date.now() - seconds * 1000;
+      expect(await run('uptime')).toContain(said);
+    }
+  });
+
+  it('leaves a name it does not know in echo, and answers sudo rm', async () => {
+    const { run } = shell();
+    expect(await run('echo $NOPE $USER')).toBe('$NOPE visitor');
+    expect(await run('sudo rm -rf x')).toMatch(/the universe has backups/);
+    expect(await run('sudo rmdir')).toMatch(/sudoers/);
+  });
+
   it('keeps the legacy two-word commands and is case-insensitive', async () => {
     const { run } = shell();
     expect(await run('sudo hire-me')).toMatch(/access granted/);
