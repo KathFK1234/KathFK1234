@@ -1968,9 +1968,10 @@ function projectNamed(word: string): string | undefined {
   return listDir(projects).find(node => node.type === 'dir' && squeezed(node.name).startsWith(wanted))?.name;
 }
 
-/** The link a word names, however it is hyphenated. */
+/** The link a word names, however it is hyphenated. Mail is the email address. */
 function linkNamed(word: string): string | undefined {
-  return Object.keys(LINKS).find(name => name === squeezed(word));
+  const wanted = squeezed(word) === 'mail' ? 'email' : squeezed(word);
+  return Object.keys(LINKS).find(name => name === wanted);
 }
 
 /** How to read a folder: its README if it has one, otherwise what is in it. */

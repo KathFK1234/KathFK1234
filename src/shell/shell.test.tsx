@@ -410,6 +410,7 @@ describe('commands', () => {
     for (const name of ['kazi-hakika', 'kazihakika', 'Kazi-Hakika', 'kazi hakika']) expect(await run(`open ${name}`), name).toMatch(/opening kazihakika/);
     expect(open).toHaveBeenCalledTimes(4);
     expect(await run('open git-hub now')).toMatch(/opening github/);
+    expect(await run('open mail')).toMatch(/opening email/);
     expect(await run('open healing-hive')).toMatch(/no link or file called.*cat ~\/projects\/healing-hive\/README\.md/s);
     expect(await run('open nothing')).toMatch(/no link or file called.*try open github/s);
     vi.unstubAllGlobals();
@@ -418,7 +419,7 @@ describe('commands', () => {
   it('points a word for a link, a project or hiring at what answers it, rather than guessing at a typo', async () => {
     const { run } = shell();
     expect(await run('github')).toMatch(/did you mean open github/);
-    expect(await run('email')).toMatch(/did you mean open email/);
+    for (const word of ['email', 'e-mail', 'mail', 'MAIL']) expect(await run(word), word).toMatch(/did you mean open email\?/);
     for (const word of ['hire', 'hiring', 'recruiting', 'job', 'jobs', 'work', 'career', 'careers']) expect(await run(word), word).toMatch(/did you mean hire-me or experience/);
     for (const word of ['kazi', 'kazi hakika', 'Kazi-Hakika', 'kazihakika']) {
       expect(await run(word), word).toContain('cat ~/projects/kazi-hakika/README.md');
