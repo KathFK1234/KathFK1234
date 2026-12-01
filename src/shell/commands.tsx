@@ -1133,7 +1133,7 @@ export const commands: Command[] = [
           </>
         );
       }
-      const result = readFile('wc', ctx.state.cwd, operands[0], ['wc', ...args.filter(arg => arg !== operands[0])].join(' '));
+      const result = readFile('wc', ctx.state.cwd, operands[0], ['wc', ...args.filter(arg => !operands.includes(arg))].join(' '));
       if (!isFile(result)) return result;
       const lines = result.text.split('\n').length - 1;
       const words = result.text.split(/\s+/).filter(Boolean).length;

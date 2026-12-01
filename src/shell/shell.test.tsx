@@ -335,6 +335,7 @@ describe('commands', () => {
     expect((await run('wc -cl contact.txt')).trim().split(/ +/)).toEqual([lines, characters, 'contact.txt']);
     expect(await run('wc -l')).toMatch(/missing file operand/);
     expect(await run('wc -l projects/kazi-hakika')).toContain('try wc -l projects/kazi-hakika/README.md');
+    expect(await run('wc -l projects/kazi-hakika notes')).toContain('try wc -l projects/kazi-hakika/README.md');
     expect(await run('cat -n contact.txt')).toBe(await run('cat contact.txt'));
     expect(await run('ls -1')).toBe(await run('ls'));
     expect(await run('tree -L1')).toBe(await run('tree -L 1'));
