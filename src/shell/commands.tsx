@@ -217,7 +217,7 @@ function splitFlags(args: string[]): { flags: string; operands: string[] } {
   const operands: string[] = [];
   let flags = '';
   for (const arg of args) {
-    if (/^-[a-zA-Z]+$/.test(arg)) flags += arg.slice(1);
+    if (/^-[a-zA-Z0-9]+$/.test(arg)) flags += arg.slice(1);
     else operands.push(arg);
   }
   return { flags, operands };
@@ -1059,8 +1059,9 @@ export const commands: Command[] = [
     aliases: ['less', 'more', 'bat'],
     completes: 'paths',
     run: (args, ctx) => {
-      if (!args.length) return '(=^.^=)\nhehehe\nI love cats :)';
-      return args.map((target, index) => {
+      const { operands } = splitFlags(args);
+      if (!operands.length) return '(=^.^=)\nhehehe\nI love cats :)';
+      return operands.map((target, index) => {
         const result = readFile('cat', ctx.state.cwd, target);
         return (
           <Fragment key={index}>
@@ -1119,11 +1120,12 @@ export const commands: Command[] = [
   {
     name: 'wc',
     summary: 'count lines, words, and characters in a file',
-    usage: 'wc file',
+    usage: 'wc [-l] [-w] [-c] file',
     group: 'files',
     completes: 'paths',
     run: (args, ctx) => {
-      if (!args.length) {
+      const { flags, operands } = splitFlags(args);
+      if (!operands.length) {
         return (
           <>
             <Warn>wc: missing file operand</Warn>{'\n'}
@@ -1131,11 +1133,13 @@ export const commands: Command[] = [
           </>
         );
       }
-      const result = readFile('wc', ctx.state.cwd, args[0]);
+      const result = readFile('wc', ctx.state.cwd, operands[0], ['wc', ...args.filter(arg => arg !== operands[0])].join(' '));
       if (!isFile(result)) return result;
       const lines = result.text.split('\n').length - 1;
       const words = result.text.split(/\s+/).filter(Boolean).length;
-      return `${String(lines).padStart(6)} ${String(words).padStart(6)} ${String(result.text.length).padStart(6)} ${result.name}`;
+      const counts: [string, number][] = [['l', lines], ['w', words], ['c', result.text.length]];
+      const asked = counts.filter(([flag]) => flags.includes(flag));
+      return [...(asked.length ? asked : counts).map(([, count]) => String(count).padStart(6)), result.name].join(' ');
     },
   },
   {
@@ -1241,7 +1245,9 @@ export const commands: Command[] = [
       let depth = 3;
       const rest: string[] = [];
       for (let i = 0; i < args.length; i++) {
-        if (args[i] === '-L' && args[i + 1]) depth = Math.max(1, Number(args[++i]) || 3);
+        const attached = /^-L(\d+)$/.exec(args[i]);
+        if (attached) depth = Math.max(1, Number(attached[1]) || 3);
+        else if (args[i] === '-L' && args[i + 1]) depth = Math.max(1, Number(args[++i]) || 3);
         else rest.push(args[i]);
       }
       const { flags, operands } = splitFlags(rest);

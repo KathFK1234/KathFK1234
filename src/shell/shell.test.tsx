@@ -325,6 +325,23 @@ describe('commands', () => {
     expect(await run('tail README.md -n')).toMatch(/option requires an argument -- n/);
   });
 
+  it('takes an option for an option, not for a file', async () => {
+    const { run } = shell();
+    expect(await run('wc contact.txt')).toMatch(/^ +\d+ +\d+ +\d+ contact\.txt$/);
+    const [lines, words, characters] = (await run('wc contact.txt')).trim().split(/ +/);
+    expect((await run('wc -l contact.txt')).trim()).toBe(`${lines} contact.txt`);
+    expect((await run('wc contact.txt -w')).trim()).toBe(`${words} contact.txt`);
+    expect((await run('wc -cl contact.txt')).trim().split(/ +/)).toEqual([lines, characters, 'contact.txt']);
+    expect(await run('wc -l')).toMatch(/missing file operand/);
+    expect(await run('wc -l projects/kazi-hakika')).toContain('try wc -l projects/kazi-hakika/README.md');
+    expect(await run('cat -n contact.txt')).toBe(await run('cat contact.txt'));
+    expect(await run('ls -1')).toBe(await run('ls'));
+    expect(await run('tree -L1')).toBe(await run('tree -L 1'));
+    expect(await run('tree -L2 projects')).toBe(await run('tree -L 2 projects'));
+    expect(await run('tree -L0')).toBe(await run('tree -L 0'));
+    expect(await run('tree -L10')).toBe(await run('tree -L 10'));
+  });
+
   it('searches real file contents and names', async () => {
     const { run } = shell();
     expect(await run('grep friction')).toMatch(/\.\/notes\/systems-thinking\/friction\.md:\d+:/);
