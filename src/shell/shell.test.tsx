@@ -128,6 +128,9 @@ describe('commands', () => {
     const note = await run('cat projects/chema-backend/README.md');
     expect(note).toMatch(/before it had any real users/);
     expect(note).not.toMatch(/Chakula Africa/);
+    // Katheu asked (2026-12-02) for the people Chema was built with to be named, as on LinkedIn
+    expect(projects.replace(/\s+/g, ' ')).toContain('built at Chakula (now Nawiri) in 2026 with Ben and Emmanuel.');
+    expect(note.replace(/\s+/g, ' ')).toContain('(Feb 2026 to Apr 2026), with Ben and Emmanuel.');
   });
 
   it('lists the published poems under writing, also as poems and publications', async () => {

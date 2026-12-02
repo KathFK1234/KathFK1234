@@ -176,7 +176,7 @@ A RAG backend for food-system intelligence. A Llama model served through Groq an
 
 `FastAPI` `PostgreSQL` `Llama` `Groq` `RAG` `Docker`
 
-Built at Chakula (now Nawiri) · source is private
+Built at Chakula (now Nawiri) with Ben and Emmanuel · source is private
 
 <br>
 

@@ -1,6 +1,6 @@
 # Chema: a RAG backend for food-system intelligence
 
-Built during my internship as a Back End Developer at Chakula, now Nawiri (Feb 2026 to Apr 2026).
+Built during my internship as a Back End Developer at Chakula, now Nawiri (Feb 2026 to Apr 2026), with Ben and Emmanuel.
 
 Ask Chema a question about food and farming, and a Llama model served through Groq answers from retrieval over agricultural datasets, so the answer stays grounded in real data rather than in whatever the model half-remembers.
 
