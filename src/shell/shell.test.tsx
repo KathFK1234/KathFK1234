@@ -1191,7 +1191,7 @@ describe('updates', () => {
     expect(output).not.toMatch(/\bdira\b/i);
     // The note names the features that are built and off, and must say so until they are on
     const note = (await run('cat projects/kazi-hakika/README.md')).replace(/\s+/g, ' ');
-    expect(note).toContain('a connector for Claude and ChatGPT, and Dira, opt-in career check-ins: both built, and switched off for now');
+    expect(note).toContain('a connector for Claude and ChatGPT, and Dira, opt-in career check-ins and a career map: both built, and switched off for now');
     expect(note).toContain('A connector is built too, and switched off: no app can connect');
     expect(note).toContain('only reading the tracker starts ticked');
     expect(note).not.toContain('can untick');
