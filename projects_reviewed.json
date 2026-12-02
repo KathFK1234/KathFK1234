@@ -1,22 +1,22 @@
 {
   "healing-hive": {
-    "sha": "8af150dabed174f9e1b9940398a865c20d6c5d75",
-    "date": "2026-11-26"
+    "sha": "33936b4b63489268a88e0093f9919fd2fb5d8534",
+    "date": "2026-12-02"
   },
   "moodforecast-ai": {
-    "sha": "fde47d609beabd32f77dac17e81fa6169400b549",
-    "date": "2026-11-26"
+    "sha": "bf027ce88c5b32a8ee25c167e539529c48bc056a",
+    "date": "2026-12-02"
   },
   "murengeti-lab": {
-    "sha": "c0b7d5907ec0b86b7816775538633536991df944",
-    "date": "2026-11-26"
+    "sha": "b55e77ffbd4f9d2925cdb51bb184bc782facfb23",
+    "date": "2026-12-02"
   },
   "mindconnect": {
     "sha": "8f1a94f5ad792fd2787c5942437774e38c98fe42",
     "date": "2025-09-25"
   },
   "kazi-hakika": {
-    "sha": "d6e4546057cdc651840ac758b8c69b067224750c",
-    "date": "2026-12-01"
+    "sha": "db171d9f9b95926ca7af592ce846933598be6183",
+    "date": "2026-12-02"
   }
 }
