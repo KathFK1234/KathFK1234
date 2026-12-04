@@ -7,9 +7,49 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-11-26",
-      "commits": 262,
+      "updated": "2026-12-02",
+      "commits": 272,
       "recent": [
+        {
+          "date": "2026-12-02",
+          "subject": "Update eslint from 10.14.0 to 10.16.0"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update vite from 8.3.7 to 8.4.1"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update lucide-react from 1.70.0 to 1.85.0"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update react-router-dom from 7.18.5 to 7.18.7"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update @tanstack/react-query from 5.107.1 to 5.108.4"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update nodemailer from 10.4.0 to 10.6.2"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update express-rate-limit from 8.7.3 to 8.7.5"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update mongoose from 9.12.0 to 9.13.1"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Refresh cross-spawn to 7.1.2 to close the Windows batch-file command injection advisory"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Raise minimatch to 11.0.10 so long wildcard patterns no longer compile in quadratic time"
+        },
         {
           "date": "2026-11-26",
           "subject": "Test that the Railway settings file keeps every deploy setting the API needs"
@@ -17,46 +57,6 @@
         {
           "date": "2026-11-26",
           "subject": "Move Railway's API settings from railway.json to .railway/railway.ts"
-        },
-        {
-          "date": "2026-11-14",
-          "subject": "Hold each start command to the entry path it runs from in the start-command test"
-        },
-        {
-          "date": "2026-11-14",
-          "subject": "Raise the API's heap limit to 512 MB so a burst of large requests can't crash it"
-        },
-        {
-          "date": "2026-11-14",
-          "subject": "Test that the database pool keeps its limits"
-        },
-        {
-          "date": "2026-11-14",
-          "subject": "Keep at most ten database connections and close idle ones after a minute"
-        },
-        {
-          "date": "2026-11-14",
-          "subject": "Start the API with node itself and a heap limit sized for it, to cut its memory on Railway"
-        },
-        {
-          "date": "2026-11-12",
-          "subject": "Keep the public header on one row on screens narrower than 320 px"
-        },
-        {
-          "date": "2026-11-12",
-          "subject": "Name Healing Hive in the landing page's opening text"
-        },
-        {
-          "date": "2026-11-12",
-          "subject": "Keep the public header from covering the screen with large text"
-        },
-        {
-          "date": "2026-11-12",
-          "subject": "Show Get help in the public top bar on phones too"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Have the companion give the GBV and child helplines to someone being abused"
         }
       ]
     },
@@ -67,9 +67,45 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-11-26",
-      "commits": 345,
+      "updated": "2026-12-02",
+      "commits": 354,
       "recent": [
+        {
+          "date": "2026-12-02",
+          "subject": "Update the railway package to 3.17.0"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update pytest-asyncio to 1.5.0"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update pyflakes to 4.1.0"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update pydantic-settings to 2.16.3"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update Playwright to 1.65.2"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update httpx2 and httpcore2 to 2.16.2"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update FastAPI to 0.165.0"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update SQLModel to 0.0.50"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update SQLAlchemy to 2.1.9"
+        },
         {
           "date": "2026-11-26",
           "subject": "Give the Railway CLI version that .railway/railway.ts needs"
@@ -81,42 +117,6 @@
         {
           "date": "2026-11-26",
           "subject": "Say that a new Railway project needs its settings applied from .railway/railway.ts"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Move Railway's settings from backend/railway.toml to .railway/railway.ts"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Test that picks learn what a visitor likes and follow a change of taste"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Delete faded learning votes from the browser"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Forget rounded visitor positions on time"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Take a tapped town's dot away with its pop-up"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Log a failing reverse lookup, without the point"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Mention choose= and suited in the README's endpoint table"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Word the family why-line so it reads for every family"
-        },
-        {
-          "date": "2026-11-16",
-          "subject": "Only say a pick was liked when likes outweigh dislikes"
         }
       ]
     },
@@ -127,9 +127,49 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-11-26",
-      "commits": 396,
+      "updated": "2026-12-02",
+      "commits": 406,
       "recent": [
+        {
+          "date": "2026-12-02",
+          "subject": "Say in the smoke test's output why its proxy answered 502, when the backend it passes /api to fails"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Test that a PDF's own text is read for the import preview, with no stand-in for pypdf"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Ignore plain .sql files as well as .dump and .sql.gz, since a pg_dump holds student records"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Make frontend-install fail when package-lock.json does not match package.json, as npm ci in the image would"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Drop the old MURENGETI_ variables from backend/.env.example, which the APP_NAME and ENVIRONMENT lines below overrode"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Record in the architecture decisions that sign-up and sign-in timing can show whether an email has an account, accepted for now"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Upgrade pypdf from 6.21.4 to 7.1.1, allowing 7.x in pyproject.toml"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update the frontend's locked packages within their ranges: react-router-dom 7.18.7, vite 8.3.8, puppeteer-core 25.18.1"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update ws, used by the smoke test's puppeteer-core, from 8.22.0 to 8.23.0 for GHSA-37g9-w4hg-h9qr"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Update the backend's pinned packages to the newest releases their ranges allow"
+        },
         {
           "date": "2026-11-26",
           "subject": "Say in the README how to go back after a Railway settings change that breaks a deploy"
@@ -137,46 +177,6 @@
         {
           "date": "2026-11-26",
           "subject": "Say in the README that Railway settings are changed in .railway/railway.ts, not on the dashboard"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Mark the root package as an ES module so Node reads .railway/railway.ts without reparsing it"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Name the root package murengeti_sys and mark it private"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Move Railway's service settings from railway.toml to .railway/railway.ts"
-        },
-        {
-          "date": "2026-11-12",
-          "subject": "Delete kept roster and equipment files once imported, and after 30 days when only looked at"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Clear a school's applicant name and email when its educator is deleted"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Clear every uploader name on a school's kept files when its educator is deleted, not only their current one"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Say in the README that equipment details hide student names and that an educator who leaves loses repository access"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Take back an educator's read access to the projects repository when they leave or change their username"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Clear a deleted account's name from its school's kept uploads"
-        },
-        {
-          "date": "2026-11-11",
-          "subject": "Take student names out of equipment details for the warehouse admin and when a student is deleted"
         }
       ]
     },
@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-01",
-      "commits": 225,
+      "updated": "2026-12-02",
+      "commits": 246,
       "recent": [
         {
-          "date": "2026-12-01",
-          "subject": "Clear an error once the next try works"
+          "date": "2026-12-02",
+          "subject": "Say the handle is saved and keep focus on the page"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Warn when an app may both read Dira and post to the board"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Choose the handle after confirming the email"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Add an item without a link when the links are used up"
+        },
+        {
+          "date": "2026-12-02",
+          "subject": "Cut long map labels between characters"
         },
         {
           "date": "2026-12-01",
-          "subject": "Test the limits and filters nothing tested"
+          "subject": "Say that a map counts as using an account"
         },
         {
           "date": "2026-12-01",
-          "subject": "Count patterns from the few columns they need"
+          "subject": "List reminders by their place"
         },
         {
           "date": "2026-12-01",
-          "subject": "Give the web tests longer to wait"
+          "subject": "Add an entry once however often it is tapped"
         },
         {
           "date": "2026-12-01",
-          "subject": "Clear the error once deleting a check-in works"
+          "subject": "Keep map edits made while a save is on its way"
         },
         {
           "date": "2026-12-01",
-          "subject": "List Dira in what the download holds"
+          "subject": "Delete suggestions together with the map"
         },
         {
           "date": "2026-12-01",
-          "subject": "Say that a connected app may see a check-in too"
+          "subject": "Isolate an app's words in map suggestions"
         },
         {
           "date": "2026-12-01",
-          "subject": "Replace the NEA list whole or not at all"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Limit the size of request headers"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Give request headers a deadline"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Read look-alike letters as the Latin ones people see"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Make logins from one address take turns"
+          "subject": "Test the map's filters and caps by themselves"
         }
       ]
     },

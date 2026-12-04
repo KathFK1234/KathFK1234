@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose |
 
-<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-11-27</sub>
+<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-04</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,13 +111,13 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 47.8%" : 1857.4
-    "TypeScript · 20.3%" : 790.0
-    "JavaScript · 19.0%" : 737.3
-    "CSS · 7.6%" : 295.1
-    "HTML · 3.4%" : 130.8
-    "C · 1.6%" : 62.7
-    "Ruby · 0.3%" : 10.1
+    "Python · 50.3%" : 2274.4
+    "TypeScript · 22.1%" : 998.6
+    "JavaScript · 16.4%" : 741.0
+    "CSS · 6.7%" : 304.5
+    "HTML · 2.9%" : 131.3
+    "C · 1.4%" : 62.7
+    "Ruby · 0.2%" : 10.1
 ```
 <!-- languages:end -->
 
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Kazi Hakika | 2026-12-01 | Clear an error once the next try works |
-| Healing Hive | 2026-11-26 | Test that the Railway settings file keeps every deploy setting the API needs |
-| MoodForecast AI | 2026-11-26 | Give the Railway CLI version that .railway/railway.ts needs |
-| Murengeti Lab System | 2026-11-26 | Say in the README how to go back after a Railway settings change that breaks a deploy |
+| Healing Hive | 2026-12-02 | Update eslint from 10.14.0 to 10.16.0 |
+| MoodForecast AI | 2026-12-02 | Update the railway package to 3.17.0 |
+| Murengeti Lab System | 2026-12-02 | Say in the smoke test's output why its proxy answered 502, when the backend it passes /api to fails |
+| Kazi Hakika | 2026-12-02 | Say the handle is saved and keep focus on the page |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

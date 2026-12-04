@@ -4,27 +4,27 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 1901950,
+      "bytes": 2329014,
       "repos": 13
     },
     {
       "name": "TypeScript",
-      "bytes": 808995,
+      "bytes": 1022592,
       "repos": 5
     },
     {
       "name": "JavaScript",
-      "bytes": 755025,
+      "bytes": 758827,
       "repos": 9
     },
     {
       "name": "CSS",
-      "bytes": 302211,
+      "bytes": 311763,
       "repos": 11
     },
     {
       "name": "HTML",
-      "bytes": 133980,
+      "bytes": 134473,
       "repos": 13
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "name": "Shell",
-      "bytes": 25202,
+      "bytes": 25243,
       "repos": 10
     },
     {
@@ -135,5 +135,5 @@
       "repos": 2
     }
   ],
-  "updated": "2026-11-27"
+  "updated": "2026-12-04"
 }
