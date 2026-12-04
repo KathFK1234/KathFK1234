@@ -14,7 +14,7 @@ It is live and in early development. The private tracker, the checker, the board
   your own AI  copy a context pack of your applications into any chatbot, or download the coaching rules
   not on yet   a connector for Claude and ChatGPT, and Dira, opt-in career check-ins and a career map: both built, and switched off for now
 
-Visitors who are not signed in get a landing page that says what it is. The app comes in light and dark, with its font served by the app itself, so a visit makes no request to a font service. Buttons, menu links and text fields are at least 44 pixels tall for a finger, nothing scrolls sideways on a 320-pixel phone, and a field the server refuses shows its error underneath and takes the focus, without the raw field name. Password managers can save the email as the login.
+Visitors who are not signed in get a landing page that says what it is. The app comes in light and dark, with its font served by the app itself, so a visit makes no request to a font service. Buttons, menu links and text fields are at least 44 pixels tall for a finger, nothing scrolls sideways on a 320-pixel phone, and a field the server refuses shows its error underneath and takes the focus, without the raw field name. Saving your handle shows a message that it is saved, and the keyboard focus moves to it rather than getting lost. Password managers can save the email as the login.
 
 ## Is this job real?
 
