@@ -2,8 +2,10 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  272 commits · first 2026-10-06 · latest 2026-12-02
+  274 commits · first 2026-10-06 · latest 2026-12-04
 
+  2026-12-04  Say in the README that railway.ts also sets the database's settings
+  2026-12-04  Set aside less memory in the MongoDB service
   2026-12-02  Update eslint from 10.14.0 to 10.16.0
   2026-12-02  Update vite from 8.3.7 to 8.4.1
   2026-12-02  Update lucide-react from 1.70.0 to 1.85.0
@@ -14,7 +16,5 @@ Written by a script from the repository's own history, so this list keeps up as 
   2026-12-02  Update mongoose from 9.12.0 to 9.13.1
   2026-12-02  Refresh cross-spawn to 7.1.2 to close the Windows batch-file command injection advisory
   2026-12-02  Raise minimatch to 11.0.10 so long wildcard patterns no longer compile in quadratic time
-  2026-11-26  Test that the Railway settings file keeps every deploy setting the API needs
-  2026-11-26  Move Railway's API settings from railway.json to .railway/railway.ts
 
 From anywhere in this terminal, `updates` shows the same for every project.

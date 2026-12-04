@@ -111,10 +111,10 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.3%" : 2274.4
-    "TypeScript · 22.1%" : 998.6
-    "JavaScript · 16.4%" : 741.0
-    "CSS · 6.7%" : 304.5
+    "Python · 50.3%" : 2287.6
+    "TypeScript · 22.1%" : 1007.0
+    "JavaScript · 16.3%" : 742.0
+    "CSS · 6.7%" : 306.0
     "HTML · 2.9%" : 131.3
     "C · 1.4%" : 62.7
     "Ruby · 0.2%" : 10.1
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-02 | Update eslint from 10.14.0 to 10.16.0 |
-| MoodForecast AI | 2026-12-02 | Update the railway package to 3.17.0 |
-| Murengeti Lab System | 2026-12-02 | Say in the smoke test's output why its proxy answered 502, when the backend it passes /api to fails |
-| Kazi Hakika | 2026-12-02 | Say the handle is saved and keep focus on the page |
+| Healing Hive | 2026-12-04 | Say in the README that railway.ts also sets the database's settings |
+| MoodForecast AI | 2026-12-04 | Say how to report a security problem |
+| Murengeti Lab System | 2026-12-04 | Close the backend's pooled database connections when the server stops |
+| Kazi Hakika | 2026-12-04 | Fix the smoke test for handles chosen after confirming the email |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

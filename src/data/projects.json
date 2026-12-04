@@ -7,9 +7,17 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-02",
-      "commits": 272,
+      "updated": "2026-12-04",
+      "commits": 274,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Say in the README that railway.ts also sets the database's settings"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Set aside less memory in the MongoDB service"
+        },
         {
           "date": "2026-12-02",
           "subject": "Update eslint from 10.14.0 to 10.16.0"
@@ -49,14 +57,6 @@
         {
           "date": "2026-12-02",
           "subject": "Raise minimatch to 11.0.10 so long wildcard patterns no longer compile in quadratic time"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Test that the Railway settings file keeps every deploy setting the API needs"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Move Railway's API settings from railway.json to .railway/railway.ts"
         }
       ]
     },
@@ -67,9 +67,29 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-02",
-      "commits": 354,
+      "updated": "2026-12-04",
+      "commits": 359,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Say how to report a security problem"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Say in the backend README when cached answers are forgotten"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Keep fewer idle PostgreSQL connections open"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Don't load uvicorn's websocket support, which the app never uses"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Forget cached forecasts and searches once nothing can use them"
+        },
         {
           "date": "2026-12-02",
           "subject": "Update the railway package to 3.17.0"
@@ -97,26 +117,6 @@
         {
           "date": "2026-12-02",
           "subject": "Update FastAPI to 0.165.0"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update SQLModel to 0.0.50"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update SQLAlchemy to 2.1.9"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Give the Railway CLI version that .railway/railway.ts needs"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Say the Railway plan's builder line is expected"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Say that a new Railway project needs its settings applied from .railway/railway.ts"
         }
       ]
     },
@@ -127,9 +127,25 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-02",
-      "commits": 406,
+      "updated": "2026-12-04",
+      "commits": 410,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Close the backend's pooled database connections when the server stops"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Label the Inventory import's file input for screen readers"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Put the row buttons on Lessons, Inventory and Projects beside the row's toggle, not inside its <summary>"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Let CI be started by hand on main, since a run GitHub refused to start cannot be re-run"
+        },
         {
           "date": "2026-12-02",
           "subject": "Say in the smoke test's output why its proxy answered 502, when the backend it passes /api to fails"
@@ -161,22 +177,6 @@
         {
           "date": "2026-12-02",
           "subject": "Update the frontend's locked packages within their ranges: react-router-dom 7.18.7, vite 8.3.8, puppeteer-core 25.18.1"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update ws, used by the smoke test's puppeteer-core, from 8.22.0 to 8.23.0 for GHSA-37g9-w4hg-h9qr"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update the backend's pinned packages to the newest releases their ranges allow"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Say in the README how to go back after a Railway settings change that breaks a deploy"
-        },
-        {
-          "date": "2026-11-26",
-          "subject": "Say in the README that Railway settings are changed in .railway/railway.ts, not on the dashboard"
         }
       ]
     },
@@ -187,9 +187,37 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-02",
-      "commits": 246,
+      "updated": "2026-12-04",
+      "commits": 253,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Fix the smoke test for handles chosen after confirming the email"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Record the made-up database URL in the wait test as a known test value"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Wait for a sleeping database instead of failing"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Keep Settings and long words within narrow screens with large text"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Keep a saved handle on screen when reloading the account fails"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Say when a new map item is left unlinked"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Ask for the temporary name when no handle is chosen yet"
+        },
         {
           "date": "2026-12-02",
           "subject": "Say the handle is saved and keep focus on the page"
@@ -209,34 +237,6 @@
         {
           "date": "2026-12-02",
           "subject": "Cut long map labels between characters"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Say that a map counts as using an account"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "List reminders by their place"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Add an entry once however often it is tapped"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Keep map edits made while a save is on its way"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Delete suggestions together with the map"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Isolate an app's words in map suggestions"
-        },
-        {
-          "date": "2026-12-01",
-          "subject": "Test the map's filters and caps by themselves"
         }
       ]
     },
