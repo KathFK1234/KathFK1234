@@ -129,6 +129,14 @@ class Checking(Quiet):
     def test_a_lost_mark_is_said_with_its_date(self):
         self.assertIn("history rewritten or not fetched since the write-up was revised on 2026-11-01", self.report({"lost": True}))
 
+    def test_the_mark_to_make_names_the_commit_that_was_checked(self):
+        said = self.report({"count": 2, "new": ["b", "a"], "head": "8b49993ebddd"})
+        self.assertIn("--mark-reviewed open@8b49993\n", said)
+
+    def test_with_no_commit_to_name_the_mark_names_the_folder(self):
+        said = self.report({"lost": True})
+        self.assertIn("--mark-reviewed open\n", said)
+
     def test_a_long_list_is_cut_and_says_so(self):
         said = self.report({"count": 8, "new": [f"commit {number}" for number in range(8)]})
         self.assertIn("8 new commits", said)
@@ -184,9 +192,20 @@ class ReadingFromGitHub(unittest.TestCase):
         with self.assertRaises(projects.Missing):
             page.get("/repos/a/b")
 
+    def test_the_newest_commit_compared_is_kept_unless_the_list_was_cut(self):
+        def reader(ahead_by):
+            compared = [{"sha": f"sha{n}", "commit": {"message": f"m{n}"}, "parents": [{}]} for n in range(2)]
+            reader = projects.GitHub.__new__(projects.GitHub)
+            reader.get = lambda path, **_: SimpleNamespace(
+                json=lambda: {"ahead_by": ahead_by, "commits": compared, "default_branch": "main", "private": False})
+            return reader
+
+        self.assertEqual(reader(2).since({"repo": "a/b"}, "old")["head"], "sha1")
+        self.assertNotIn("head", reader(300).since({"repo": "a/b"}, "old"))
+
     def test_what_is_new_is_listed_newest_first(self):
         def get(path, **_):
-            compared = [{"commit": {"message": message}, "parents": [{}]} for message in ("older", "newer")]
+            compared = [{"sha": message, "commit": {"message": message}, "parents": [{}]} for message in ("older", "newer")]
             return SimpleNamespace(json=lambda: {"ahead_by": 2, "commits": compared, "default_branch": "main", "private": False})
 
         reader = projects.GitHub.__new__(projects.GitHub)
@@ -234,7 +253,7 @@ class CheckingAPrivateProject(unittest.TestCase):
 
     def since(self, project):
         reader = projects.GitHub.__new__(projects.GitHub)
-        commit = {"commit": {"message": "Add a secret thing\n\nDetails"}, "parents": [{}]}
+        commit = {"sha": "abc1234def", "commit": {"message": "Add a secret thing\n\nDetails"}, "parents": [{}]}
 
         def get(path, **_):
             if "/compare/" in path:
@@ -246,11 +265,11 @@ class CheckingAPrivateProject(unittest.TestCase):
 
     def test_an_unshared_project_is_counted_but_its_commits_are_not_named(self):
         found = self.since({"repo": "a/secret", "folder": "secret"})
-        self.assertEqual(found, {"count": 1})
+        self.assertEqual(found, {"count": 1, "head": "abc1234def"})
 
     def test_a_shared_project_names_its_commits(self):
         found = self.since({"repo": "a/secret", "folder": "secret", "share": True})
-        self.assertEqual(found, {"count": 1, "new": ["Add a secret thing"]})
+        self.assertEqual(found, {"count": 1, "new": ["Add a secret thing"], "head": "abc1234def"})
 
 
 class PrivateProjects(unittest.TestCase):
@@ -877,7 +896,9 @@ class ReadingAClone(unittest.TestCase):
 
     def test_what_is_new_since_a_mark_and_not_committed_is_counted(self):
         Path(self.clone, "draft").write_text("x", encoding="utf-8")
-        self.assertEqual(self.reader.since(self.PROJECT, self.first), {"uncommitted": 1, "new": ["Second"], "count": 1})
+        self.assertEqual(
+            self.reader.since(self.PROJECT, self.first), {"uncommitted": 1, "new": ["Second"], "count": 1, "head": self.second}
+        )
 
     def test_a_mark_the_clone_does_not_have_is_said_to_be_lost(self):
         self.assertTrue(self.reader.since(self.PROJECT, "0" * 40)["lost"])

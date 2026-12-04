@@ -179,6 +179,9 @@ class GitHub:
         except Missing:
             return {"lost": True}
         found = {"count": compared["ahead_by"]}
+        # The newest commit shown, unless GitHub cut the list short (it sends at most 250)
+        if compared["commits"] and len(compared["commits"]) == compared["ahead_by"]:
+            found["head"] = compared["commits"][-1]["sha"]
         # This output ends up in public workflow logs, so the same rule applies as for the site
         if not info["private"] or project.get("share"):
             found["new"] = [
@@ -253,7 +256,7 @@ class Local:
             pass
         try:
             new = [subject(line) for line in git(clone, "log", "--no-merges", "--format=%s", f"{sha}..HEAD").splitlines()]
-            found.update(new=new, count=len(new))
+            found.update(new=new, count=len(new), head=git(clone, "rev-parse", "HEAD"))
         except Unavailable:
             found["lost"] = True
         return found
@@ -400,11 +403,11 @@ def check(reader, reviewed: dict, quiet: bool) -> None:
         if found.get("uncommitted"):
             notes.append(f"uncommitted changes in {found['uncommitted']} path{'s' if found['uncommitted'] != 1 else ''}")
         if notes:
-            behind.append((project, notes, found.get("new", [])))
+            behind.append((project, notes, found.get("new", []), found.get("head")))
 
     if behind:
         print("Portfolio check: these projects have changed since their write-up on the personal site (KathFK1234) was last revised.")
-        for project, notes, new in behind:
+        for project, notes, new, _ in behind:
             print(f"  {project['name']} ({CONTENT}/{project['folder']}/): {', '.join(notes)}")
             for line in new[:CHECK_SHOWN]:
                 print(f"      {line}")
@@ -413,7 +416,9 @@ def check(reader, reviewed: dict, quiet: bool) -> None:
         print(
             "The dated lists (CHANGELOG.md, the README's Lately table, `updates`) refresh themselves on every scheduled run. "
             "The prose does not: the project's README.md there, its card in the profile README, and the `projects` command. "
-            "After revising them, run: python3 projects_sync_script.py --mark-reviewed"
+            "After revising them, mark the commits listed here, not whatever is newest by then: "
+            "python3 projects_sync_script.py --mark-reviewed "
+            + " ".join(project["folder"] + (f"@{head[:7]}" if head else "") for project, _, _, head in behind)
         )
     if unchecked:
         print("Could not check these projects, so they may be behind too:")
