@@ -8,8 +8,40 @@
       "team": false,
       "started": "2026-10-06",
       "updated": "2026-12-04",
-      "commits": 274,
+      "commits": 282,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Say in the README how long the first request after sleep waits"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update railway (the IaC SDK) from 3.17.0 to 3.20.3"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update mongodb-memory-server from 11.3.0 to 11.4.0"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Let Railway sleep the API and the database when nobody uses them"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Close the database connection when nobody has used the API for 10 minutes"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update globals from 17.14.0 to 17.15.0"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update eslint-plugin-react-refresh from 0.5.7 to 0.5.8"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update @anthropic-ai/sdk from 0.131.0 to 1.17.0"
+        },
         {
           "date": "2026-12-04",
           "subject": "Say in the README that railway.ts also sets the database's settings"
@@ -25,38 +57,6 @@
         {
           "date": "2026-12-02",
           "subject": "Update vite from 8.3.7 to 8.4.1"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update lucide-react from 1.70.0 to 1.85.0"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update react-router-dom from 7.18.5 to 7.18.7"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update @tanstack/react-query from 5.107.1 to 5.108.4"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update nodemailer from 10.4.0 to 10.6.2"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update express-rate-limit from 8.7.3 to 8.7.5"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update mongoose from 9.12.0 to 9.13.1"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Refresh cross-spawn to 7.1.2 to close the Windows batch-file command injection advisory"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Raise minimatch to 11.0.10 so long wildcard patterns no longer compile in quadratic time"
         }
       ]
     },
@@ -68,8 +68,40 @@
       "team": false,
       "started": "2026-06-05",
       "updated": "2026-12-04",
-      "commits": 359,
+      "commits": 367,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Update PyYAML to 6.0.4"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update certifi to 2026.11.20"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Update pydantic to 2.14.4"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Judge the endpoint tests' places at midday, not at the real time"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Say that the regular clean-up also forgets old cached answers"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Test the smaller database pool under a burst of requests on PostgreSQL"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Say in the deployment guide which pushes Railway deploys"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Don't rebuild and restart the app for pushes that don't change it"
+        },
         {
           "date": "2026-12-04",
           "subject": "Say how to report a security problem"
@@ -85,38 +117,6 @@
         {
           "date": "2026-12-04",
           "subject": "Don't load uvicorn's websocket support, which the app never uses"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Forget cached forecasts and searches once nothing can use them"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update the railway package to 3.17.0"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update pytest-asyncio to 1.5.0"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update pyflakes to 4.1.0"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update pydantic-settings to 2.16.3"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update Playwright to 1.65.2"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update httpx2 and httpcore2 to 2.16.2"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update FastAPI to 0.165.0"
         }
       ]
     },
@@ -128,8 +128,36 @@
       "team": false,
       "started": "2026-09-20",
       "updated": "2026-12-04",
-      "commits": 410,
+      "commits": 417,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Upgrade puppeteer-core, which runs the smoke test, from 25.18.1 to 25.19.0"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Upgrade httpx, used by the tests, from 0.28.1 to 0.29.0"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Upgrade pypdf from 7.1.1 to 7.2.0"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Let the frontend service sleep on Railway when nobody is using it, and wake on the next visit"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Run the frontend's nginx with one worker process instead of one per CPU, to hold less memory on Railway"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Load pypdf and openpyxl on first use, not when the backend starts, to hold less memory on Railway"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Let the Dashboard's columns shrink, so it fits a 320 px screen with wider text spacing"
+        },
         {
           "date": "2026-12-04",
           "subject": "Close the backend's pooled database connections when the server stops"
@@ -149,34 +177,6 @@
         {
           "date": "2026-12-02",
           "subject": "Say in the smoke test's output why its proxy answered 502, when the backend it passes /api to fails"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Test that a PDF's own text is read for the import preview, with no stand-in for pypdf"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Ignore plain .sql files as well as .dump and .sql.gz, since a pg_dump holds student records"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Make frontend-install fail when package-lock.json does not match package.json, as npm ci in the image would"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Drop the old MURENGETI_ variables from backend/.env.example, which the APP_NAME and ENVIRONMENT lines below overrode"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Record in the architecture decisions that sign-up and sign-in timing can show whether an email has an account, accepted for now"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Upgrade pypdf from 6.21.4 to 7.1.1, allowing 7.x in pyproject.toml"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update the frontend's locked packages within their ranges: react-router-dom 7.18.7, vite 8.3.8, puppeteer-core 25.18.1"
         }
       ]
     },
@@ -188,8 +188,32 @@
       "team": false,
       "started": "2026-11-20",
       "updated": "2026-12-04",
-      "commits": 253,
+      "commits": 259,
       "recent": [
+        {
+          "date": "2026-12-04",
+          "subject": "Pin every Python dependency to its published file hashes"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Note that Postgres sleeps when idle too"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Test how the admin list step fails at start"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Include when we last emailed the user in their export"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Deploy only after CI passes"
+        },
+        {
+          "date": "2026-12-04",
+          "subject": "Say no Railway usage limit is set, and why"
+        },
         {
           "date": "2026-12-04",
           "subject": "Fix the smoke test for handles chosen after confirming the email"
@@ -213,30 +237,6 @@
         {
           "date": "2026-12-04",
           "subject": "Say when a new map item is left unlinked"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Ask for the temporary name when no handle is chosen yet"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Say the handle is saved and keep focus on the page"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Warn when an app may both read Dira and post to the board"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Choose the handle after confirming the email"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Add an item without a link when the links are used up"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Cut long map labels between characters"
         }
       ]
     },

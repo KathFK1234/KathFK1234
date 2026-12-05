@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose |
 
-<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-04</sub>
+<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-05</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,10 +111,10 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.3%" : 2287.6
-    "TypeScript · 22.1%" : 1007.0
-    "JavaScript · 16.3%" : 742.0
-    "CSS · 6.7%" : 306.0
+    "Python · 50.3%" : 2293.1
+    "TypeScript · 22.1%" : 1008.1
+    "JavaScript · 16.4%" : 748.8
+    "CSS · 6.7%" : 306.1
     "HTML · 2.9%" : 131.3
     "C · 1.4%" : 62.7
     "Ruby · 0.2%" : 10.1
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-04 | Say in the README that railway.ts also sets the database's settings |
-| MoodForecast AI | 2026-12-04 | Say how to report a security problem |
-| Murengeti Lab System | 2026-12-04 | Close the backend's pooled database connections when the server stops |
-| Kazi Hakika | 2026-12-04 | Fix the smoke test for handles chosen after confirming the email |
+| Healing Hive | 2026-12-04 | Say in the README how long the first request after sleep waits |
+| MoodForecast AI | 2026-12-04 | Update PyYAML to 6.0.4 |
+| Murengeti Lab System | 2026-12-04 | Upgrade puppeteer-core, which runs the smoke test, from 25.18.1 to 25.19.0 |
+| Kazi Hakika | 2026-12-04 | Pin every Python dependency to its published file hashes |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->
