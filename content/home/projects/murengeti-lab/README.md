@@ -30,7 +30,7 @@ When the server cannot be reached, the site says "Back shortly" instead of loadi
 
 Times are kept as they are typed, so a lesson can be recorded before 08:00. A "4:30" in an imported file still becomes 16:30. A second lesson for the same group at the same time is refused, so a double click cannot count one lesson twice against a target. So is moving a lesson onto another of that group, and a project that ends before it starts. A cancelled lesson leaves its time free for another, and a lesson with marks on it stays with its group.
 
-Small text reaches WCAG AA contrast in both themes, and a dialog keeps the keyboard's focus and gives it back on closing. Every control shows when the keyboard is on it, there is a way past the sidebar, a new page takes the focus and names itself in its title, and form errors are announced to screen readers. The fonts come from the site, so a visit does not reach Google. A shared link shows a generic card that never names a school or a person.
+Small text reaches WCAG AA contrast in both themes, and a dialog keeps the keyboard's focus and gives it back on closing. Every control shows when the keyboard is on it, there is a way past the sidebar, a new page takes the focus and names itself in its title, and form errors are announced to screen readers. The dashboard fits a 320-pixel screen, even with wider spacing between letters, words and lines. The fonts come from the site, so a visit does not reach Google. A shared link shows a generic card that never names a school or a person.
 
 ## Signing in
 
@@ -46,7 +46,7 @@ Every account is copied to Back4App. If Back4App already has a user with the sam
   React 19 · TypeScript 7 · Vite 8
   deployed on Railway, where only the site has a public address; the backend is reached on Railway's private network, through the site's own server
 
-A deploy takes traffic only once its health check passes (the backend's after its database migrations have run). A site deploy that fails leaves the working version serving. The backend keeps its uploads on a volume, and Railway never runs two deployments of such a service at once, so every backend deploy has a short gap and a failed one leaves the API down until a deploy succeeds. Migrations are kept compatible with the code before them. A crashing service gets ten restarts, and `/api/ready` tells a monitor whether the server can reach its database.
+A deploy takes traffic only once its health check passes (the backend's after its database migrations have run). A site deploy that fails leaves the working version serving. The backend keeps its uploads on a volume, and Railway never runs two deployments of such a service at once, so every backend deploy has a short gap and a failed one leaves the API down until a deploy succeeds. Migrations are kept compatible with the code before them. A crashing service gets ten restarts, and `/api/ready` tells a monitor whether the server can reach its database. The site's own server sleeps after about ten minutes without a visit, so it holds no memory while the lab is closed, and the next visit wakes it with a few seconds' wait. The backend stays awake, because it deletes kept import files on their date.
 
 The site is built for browsers as old as Chrome 87, Edge 88, Firefox 78 and Safari 14, because lab computers are often old: Chrome on Windows 7 and 8.1 stopped at 109.
 
