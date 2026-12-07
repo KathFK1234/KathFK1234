@@ -17,3 +17,8 @@ context.md
 *.key
 id_rsa*
 id_ed25519*
+# PyPI upload tokens and Google's downloaded credential files
+.pypirc
+credentials.json
+client_secret*.json
+service-account*.json
