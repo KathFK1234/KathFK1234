@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  261 commits · first 2026-11-20 · latest 2026-12-07
+  268 commits · first 2026-11-20 · latest 2026-12-07
 
+  2026-12-07  Update the Railway SDK from 3.19.0 to 3.20.3
+  2026-12-07  Update httpx2 and httpcore2 to 2.18.0
+  2026-12-07  Update vite, oxlint, the React plugin and user-event
+  2026-12-07  Update fastapi, httpx2, uvicorn and four more Python packages
+  2026-12-07  Update cryptography from 50.0.2 to 51.0.1
+  2026-12-07  Show the app in the README with screenshots and a short GIF
+  2026-12-07  Add Phase 4's launch pieces, all switched off
   2026-12-07  Add Brevo as an email provider next to Resend
   2026-12-07  Add the invites and daily_counts tables (migration 0010)
   2026-12-04  Pin every Python dependency to its published file hashes
   2026-12-04  Note that Postgres sleeps when idle too
   2026-12-04  Test how the admin list step fails at start
-  2026-12-04  Include when we last emailed the user in their export
-  2026-12-04  Deploy only after CI passes
-  2026-12-04  Say no Railway usage limit is set, and why
-  2026-12-04  Fix the smoke test for handles chosen after confirming the email
-  2026-12-04  Record the made-up database URL in the wait test as a known test value
-  2026-12-04  Wait for a sleeping database instead of failing
-  2026-12-04  Keep Settings and long words within narrow screens with large text
 
 From anywhere in this terminal, `updates` shows the same for every project.

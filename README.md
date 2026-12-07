@@ -111,12 +111,12 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.3%" : 2297.3
-    "TypeScript · 22.1%" : 1008.1
-    "JavaScript · 16.4%" : 748.9
-    "CSS · 6.7%" : 306.1
-    "HTML · 2.9%" : 131.1
-    "C · 1.4%" : 62.7
+    "Python · 50.0%" : 2342.0
+    "TypeScript · 22.1%" : 1033.1
+    "JavaScript · 17.2%" : 807.8
+    "CSS · 6.4%" : 297.6
+    "HTML · 2.8%" : 131.1
+    "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
 <!-- languages:end -->
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-07 | Let people download their data and delete their account |
-| MoodForecast AI | 2026-12-07 | Say a week, not two, for how old a Swagger UI release must be |
-| Murengeti Lab System | 2026-12-07 | make lock: take only releases at least a week old, and refuse a pip that cannot |
-| Kazi Hakika | 2026-12-07 | Add Brevo as an email provider next to Resend |
+| Healing Hive | 2026-12-07 | Update mongoose to 9.13.2 |
+| MoodForecast AI | 2026-12-07 | Update the railway package to 3.19.1 |
+| Murengeti Lab System | 2026-12-07 | Keep plain .sql dumps and registry login files out of the Docker build context |
+| Kazi Hakika | 2026-12-07 | Update the Railway SDK from 3.19.0 to 3.20.3 |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

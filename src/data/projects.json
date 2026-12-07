@@ -8,8 +8,28 @@
       "team": false,
       "started": "2026-10-06",
       "updated": "2026-12-07",
-      "commits": 283,
+      "commits": 288,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Update mongoose to 9.13.2"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Name a client who has left in the private notes dialog's title"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Send the emails about a deleted account without waiting for each one"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Answer sign-up the same way whether or not the email has an account"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Add a privacy notice and ask for consent at sign-up"
+        },
         {
           "date": "2026-12-07",
           "subject": "Let people download their data and delete their account"
@@ -37,26 +57,6 @@
         {
           "date": "2026-12-04",
           "subject": "Update globals from 17.14.0 to 17.15.0"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update eslint-plugin-react-refresh from 0.5.7 to 0.5.8"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update @anthropic-ai/sdk from 0.131.0 to 1.17.0"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say in the README that railway.ts also sets the database's settings"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Set aside less memory in the MongoDB service"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update eslint from 10.14.0 to 10.16.0"
         }
       ]
     },
@@ -68,8 +68,20 @@
       "team": false,
       "started": "2026-06-05",
       "updated": "2026-12-07",
-      "commits": 371,
+      "commits": 374,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Update the railway package to 3.19.1"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update uvicorn to 0.55.0"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update httpx to 0.29.0"
+        },
         {
           "date": "2026-12-07",
           "subject": "Say a week, not two, for how old a Swagger UI release must be"
@@ -105,18 +117,6 @@
         {
           "date": "2026-12-04",
           "subject": "Say that the regular clean-up also forgets old cached answers"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Test the smaller database pool under a burst of requests on PostgreSQL"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say in the deployment guide which pushes Railway deploys"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Don't rebuild and restart the app for pushes that don't change it"
         }
       ]
     },
@@ -128,8 +128,16 @@
       "team": false,
       "started": "2026-09-20",
       "updated": "2026-12-07",
-      "commits": 427,
+      "commits": 429,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Keep plain .sql dumps and registry login files out of the Docker build context"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Ignore .npmrc, .netrc and .pypirc, which hold registry tokens or passwords"
+        },
         {
           "date": "2026-12-07",
           "subject": "make lock: take only releases at least a week old, and refuse a pip that cannot"
@@ -169,14 +177,6 @@
         {
           "date": "2026-12-07",
           "subject": "make frontend-install: install with npm ci, as the frontend image does"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Upgrade puppeteer-core, which runs the smoke test, from 25.18.1 to 25.19.0"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Upgrade httpx, used by the tests, from 0.28.1 to 0.29.0"
         }
       ]
     },
@@ -188,8 +188,36 @@
       "team": false,
       "started": "2026-11-20",
       "updated": "2026-12-07",
-      "commits": 261,
+      "commits": 268,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Update the Railway SDK from 3.19.0 to 3.20.3"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update httpx2 and httpcore2 to 2.18.0"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update vite, oxlint, the React plugin and user-event"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update fastapi, httpx2, uvicorn and four more Python packages"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update cryptography from 50.0.2 to 51.0.1"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Show the app in the README with screenshots and a short GIF"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Add Phase 4's launch pieces, all switched off"
+        },
         {
           "date": "2026-12-07",
           "subject": "Add Brevo as an email provider next to Resend"
@@ -209,34 +237,6 @@
         {
           "date": "2026-12-04",
           "subject": "Test how the admin list step fails at start"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Include when we last emailed the user in their export"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Deploy only after CI passes"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say no Railway usage limit is set, and why"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Fix the smoke test for handles chosen after confirming the email"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Record the made-up database URL in the wait test as a known test value"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Wait for a sleeping database instead of failing"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Keep Settings and long words within narrow screens with large text"
         }
       ]
     },
