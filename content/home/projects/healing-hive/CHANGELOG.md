@@ -2,8 +2,9 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  282 commits · first 2026-10-06 · latest 2026-12-04
+  283 commits · first 2026-10-06 · latest 2026-12-07
 
+  2026-12-07  Let people download their data and delete their account
   2026-12-04  Say in the README how long the first request after sleep waits
   2026-12-04  Update railway (the IaC SDK) from 3.17.0 to 3.20.3
   2026-12-04  Update mongodb-memory-server from 11.3.0 to 11.4.0
@@ -15,6 +16,5 @@ Written by a script from the repository's own history, so this list keeps up as 
   2026-12-04  Say in the README that railway.ts also sets the database's settings
   2026-12-04  Set aside less memory in the MongoDB service
   2026-12-02  Update eslint from 10.14.0 to 10.16.0
-  2026-12-02  Update vite from 8.3.7 to 8.4.1
 
 From anywhere in this terminal, `updates` shows the same for every project.

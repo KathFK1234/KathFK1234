@@ -7,9 +7,13 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-04",
-      "commits": 282,
+      "updated": "2026-12-07",
+      "commits": 283,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Let people download their data and delete their account"
+        },
         {
           "date": "2026-12-04",
           "subject": "Say in the README how long the first request after sleep waits"
@@ -53,10 +57,6 @@
         {
           "date": "2026-12-02",
           "subject": "Update eslint from 10.14.0 to 10.16.0"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Update vite from 8.3.7 to 8.4.1"
         }
       ]
     },
@@ -67,9 +67,25 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-04",
-      "commits": 367,
+      "updated": "2026-12-07",
+      "commits": 371,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Say a week, not two, for how old a Swagger UI release must be"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Have Dependabot offer weekly updates for Python, npm and Actions packages"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Drop the /redoc page, so the API docs no longer load Redocly's logo"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Update packaging to 26.4"
+        },
         {
           "date": "2026-12-04",
           "subject": "Update PyYAML to 6.0.4"
@@ -101,22 +117,6 @@
         {
           "date": "2026-12-04",
           "subject": "Don't rebuild and restart the app for pushes that don't change it"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say how to report a security problem"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say in the backend README when cached answers are forgotten"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Keep fewer idle PostgreSQL connections open"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Don't load uvicorn's websocket support, which the app never uses"
         }
       ]
     },
@@ -127,9 +127,49 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-04",
-      "commits": 417,
+      "updated": "2026-12-07",
+      "commits": 427,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "make lock: take only releases at least a week old, and refuse a pip that cannot"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "make clean: also remove the test cache and build output under backend/ and frontend/dist"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Remove the styles for 26 classes no page uses any more"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "README: start the frontend locally with npm ci, which never rewrites the lock"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Ignore the backend's Python build output (backend/build/, backend/dist/)"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Correct the memory figure in the comment on loading openpyxl and pypdf on first use"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Upgrade @types/react from 19.3.1 to 19.3.3"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Upgrade uvicorn from 0.54.0 to 0.55.0"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Give the backend's licence as an SPDX string, which setuptools needs after 2027-02-18"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "make frontend-install: install with npm ci, as the frontend image does"
+        },
         {
           "date": "2026-12-04",
           "subject": "Upgrade puppeteer-core, which runs the smoke test, from 25.18.1 to 25.19.0"
@@ -137,46 +177,6 @@
         {
           "date": "2026-12-04",
           "subject": "Upgrade httpx, used by the tests, from 0.28.1 to 0.29.0"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Upgrade pypdf from 7.1.1 to 7.2.0"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Let the frontend service sleep on Railway when nobody is using it, and wake on the next visit"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Run the frontend's nginx with one worker process instead of one per CPU, to hold less memory on Railway"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Load pypdf and openpyxl on first use, not when the backend starts, to hold less memory on Railway"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Let the Dashboard's columns shrink, so it fits a 320 px screen with wider text spacing"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Close the backend's pooled database connections when the server stops"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Label the Inventory import's file input for screen readers"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Put the row buttons on Lessons, Inventory and Projects beside the row's toggle, not inside its <summary>"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Let CI be started by hand on main, since a run GitHub refused to start cannot be re-run"
-        },
-        {
-          "date": "2026-12-02",
-          "subject": "Say in the smoke test's output why its proxy answered 502, when the backend it passes /api to fails"
         }
       ]
     },
@@ -187,9 +187,17 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-04",
-      "commits": 259,
+      "updated": "2026-12-07",
+      "commits": 261,
       "recent": [
+        {
+          "date": "2026-12-07",
+          "subject": "Add Brevo as an email provider next to Resend"
+        },
+        {
+          "date": "2026-12-07",
+          "subject": "Add the invites and daily_counts tables (migration 0010)"
+        },
         {
           "date": "2026-12-04",
           "subject": "Pin every Python dependency to its published file hashes"
@@ -229,14 +237,6 @@
         {
           "date": "2026-12-04",
           "subject": "Keep Settings and long words within narrow screens with large text"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Keep a saved handle on screen when reloading the account fails"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say when a new map item is left unlinked"
         }
       ]
     },
