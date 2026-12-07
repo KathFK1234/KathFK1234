@@ -48,7 +48,7 @@ Passwords are hashed with argon2id. A session is a random token in a cookie the 
 
 ## Cost
 
-It aims at about $5 a month on Railway, with caps so a bug cannot run up a bill: one web service that sleeps when nobody is using it, one PostgreSQL database, and a daily job that runs and exits. Requests, notes and lists have size limits; a request is dropped if its headers have not all arrived in 15 seconds, or its body in 30; posts, reports, checks, website lookups and context packs have rates; at most eight checks look things up at once; and it sends at most 90 emails a day, under the email service's free 100, keeping 30 of them for the morning reminders.
+It aims at about $5 a month on Railway, with caps so a bug cannot run up a bill: one web service and one PostgreSQL database, both asleep while nobody is using them, and a daily job that runs and exits. The first request after a quiet spell waits for the database to wake instead of failing. Requests, notes and lists have size limits; a request is dropped if its headers have not all arrived in 15 seconds, or its body in 30; posts, reports, checks, website lookups and context packs have rates; at most eight checks look things up at once; and it sends at most 90 emails a day, under the email service's free 100, keeping 30 of them for the morning reminders.
 
 ## Stack
 
@@ -57,7 +57,7 @@ It aims at about $5 a month on Railway, with caps so a bug cannot run up a bill:
   Model Context Protocol (the official Python SDK) and OAuth 2.1, for the connector
   Resend for email · Docker · Railway
 
-CI is set up to run on every push: the linters and type checks, the API tests on real PostgreSQL (failing below 90% coverage, and if any API route loses its guard), a check that the migrations match the models, the web app's tests and build, a scan for secrets, a check of the pinned packages on both sides for known vulnerabilities, and a build of the image. Dependabot raises every update, majors included, and each one is applied together with fixes for anything it breaks. The code is open source under the MIT licence.
+CI is set up to run on every push: the linters and type checks, the API tests on real PostgreSQL (failing below 90% coverage, and if any API route loses its guard), a check that the migrations match the models, the web app's tests and build, a scan for secrets, a check of the pinned packages on both sides for known vulnerabilities, and a build of the image. The Python packages are pinned to their files' hashes, so the image installs nothing else, and Railway deploys a commit only once CI has passed on it. Dependabot raises every update, majors included, and each one is applied together with fixes for anything it breaks. The code is open source under the MIT licence.
 
 ## Links
 
