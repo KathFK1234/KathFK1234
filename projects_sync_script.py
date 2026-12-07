@@ -170,6 +170,15 @@ class GitHub:
         found = self.get(f"/repos/{project['repo']}/commits/{quote(ref, safe='')}").json()
         return {"head": found["sha"], "updated": day(found["commit"]["committer"]["date"])}
 
+    def behind(self, project: dict, old: str, new: str) -> int:
+        """How many commits `new` is behind `old` when it is an older commit on the same line, else 0."""
+        try:
+            compared = self.get(f"/repos/{project['repo']}/compare/{quote(new, safe='')}...{quote(old, safe='')}").json()
+        except Missing:
+            # The old mark is gone (a rewritten history): nothing to go back from
+            return 0
+        return compared["ahead_by"] if compared["status"] == "ahead" else 0
+
     def since(self, project: dict, sha: str) -> dict:
         """What has been pushed since the commit a write-up was revised at."""
         repo = project["repo"]
@@ -246,6 +255,16 @@ class Local:
     def commit(self, project: dict, ref: str) -> dict:
         sha = git(self.clone(project), "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}")
         return {"head": sha, "updated": day(git(self.clone(project), "log", "-n1", "--format=%cI", sha))}
+
+    def behind(self, project: dict, old: str, new: str) -> int:
+        clone = self.clone(project)
+        try:
+            back = int(git(clone, "rev-list", "--count", f"{new}..{old}"))
+            forward = int(git(clone, "rev-list", "--count", f"{old}..{new}"))
+        except Unavailable:
+            # The old mark is not in this clone: nothing to go back from
+            return 0
+        return back if forward == 0 else 0
 
     def since(self, project: dict, sha: str) -> dict:
         clone = self.clone(project)
@@ -440,18 +459,31 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
         # A slip here would otherwise look like success, with the mark left where it was
         sys.exit(f"Error: no project folder called {', '.join(unknown)}. Nothing was marked.")
     left = []
+    marked = {}
+    backwards = []
     for project in PROJECTS:
         if folders and project["folder"] not in folders:
             continue
+        old = reviewed.get(project["folder"], {}).get("sha")
         try:
             at = wanted.get(project["folder"])
             read = reader.commit(project, at) if at else reader.read(project)
+            # A named commit older than the mark would make --check list work already revised as new
+            back = reader.behind(project, old, read["head"]) if at and old and old != read["head"] else 0
         except Unavailable as e:
             print(f"Warning: {project['name']} left as it was ({e})")
             left.append(project["name"])
             continue
-        reviewed[project["folder"]] = {"sha": read["head"], "date": read["updated"]}
-        print(f"{project['name']}: write-up marked as revised at {read['head'][:7]}")
+        if back:
+            backwards.append(f"{project['folder']}@{at} is {back} commits behind its mark {old[:7]}")
+            continue
+        marked[project["folder"]] = {"sha": read["head"], "date": read["updated"], "name": project["name"]}
+    if backwards:
+        sys.exit(f"Error: {'; '.join(backwards)}. Nothing was marked.")
+    for folder, mark in marked.items():
+        name = mark.pop("name")
+        reviewed[folder] = mark
+        print(f"{name}: write-up marked as revised at {mark['sha'][:7]}")
     Path(REVIEWED).write_text(json.dumps(reviewed, indent=2) + "\n", encoding="utf-8")
     if left:
         sys.exit(f"Error: not marked, try again: {', '.join(left)}")

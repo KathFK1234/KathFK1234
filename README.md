@@ -350,6 +350,8 @@ python3 projects_sync_script.py --mark-reviewed kazi-hakika@10289d4   # after re
 python3 projects_sync_script.py --mark-reviewed      # every project at its newest commit, read or not
 ```
 
+A named commit older than the project's current mark is refused, and then nothing is marked, so a stale list cannot make `--check` report revised work as new.
+
 To add a project, add a line to `PROJECTS` in the script and a folder for it under `content/home/projects/`.
 
 To try MoodForecast AI changes that are not merged or deployed yet, run its backend locally and point both halves at it:

@@ -71,10 +71,53 @@ class MarkReviewed(Quiet):
             def commit(self, project, ref):
                 return {"head": f"{ref}-in-full", "updated": "2026-11-27"}
 
+            def behind(self, project, old, new):
+                return 0
+
         reviewed = {"kazi-hakika": {"sha": "old", "date": "2026-11-01"}}
         with tempfile.TemporaryDirectory() as folder, patch.object(projects, "REVIEWED", f"{folder}/reviewed.json"):
             projects.mark_reviewed(Reader(), reviewed, ["kazi-hakika@e0b4ccb"])
         self.assertEqual(reviewed["kazi-hakika"], {"sha": "e0b4ccb-in-full", "date": "2026-11-27"})
+
+    def test_a_named_commit_behind_the_mark_marks_nothing_at_all(self):
+        class Reader:
+            def commit(self, project, ref):
+                return {"head": f"{ref}-in-full", "updated": "2026-12-04"}
+
+            def behind(self, project, old, new):
+                return 7 if project["folder"] == "kazi-hakika" else 0
+
+        reviewed = {
+            "kazi-hakika": {"sha": "dd5af8d-in-full", "date": "2026-12-04"},
+            "healing-hive": {"sha": "old", "date": "2026-12-01"},
+        }
+        with tempfile.TemporaryDirectory() as folder, patch.object(projects, "REVIEWED", f"{folder}/reviewed.json"):
+            with self.assertRaises(SystemExit) as stopped:
+                projects.mark_reviewed(Reader(), reviewed, ["healing-hive@38d3ac6", "kazi-hakika@ae34064"])
+            self.assertFalse(Path(projects.REVIEWED).exists())
+        self.assertIn("kazi-hakika@ae34064 is 7 commits behind its mark dd5af8d", str(stopped.exception.code))
+        self.assertEqual(reviewed["kazi-hakika"]["sha"], "dd5af8d-in-full")
+        self.assertEqual(reviewed["healing-hive"]["sha"], "old")
+        self.assertNotIn("marked as revised", self.printed.getvalue())
+
+    def test_github_says_a_commit_is_behind_only_when_it_is_older_on_the_same_line(self):
+        reader = projects.GitHub.__new__(projects.GitHub)
+        asked = []
+        answers = {"ahead": 7, "behind": 0, "identical": 0, "diverged": 0}
+        for status, expected in answers.items():
+            def get(path, status=status, **_):
+                asked.append(path)
+                return SimpleNamespace(json=lambda: {"status": status, "ahead_by": 7})
+
+            reader.get = get
+            self.assertEqual(reader.behind({"repo": "a/b"}, "old", "n/ew"), expected, status)
+        self.assertEqual(asked[0], "/repos/a/b/compare/n%2Few...old")
+
+        def lost(path, **_):
+            raise projects.Missing("HTTP 404")
+
+        reader.get = lost
+        self.assertEqual(reader.behind({"repo": "a/b"}, "gone", "new"), 0)
 
     def test_a_missing_commit_after_the_at_sign_marks_nothing(self):
         reviewed = {"kazi-hakika": {"sha": "old", "date": "2026-11-01"}}
@@ -899,6 +942,14 @@ class ReadingAClone(unittest.TestCase):
         self.assertEqual(
             self.reader.since(self.PROJECT, self.first), {"uncommitted": 1, "new": ["Second"], "count": 1, "head": self.second}
         )
+
+    def test_a_clone_says_how_far_an_older_commit_is_behind_the_mark(self):
+        self.assertEqual(self.reader.behind(self.PROJECT, self.second, self.first), 1)
+        self.assertEqual(self.reader.behind(self.PROJECT, self.first, self.second), 0)
+        self.assertEqual(self.reader.behind(self.PROJECT, "0" * 40, self.first), 0)
+        self.git("checkout", "-q", "--orphan", "other")
+        elsewhere = self.commit("Elsewhere", "2026-11-28T10:00:00Z")
+        self.assertEqual(self.reader.behind(self.PROJECT, self.second, elsewhere), 0)
 
     def test_a_mark_the_clone_does_not_have_is_said_to_be_lost(self):
         self.assertTrue(self.reader.since(self.PROJECT, "0" * 40)["lost"])
