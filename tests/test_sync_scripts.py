@@ -100,6 +100,12 @@ class MarkReviewed(Quiet):
         self.assertEqual(reviewed["healing-hive"]["sha"], "old")
         self.assertNotIn("marked as revised", self.printed.getvalue())
 
+    def test_one_commit_behind_is_said_in_the_singular(self):
+        reader = SimpleNamespace(commit=lambda project, ref: {"head": ref, "updated": "2026-12-04"}, behind=lambda *_: 1)
+        with self.assertRaises(SystemExit) as stopped:
+            projects.mark_reviewed(reader, {"kazi-hakika": {"sha": "newer", "date": "2026-12-04"}}, ["kazi-hakika@older"])
+        self.assertIn("is 1 commit behind its mark newer", str(stopped.exception.code))
+
     def test_github_says_a_commit_is_behind_only_when_it_is_older_on_the_same_line(self):
         reader = projects.GitHub.__new__(projects.GitHub)
         asked = []

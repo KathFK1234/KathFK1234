@@ -475,7 +475,7 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
             left.append(project["name"])
             continue
         if back:
-            backwards.append(f"{project['folder']}@{at} is {back} commits behind its mark {old[:7]}")
+            backwards.append(f"{project['folder']}@{at} is {back} commit{'s' if back != 1 else ''} behind its mark {old[:7]}")
             continue
         marked[project["folder"]] = {"sha": read["head"], "date": read["updated"], "name": project["name"]}
     if backwards:
