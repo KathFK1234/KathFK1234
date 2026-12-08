@@ -11,10 +11,15 @@ __pycache__/
 .DS_Store
 # Local notes on where work has reached; never pushed
 context.md
-# Credentials: npm keeps registry tokens in .npmrc
+# Credentials: npm keeps registry tokens in .npmrc, curl and git logins in .netrc,
+# direnv exports in .envrc; PKCS#12 key stores
 .npmrc
+.netrc
+.envrc
 *.pem
 *.key
+*.p12
+*.pfx
 id_rsa*
 id_ed25519*
 # PyPI upload tokens and Google's downloaded credential files
