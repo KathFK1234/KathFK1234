@@ -61,6 +61,6 @@ v1 was a skeleton built by a team learning the problem. v2 keeps its features an
   reminders        saved and shown in the app; sending them by SMS or email comes later.
   calls            sessions happen on Google Meet, the professional's own link, or Jitsi; there is no built-in call room.
   email changes    changing an email address.
-  legal check      the privacy notice still needs a lawyer's reading, and the details only a lawyer can settle: who runs Healing Hive, a contact for privacy questions, registration with Kenya's Data Protection Commissioner, and people under 18. Kenya's Data Protection Act 2019 covers this kind of health-related data, and it is stored outside Kenya: Railway has no region in Africa, and Anthropic, Brevo and Google receive personal data once they are switched on.
+  legal check      the privacy notice still has to name who runs Healing Hive and a contact for privacy questions, and needs a lawyer's check, including whether registration with Kenya's Data Protection Commissioner applies and what applies to people under 18. Kenya's Data Protection Act 2019 covers this kind of health-related data, and it is stored outside Kenya: Railway has no region in Africa, and Anthropic, Brevo and Google receive personal data once they are switched on.
 
 Before real people use it: the legal check above, the AI companion's instructions reviewed by a qualified clinician, Google's verification so every professional can connect a calendar, database backups with a restore tried once, and the crisis numbers checked again before each release.
