@@ -584,8 +584,8 @@ export const commands: Command[] = [
         {'\n\n'}
         <Accent>Healing Hive</Accent> — mental-health support for young people in Kenya: therapy and peer
         counselling with vetted professionals, sessions booked around their calendars, private check-ins and
-        journaling, and an AI companion whose crisis reply never depends on the AI being up. Everyone agrees to a
-        privacy notice at sign-up and can download or delete their data at any time. It began in 2025 as
+        journaling, and an AI companion whose crisis reply never depends on the AI being up. People who sign up
+        agree to a privacy notice and can download their data or delete their account at any time. It began in 2025 as
         MindConnect, built with a team (<Link href={LINKS.mindconnect} of="MindConnect">v1</Link>); in October 2026 I kept building it
         on my own as v2: an API tested on every push and a twenty-six-page web app, for clients, professionals,
         institutions, and admins.{' '}

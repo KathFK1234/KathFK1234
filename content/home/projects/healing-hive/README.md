@@ -12,7 +12,7 @@ v1 answered "can this exist?". v2 asks the harder question: what does a person i
 ## What v2 is
 
   accounts          sign up, sign in, profile, password reset by email; nobody can give themselves a role; with email set up, sign-up confirms the address by email and answers the same whether or not it already has an account
-  your data         a privacy notice that everyone agrees to at sign-up (and once more when it changes); Download my data gives a file of everything kept about the person, and Delete my account removes it at once, cancels upcoming sessions and tells the other people
+  your data         a privacy notice that people agree to when they sign up (and once more when it changes); Download my data gives a file of everything kept about the person, and Delete my account removes it at once, cancels upcoming sessions and tells the other people
   professionals     therapists and peer counsellors sign up on their own form and upload a certificate that only they and admins can download; an admin cannot approve them without it, and only then do they appear in the directory
   booking           weekly hours become open slots, minus anything already in a connected Google Calendar; a slot can be held by one person only, and a request can be confirmed only by the professional, and only while its time is still ahead; since a waiting request holds its time, one person can have 3 waiting with a professional and 10 in all
   sessions          each confirmed session gets a meeting link (Google Meet, the professional's own link, or a private Jitsi room), and both sides are emailed
