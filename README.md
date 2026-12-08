@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose |
 
-<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-07</sub>
+<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-08</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,8 +111,8 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.0%" : 2342.0
-    "TypeScript · 22.1%" : 1033.1
+    "Python · 50.0%" : 2342.3
+    "TypeScript · 22.1%" : 1033.2
     "JavaScript · 17.2%" : 807.8
     "CSS · 6.4%" : 297.6
     "HTML · 2.8%" : 131.1
@@ -208,9 +208,9 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
+| Murengeti Lab System | 2026-12-08 | Backend: when Railway starts it as root for the volume, hand the volume to appuser and run migrations and the server as appuser |
 | Healing Hive | 2026-12-07 | Update mongoose to 9.13.2 |
 | MoodForecast AI | 2026-12-07 | Update the railway package to 3.19.1 |
-| Murengeti Lab System | 2026-12-07 | Keep plain .sql dumps and registry login files out of the Docker build context |
 | Kazi Hakika | 2026-12-07 | Update the Railway SDK from 3.19.0 to 3.20.3 |
 
 <sub>Read from each project's repository several times a day.</sub>
