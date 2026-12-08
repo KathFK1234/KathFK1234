@@ -111,10 +111,10 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.0%" : 2342.3
-    "TypeScript · 22.1%" : 1033.2
+    "Python · 50.1%" : 2351.0
+    "TypeScript · 22.0%" : 1033.3
     "JavaScript · 17.2%" : 807.8
-    "CSS · 6.4%" : 297.6
+    "CSS · 6.3%" : 297.6
     "HTML · 2.8%" : 131.1
     "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
@@ -208,7 +208,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Murengeti Lab System | 2026-12-08 | Backend: when Railway starts it as root for the volume, hand the volume to appuser and run migrations and the server as appuser |
+| Murengeti Lab System | 2026-12-08 | Docs: the backend volume needs RAILWAY_RUN_UID=0 and start.sh drops to appuser; what the access log keeps |
 | Healing Hive | 2026-12-07 | Update mongoose to 9.13.2 |
 | MoodForecast AI | 2026-12-07 | Update the railway package to 3.19.1 |
 | Kazi Hakika | 2026-12-07 | Update the Railway SDK from 3.19.0 to 3.20.3 |

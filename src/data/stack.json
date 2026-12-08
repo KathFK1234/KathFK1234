@@ -4,12 +4,12 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 2398492,
+      "bytes": 2407412,
       "repos": 13
     },
     {
       "name": "TypeScript",
-      "bytes": 1057993,
+      "bytes": 1058076,
       "repos": 5
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "name": "Shell",
-      "bytes": 25378,
+      "bytes": 26481,
       "repos": 10
     },
     {
