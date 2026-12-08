@@ -8,6 +8,10 @@ def create_app() -> FastAPI:
         description="Where environmental intelligence meets psychological wellbeing",
         version="1.0.0",
         lifespan=lifespan,
+        # /docs is served by routers/docs.py instead, with its scripts pinned and checked;
+        # no ReDoc page (it loads its logo from Redocly's own site)
+        docs_url=None,
+        redoc_url=None,
     )
 
     app.include_router(forecast.router)
@@ -15,6 +19,7 @@ def create_app() -> FastAPI:
     app.include_router(activity.router)
     app.include_router(locations.router)
     app.include_router(subscribe.router)
+    app.include_router(docs.router)
 
     @app.get("/health")
     async def health() -> HealthResponse:
