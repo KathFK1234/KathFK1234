@@ -22,6 +22,9 @@ context.md
 *.pfx
 id_rsa*
 id_ed25519*
+id_ecdsa*
+id_dsa*
+*.ppk
 # PyPI upload tokens and Google's downloaded credential files
 .pypirc
 credentials.json
