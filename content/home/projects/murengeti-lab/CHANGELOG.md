@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  446 commits · first 2026-09-20 · latest 2026-12-08
+  460 commits · first 2026-09-20 · latest 2026-12-09
 
-  2026-12-08  Docs: the backend volume needs RAILWAY_RUN_UID=0 and start.sh drops to appuser; what the access log keeps
-  2026-12-08  Upgrade opentelemetry-api 1.45.2 -> 1.45.3
-  2026-12-08  Frontend access log: keep only the network part of a visitor's address, the path without its query string, and no browser details
-  2026-12-08  Sign-up and profile: autocomplete on the person's own school name, full name and email (WCAG 1.3.5)
-  2026-12-08  Import confirm: a mode that is a list or an object is refused with 400, not a server error
-  2026-12-08  Remove the unused TERMS constant; terms are checked where they arrive (1 to 3)
-  2026-12-08  CI: run the migrations and the PostgreSQL tests on PostgreSQL 18, the major version production runs
-  2026-12-08  CI: run the browser smoke test once, on Python 3.12 that the image deploys, not on both versions
-  2026-12-08  Count each sign-in, code, setup-key and password try before checking it, so guesses sent together cannot pass the limits
-  2026-12-08  Emailed codes: count each try in one conditional update before comparing, so tries at the same moment cannot pass the limit
-  2026-12-08  Backend image: appuser owns only the uploads folder, so the server cannot change its own code, migrations or start script
-  2026-12-08  Backend: when Railway starts it as root for the volume, hand the volume to appuser and run migrations and the server as appuser
+  2026-12-09  Accessibility: errors from a roster import, an equipment import and the resource rotation are announced (role=alert)
+  2026-12-09  Accessibility: errors on the projects repository page, the export menu and the uploads page are announced (role=alert, as every other error)
+  2026-12-09  Accessibility: 'nothing matches' after a search or filter is a status message, so a screen reader announces it (WCAG 4.1.3)
+  2026-12-09  Accessibility: the ten messages that confirm an action worked are status messages, so a screen reader announces them (WCAG 4.1.3)
+  2026-12-09  Projects: number a repository read before checking for a code host, so a read still out when the connection goes cannot land
+  2026-12-09  Projects: show only the newest repository read, so a slow older one cannot put another term's or host's comparison on the page
+  2026-12-09  architecture.md: full stop between two sentences in the Security row
+  2026-12-09  README: upgrade frontend packages with npm install --before a week ago, as make lock does for the backend
+  2026-12-09  CI: actions/setup-node v7.1.0 -> v7.2.0 (pinned commit 8fccf151)
+  2026-12-09  Upgrade puppeteer-core 25.19.0 -> 26.0.0 for the smoke test (@puppeteer/browsers 3.3.1)
+  2026-12-09  Upgrade @vitejs/plugin-react 6.3.0 -> 6.3.1 (dev server refresh runtime allowed under vite 8.4)
+  2026-12-09  Upgrade vite 8.3.8 -> 8.4.1 (rolldown 1.2.19 -> 1.3.4 with it)
 
 From anywhere in this terminal, `updates` shows the same for every project.

@@ -2,8 +2,11 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  374 commits · first 2026-06-05 · latest 2026-12-07
+  377 commits · first 2026-06-05 · latest 2026-12-09
 
+  2026-12-09  Hide tokens in the access log when the path is percent-encoded
+  2026-12-09  Update the railway package to 3.20.3
+  2026-12-09  Update httpx2 and httpcore2 to 2.17.0
   2026-12-07  Update the railway package to 3.19.1
   2026-12-07  Update uvicorn to 0.55.0
   2026-12-07  Update httpx to 0.29.0
@@ -13,8 +16,5 @@ Written by a script from the repository's own history, so this list keeps up as 
   2026-12-07  Update packaging to 26.4
   2026-12-04  Update PyYAML to 6.0.4
   2026-12-04  Update certifi to 2026.11.20
-  2026-12-04  Update pydantic to 2.14.4
-  2026-12-04  Judge the endpoint tests' places at midday, not at the real time
-  2026-12-04  Say that the regular clean-up also forgets old cached answers
 
 From anywhere in this terminal, `updates` shows the same for every project.

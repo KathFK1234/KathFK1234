@@ -7,9 +7,49 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-07",
-      "commits": 288,
+      "updated": "2026-12-09",
+      "commits": 298,
       "recent": [
+        {
+          "date": "2026-12-09",
+          "subject": "Let screen readers say \"Still Here\" for the St;ll Here tagline"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Lint the server code too"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Answer a new address's sign-up before writing its link"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Only cancel a leaving professional's session while it is as it was found"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Update @vitejs/plugin-react from 6.3.0 to 6.3.1"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Update lucide-react from 1.85.0 to 1.86.0"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Update concurrently from 10.0.7 to 10.1.0"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Give the tests' MongoDB server the patched 7.9 driver"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Update nodemailer from 10.6.2 to 10.6.3"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Only cancel a deleted client's session while it is as it was found"
+        },
         {
           "date": "2026-12-07",
           "subject": "Update mongoose to 9.13.2"
@@ -17,46 +57,6 @@
         {
           "date": "2026-12-07",
           "subject": "Name a client who has left in the private notes dialog's title"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Send the emails about a deleted account without waiting for each one"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Answer sign-up the same way whether or not the email has an account"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Add a privacy notice and ask for consent at sign-up"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Let people download their data and delete their account"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say in the README how long the first request after sleep waits"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update railway (the IaC SDK) from 3.17.0 to 3.20.3"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update mongodb-memory-server from 11.3.0 to 11.4.0"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Let Railway sleep the API and the database when nobody uses them"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Close the database connection when nobody has used the API for 10 minutes"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update globals from 17.14.0 to 17.15.0"
         }
       ]
     },
@@ -67,9 +67,21 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-07",
-      "commits": 374,
+      "updated": "2026-12-09",
+      "commits": 377,
       "recent": [
+        {
+          "date": "2026-12-09",
+          "subject": "Hide tokens in the access log when the path is percent-encoded"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Update the railway package to 3.20.3"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Update httpx2 and httpcore2 to 2.17.0"
+        },
         {
           "date": "2026-12-07",
           "subject": "Update the railway package to 3.19.1"
@@ -105,18 +117,6 @@
         {
           "date": "2026-12-04",
           "subject": "Update certifi to 2026.11.20"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update pydantic to 2.14.4"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Judge the endpoint tests' places at midday, not at the real time"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Say that the regular clean-up also forgets old cached answers"
         }
       ]
     },
@@ -127,56 +127,56 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-08",
-      "commits": 446,
+      "updated": "2026-12-09",
+      "commits": 460,
       "recent": [
         {
-          "date": "2026-12-08",
-          "subject": "Docs: the backend volume needs RAILWAY_RUN_UID=0 and start.sh drops to appuser; what the access log keeps"
+          "date": "2026-12-09",
+          "subject": "Accessibility: errors from a roster import, an equipment import and the resource rotation are announced (role=alert)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Upgrade opentelemetry-api 1.45.2 -> 1.45.3"
+          "date": "2026-12-09",
+          "subject": "Accessibility: errors on the projects repository page, the export menu and the uploads page are announced (role=alert, as every other error)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Frontend access log: keep only the network part of a visitor's address, the path without its query string, and no browser details"
+          "date": "2026-12-09",
+          "subject": "Accessibility: 'nothing matches' after a search or filter is a status message, so a screen reader announces it (WCAG 4.1.3)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Sign-up and profile: autocomplete on the person's own school name, full name and email (WCAG 1.3.5)"
+          "date": "2026-12-09",
+          "subject": "Accessibility: the ten messages that confirm an action worked are status messages, so a screen reader announces them (WCAG 4.1.3)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Import confirm: a mode that is a list or an object is refused with 400, not a server error"
+          "date": "2026-12-09",
+          "subject": "Projects: number a repository read before checking for a code host, so a read still out when the connection goes cannot land"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Remove the unused TERMS constant; terms are checked where they arrive (1 to 3)"
+          "date": "2026-12-09",
+          "subject": "Projects: show only the newest repository read, so a slow older one cannot put another term's or host's comparison on the page"
         },
         {
-          "date": "2026-12-08",
-          "subject": "CI: run the migrations and the PostgreSQL tests on PostgreSQL 18, the major version production runs"
+          "date": "2026-12-09",
+          "subject": "architecture.md: full stop between two sentences in the Security row"
         },
         {
-          "date": "2026-12-08",
-          "subject": "CI: run the browser smoke test once, on Python 3.12 that the image deploys, not on both versions"
+          "date": "2026-12-09",
+          "subject": "README: upgrade frontend packages with npm install --before a week ago, as make lock does for the backend"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Count each sign-in, code, setup-key and password try before checking it, so guesses sent together cannot pass the limits"
+          "date": "2026-12-09",
+          "subject": "CI: actions/setup-node v7.1.0 -> v7.2.0 (pinned commit 8fccf151)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Emailed codes: count each try in one conditional update before comparing, so tries at the same moment cannot pass the limit"
+          "date": "2026-12-09",
+          "subject": "Upgrade puppeteer-core 25.19.0 -> 26.0.0 for the smoke test (@puppeteer/browsers 3.3.1)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Backend image: appuser owns only the uploads folder, so the server cannot change its own code, migrations or start script"
+          "date": "2026-12-09",
+          "subject": "Upgrade @vitejs/plugin-react 6.3.0 -> 6.3.1 (dev server refresh runtime allowed under vite 8.4)"
         },
         {
-          "date": "2026-12-08",
-          "subject": "Backend: when Railway starts it as root for the volume, hand the volume to appuser and run migrations and the server as appuser"
+          "date": "2026-12-09",
+          "subject": "Upgrade vite 8.3.8 -> 8.4.1 (rolldown 1.2.19 -> 1.3.4 with it)"
         }
       ]
     },
@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-07",
-      "commits": 268,
+      "updated": "2026-12-09",
+      "commits": 279,
       "recent": [
+        {
+          "date": "2026-12-09",
+          "subject": "Give a request's first connection back before it takes a second"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "End read transactions before counting or opening a second session"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Say in the log which provider sent an email, or that none did"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Include whether the account is an admin in the data export"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Stop an invite's updated_at saying when the code was used"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Say that EMAIL_DAILY_LIMIT can go up to the free allowance"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Describe the invites and daily_counts protections in the README"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Let the smoke test pass while sign-up is invite-only"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Refuse to start when the digest reserve leaves sign-up emails nothing"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Say on /privacy that the invite code, not its count, is hashed"
+        },
+        {
+          "date": "2026-12-09",
+          "subject": "Warn that railway config apply would switch Postgres sleep off"
+        },
         {
           "date": "2026-12-07",
           "subject": "Update the Railway SDK from 3.19.0 to 3.20.3"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update httpx2 and httpcore2 to 2.18.0"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update vite, oxlint, the React plugin and user-event"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update fastapi, httpx2, uvicorn and four more Python packages"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update cryptography from 50.0.2 to 51.0.1"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Show the app in the README with screenshots and a short GIF"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Add Phase 4's launch pieces, all switched off"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Add Brevo as an email provider next to Resend"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Add the invites and daily_counts tables (migration 0010)"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Pin every Python dependency to its published file hashes"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Note that Postgres sleeps when idle too"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Test how the admin list step fails at start"
         }
       ]
     },
