@@ -1,6 +1,6 @@
 # Healing Hive — mental-health support for young people in Kenya (MindConnect, v2)
 
-Therapy, peer counselling, an AI companion, and bite-sized mental-health education for Kenyans aged 18 to 35. The tagline is "St;ll Here", after the semicolon movement: the story is not over yet. Screen readers say it as "Still Here".
+Therapy, peer counselling, an AI companion, and bite-sized mental-health education for Kenyans aged 18 to 35. The tagline is "St;ll Here", after the semicolon movement: the story is not over yet. On its pages, screen readers say it as "Still Here"; the tab title and link previews still read "St;ll Here".
 
 ## How it got here
 
