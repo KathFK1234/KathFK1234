@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose |
 
-<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-09</sub>
+<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-10</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,9 +111,9 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.1%" : 2363.3
-    "TypeScript · 22.0%" : 1035.3
-    "JavaScript · 17.3%" : 814.8
+    "Python · 50.1%" : 2364.3
+    "TypeScript · 21.9%" : 1035.9
+    "JavaScript · 17.4%" : 821.4
     "CSS · 6.3%" : 297.6
     "HTML · 2.8%" : 131.1
     "C · 1.3%" : 62.7
@@ -208,9 +208,9 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-09 | Let screen readers say "Still Here" for the St;ll Here tagline |
+| Healing Hive | 2026-12-10 | Ask for agreement to the privacy notice on the open pages too |
+| Murengeti Lab System | 2026-12-10 | Backend image: the security upgrade runs with debconf's noninteractive frontend |
 | MoodForecast AI | 2026-12-09 | Hide tokens in the access log when the path is percent-encoded |
-| Murengeti Lab System | 2026-12-09 | Accessibility: errors from a roster import, an equipment import and the resource rotation are announced (role=alert) |
 | Kazi Hakika | 2026-12-09 | Give a request's first connection back before it takes a second |
 
 <sub>Read from each project's repository several times a day.</sub>

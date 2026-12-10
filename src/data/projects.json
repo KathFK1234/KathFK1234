@@ -7,9 +7,25 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-09",
-      "commits": 298,
+      "updated": "2026-12-10",
+      "commits": 302,
       "recent": [
+        {
+          "date": "2026-12-10",
+          "subject": "Ask for agreement to the privacy notice on the open pages too"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Say in the README that the API also requires agreement to the privacy notice"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Still answer a crisis message with help contacts before the privacy notice is agreed"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Refuse health records from accounts that have not agreed to the privacy notice"
+        },
         {
           "date": "2026-12-09",
           "subject": "Let screen readers say \"Still Here\" for the St;ll Here tagline"
@@ -41,22 +57,6 @@
         {
           "date": "2026-12-09",
           "subject": "Give the tests' MongoDB server the patched 7.9 driver"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "Update nodemailer from 10.6.2 to 10.6.3"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "Only cancel a deleted client's session while it is as it was found"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update mongoose to 9.13.2"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Name a client who has left in the private notes dialog's title"
         }
       ]
     },
@@ -127,9 +127,29 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-09",
-      "commits": 460,
+      "updated": "2026-12-10",
+      "commits": 465,
       "recent": [
+        {
+          "date": "2026-12-10",
+          "subject": "Backend image: the security upgrade runs with debconf's noninteractive frontend"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Dashboard: the date picker opens on the day being shown and marks it as chosen, not today"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Accessibility: the date picker's days are named with the full date, the chosen day is pressed, today is current, and month changes are announced"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Equipment import: a confirm body of the wrong shape is refused with 400, not reported as a failed save"
+        },
+        {
+          "date": "2026-12-10",
+          "subject": "Images: install Debian/Alpine security updates on every deploy and drop pip from the backend image"
+        },
         {
           "date": "2026-12-09",
           "subject": "Accessibility: errors from a roster import, an equipment import and the resource rotation are announced (role=alert)"
@@ -157,26 +177,6 @@
         {
           "date": "2026-12-09",
           "subject": "architecture.md: full stop between two sentences in the Security row"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "README: upgrade frontend packages with npm install --before a week ago, as make lock does for the backend"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "CI: actions/setup-node v7.1.0 -> v7.2.0 (pinned commit 8fccf151)"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "Upgrade puppeteer-core 25.19.0 -> 26.0.0 for the smoke test (@puppeteer/browsers 3.3.1)"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "Upgrade @vitejs/plugin-react 6.3.0 -> 6.3.1 (dev server refresh runtime allowed under vite 8.4)"
-        },
-        {
-          "date": "2026-12-09",
-          "subject": "Upgrade vite 8.3.8 -> 8.4.1 (rolldown 1.2.19 -> 1.3.4 with it)"
         }
       ]
     },
