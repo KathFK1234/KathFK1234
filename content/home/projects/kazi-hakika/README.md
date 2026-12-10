@@ -48,7 +48,7 @@ Passwords are hashed with argon2id. A session is a random token in a cookie the 
 
 ## Cost
 
-It aims at about $5 a month on Railway, with caps so a bug cannot run up a bill: one web service and one PostgreSQL database, both asleep while nobody is using them, and a daily job that runs and exits. The first request after a quiet spell waits for the database to wake instead of failing. Requests, notes and lists have size limits; a request is dropped if its headers have not all arrived in 15 seconds, or its body in 30; posts, reports, checks, website lookups and context packs have rates; at most eight checks look things up at once; and it sends at most 90 emails a day, under the email service's free 100, keeping 30 of them for the morning reminders.
+It aims at about $5 a month on Railway, with caps so a bug cannot run up a bill: one web service and one PostgreSQL database, both asleep while nobody is using them, and a daily job that runs and exits. The first request after a quiet spell waits for the database to wake instead of failing. Requests, notes and lists have size limits; a request is dropped if its headers have not all arrived in 15 seconds, or its body in 30; posts, reports, checks, website lookups and context packs have rates; at most eight checks look things up at once; and it sends at most 90 emails a day with Resend, under its free 100 (270 with Brevo, under its free 300), keeping 30 of them for the morning reminders. Nearly every request gives its database connection back before it takes another, so a burst of requests cannot use up the small pool and leave each other waiting.
 
 ## Stack
 
