@@ -448,6 +448,17 @@ def check(reader, reviewed: dict, quiet: bool) -> None:
         print("Every project write-up is up to date with its repository.")
 
 
+def why_not_marked(error: Unavailable) -> str:
+    """What to do about a project that could not be marked: only a passing failure is worth another try."""
+    if isinstance(error, Missing):
+        # GitHub hides a private repository from a token that cannot read it
+        return "a private repository needs a token that can read it, in GITHUB_TOKEN"
+    if str(error) == "HTTP 422":
+        # GitHub's answer when the repository has no such commit
+        return "GitHub has no such commit: check the one after the @"
+    return "try again"
+
+
 def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
     # folder, or folder@commit: a project can gain commits between reading it and marking it
     wanted = dict(mark.partition("@")[::2] for mark in marks)
@@ -458,8 +469,7 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
     if unknown:
         # A slip here would otherwise look like success, with the mark left where it was
         sys.exit(f"Error: no project folder called {', '.join(unknown)}. Nothing was marked.")
-    left = []
-    missing = False
+    left = {}
     marked = {}
     backwards = []
     for project in PROJECTS:
@@ -473,8 +483,7 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
             back = reader.behind(project, old, read["head"]) if at and old and old != read["head"] else 0
         except Unavailable as e:
             print(f"Warning: {project['name']} left as it was ({e})")
-            left.append(project["name"])
-            missing = missing or isinstance(e, Missing)
+            left[project["name"]] = why_not_marked(e)
             continue
         if back:
             backwards.append(f"{project['folder']}@{at} is {back} commit{'s' if back != 1 else ''} behind its mark {old[:7]}")
@@ -488,9 +497,7 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
         print(f"{name}: write-up marked as revised at {mark['sha'][:7]}")
     Path(REVIEWED).write_text(json.dumps(reviewed, indent=2) + "\n", encoding="utf-8")
     if left:
-        # A 404 does not pass by itself: GitHub hides a private repository from a token that cannot read it
-        why = "a private repository needs a token that can read it, in GITHUB_TOKEN" if missing else "try again"
-        sys.exit(f"Error: not marked, {why}: {', '.join(left)}")
+        sys.exit("Error: not marked: " + "; ".join(f"{name} ({why})" for name, why in left.items()))
 
 
 def main():

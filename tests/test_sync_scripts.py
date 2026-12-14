@@ -75,6 +75,21 @@ class MarkReviewed(Quiet):
         self.assertNotIn("try again", str(stopped.exception.code))
 
 
+    def test_each_project_left_unmarked_says_what_would_mark_it(self):
+        class Reader:
+            def commit(self, project, ref):
+                raise {"healing-hive": projects.Unavailable("HTTP 422"), "murengeti-lab": projects.Missing("HTTP 404")}.get(
+                    project["folder"], projects.Unavailable("HTTP 504"))
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(projects, "REVIEWED", f"{folder}/reviewed.json"):
+            with self.assertRaises(SystemExit) as stopped:
+                projects.mark_reviewed(Reader(), {}, ["healing-hive@deadbee", "murengeti-lab@abc1234", "mindconnect@abc1234"])
+        said = str(stopped.exception.code)
+        self.assertIn("Healing Hive (GitHub has no such commit", said)
+        self.assertIn("Murengeti Lab System (a private repository needs a token", said)
+        self.assertIn("MindConnect (try again)", said)
+
+
     def test_a_named_commit_is_marked_even_when_the_project_has_moved_past_it(self):
         class Reader:
             def read(self, project):
