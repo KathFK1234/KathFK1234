@@ -459,6 +459,7 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
         # A slip here would otherwise look like success, with the mark left where it was
         sys.exit(f"Error: no project folder called {', '.join(unknown)}. Nothing was marked.")
     left = []
+    missing = False
     marked = {}
     backwards = []
     for project in PROJECTS:
@@ -473,6 +474,7 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
         except Unavailable as e:
             print(f"Warning: {project['name']} left as it was ({e})")
             left.append(project["name"])
+            missing = missing or isinstance(e, Missing)
             continue
         if back:
             backwards.append(f"{project['folder']}@{at} is {back} commit{'s' if back != 1 else ''} behind its mark {old[:7]}")
@@ -486,7 +488,9 @@ def mark_reviewed(reader, reviewed: dict, marks: list[str]) -> None:
         print(f"{name}: write-up marked as revised at {mark['sha'][:7]}")
     Path(REVIEWED).write_text(json.dumps(reviewed, indent=2) + "\n", encoding="utf-8")
     if left:
-        sys.exit(f"Error: not marked, try again: {', '.join(left)}")
+        # A 404 does not pass by itself: GitHub hides a private repository from a token that cannot read it
+        why = "a private repository needs a token that can read it, in GITHUB_TOKEN" if missing else "try again"
+        sys.exit(f"Error: not marked, {why}: {', '.join(left)}")
 
 
 def main():

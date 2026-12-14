@@ -63,6 +63,18 @@ class MarkReviewed(Quiet):
         self.assertEqual(written["mindconnect"]["sha"], "new")
 
 
+    def test_a_project_github_cannot_find_asks_for_a_token_not_another_try(self):
+        class Reader:
+            def read(self, project):
+                raise projects.Missing("HTTP 404")
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(projects, "REVIEWED", f"{folder}/reviewed.json"):
+            with self.assertRaises(SystemExit) as stopped:
+                projects.mark_reviewed(Reader(), {}, ["murengeti-lab"])
+        self.assertIn("GITHUB_TOKEN", str(stopped.exception.code))
+        self.assertNotIn("try again", str(stopped.exception.code))
+
+
     def test_a_named_commit_is_marked_even_when_the_project_has_moved_past_it(self):
         class Reader:
             def read(self, project):
