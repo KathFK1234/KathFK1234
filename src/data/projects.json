@@ -67,9 +67,45 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-09",
-      "commits": 377,
+      "updated": "2026-12-14",
+      "commits": 386,
       "recent": [
+        {
+          "date": "2026-12-14",
+          "subject": "Describe pytest.ini and test_db.py as they are now in the backend README"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Close the database connections when the app shuts down"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Fail the tests on deprecation and resource warnings, in CI too"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Close the tests' SQLite connections instead of leaving them to the garbage collector"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Update idna to 3.21"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Update SQLAlchemy to 2.1.10"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Update pydantic-settings to 2.16.4"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Update FastAPI to 0.165.2"
+        },
+        {
+          "date": "2026-12-14",
+          "subject": "Update httpx2 and httpcore2 to 2.18.0"
+        },
         {
           "date": "2026-12-09",
           "subject": "Hide tokens in the access log when the path is percent-encoded"
@@ -81,42 +117,6 @@
         {
           "date": "2026-12-09",
           "subject": "Update httpx2 and httpcore2 to 2.17.0"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update the railway package to 3.19.1"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update uvicorn to 0.55.0"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update httpx to 0.29.0"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Say a week, not two, for how old a Swagger UI release must be"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Have Dependabot offer weekly updates for Python, npm and Actions packages"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Drop the /redoc page, so the API docs no longer load Redocly's logo"
-        },
-        {
-          "date": "2026-12-07",
-          "subject": "Update packaging to 26.4"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update PyYAML to 6.0.4"
-        },
-        {
-          "date": "2026-12-04",
-          "subject": "Update certifi to 2026.11.20"
         }
       ]
     },
@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-09",
-      "commits": 279,
+      "updated": "2026-12-14",
+      "commits": 303,
       "recent": [
         {
-          "date": "2026-12-09",
-          "subject": "Give a request's first connection back before it takes a second"
+          "date": "2026-12-14",
+          "subject": "Test that reports are limited per person"
         },
         {
-          "date": "2026-12-09",
-          "subject": "End read transactions before counting or opening a second session"
+          "date": "2026-12-14",
+          "subject": "End transactions left idle, and test none is open during checks"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Say in the log which provider sent an email, or that none did"
+          "date": "2026-12-14",
+          "subject": "Show form errors in plain words"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Include whether the account is an admin in the data export"
+          "date": "2026-12-14",
+          "subject": "Say on /privacy that the host logs IP addresses with each request"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Stop an invite's updated_at saying when the code was used"
+          "date": "2026-12-14",
+          "subject": "Fail the daily run when sending stops on repeated failures"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Say that EMAIL_DAILY_LIMIT can go up to the free allowance"
+          "date": "2026-12-14",
+          "subject": "Judge IPv4-translated addresses by the IPv4 address they carry"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Describe the invites and daily_counts protections in the README"
+          "date": "2026-12-14",
+          "subject": "Run the web tests in Nairobi time and test the hours after midnight"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Let the smoke test pass while sign-up is invite-only"
+          "date": "2026-12-14",
+          "subject": "Test that a role due in exactly 7 days is due soon"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Refuse to start when the digest reserve leaves sign-up emails nothing"
+          "date": "2026-12-14",
+          "subject": "Let list items break a long word on narrow screens"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Say on /privacy that the invite code, not its count, is hashed"
+          "date": "2026-12-14",
+          "subject": "Test that each emailed link works only for its own purpose"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Warn that railway config apply would switch Postgres sleep off"
+          "date": "2026-12-14",
+          "subject": "Test that expired confirmation and reset links are refused"
         },
         {
-          "date": "2026-12-07",
-          "subject": "Update the Railway SDK from 3.19.0 to 3.20.3"
+          "date": "2026-12-14",
+          "subject": "Test that an unconfirmed admin address gets no admin rights"
         }
       ]
     },
