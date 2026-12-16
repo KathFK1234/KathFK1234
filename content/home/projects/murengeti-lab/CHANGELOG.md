@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  465 commits · first 2026-09-20 · latest 2026-12-10
+  487 commits · first 2026-09-20 · latest 2026-12-15
 
-  2026-12-10  Backend image: the security upgrade runs with debconf's noninteractive frontend
-  2026-12-10  Dashboard: the date picker opens on the day being shown and marks it as chosen, not today
-  2026-12-10  Accessibility: the date picker's days are named with the full date, the chosen day is pressed, today is current, and month changes are announced
-  2026-12-10  Equipment import: a confirm body of the wrong shape is refused with 400, not reported as a failed save
-  2026-12-10  Images: install Debian/Alpine security updates on every deploy and drop pip from the backend image
-  2026-12-09  Accessibility: errors from a roster import, an equipment import and the resource rotation are announced (role=alert)
-  2026-12-09  Accessibility: errors on the projects repository page, the export menu and the uploads page are announced (role=alert, as every other error)
-  2026-12-09  Accessibility: 'nothing matches' after a search or filter is a status message, so a screen reader announces it (WCAG 4.1.3)
-  2026-12-09  Accessibility: the ten messages that confirm an action worked are status messages, so a screen reader announces them (WCAG 4.1.3)
-  2026-12-09  Projects: number a repository read before checking for a code host, so a read still out when the connection goes cannot land
-  2026-12-09  Projects: show only the newest repository read, so a slow older one cannot put another term's or host's comparison on the page
-  2026-12-09  architecture.md: full stop between two sentences in the Security row
+  2026-12-15  Equipment import preview: a repeated tag's note no longer promises a number the import may not use
+  2026-12-15  Backend: psycopg 3.3.9 -> 3.3.10 (out-of-range numbers raise DataError instead of being sent wrong; leaked prepared statements fixed)
+  2026-12-15  Accessibility: an import preview's summary is announced when it appears, on the Inventory and Students pages
+  2026-12-15  Database: PostgreSQL ends a statement of the backend's that runs past a minute, so a stuck one cannot hold a pooled connection; migrations are not limited
+  2026-12-15  Equipment import: a laptop already in the inventory is left as it is when the list is imported again, and the preview says so
+  2026-12-15  Equipment import: only a file's own problems are reported as the file's; a server failure while saving is a server error
+  2026-12-15  Backend image: pip's run-as-root warning is turned off for the install and the uninstall, which run as root on purpose
+  2026-12-15  CI: one job on Python 3.14, the version the image deploys; the backend requires 3.14 and the lock resolves for it alone
+  2026-12-15  Sign-in: a session must name its sign-in, so signing out always ends it, the built-in account's included
+  2026-12-15  Sign-in: a token without an expiry is refused, for sessions and for the emailed-code ticket
+  2026-12-15  Tests: every database engine a test makes is disposed after it, and a connection left unclosed now fails the run
+  2026-12-15  Backend image on Python 3.14: six CPython advisories in 3.12.16 are fixed only in newer Pythons; CI tests 3.11 and 3.14 and runs the image checks on 3.14
 
 From anywhere in this terminal, `updates` shows the same for every project.

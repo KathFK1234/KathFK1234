@@ -7,56 +7,56 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-10",
-      "commits": 302,
+      "updated": "2026-12-15",
+      "commits": 316,
       "recent": [
         {
-          "date": "2026-12-10",
-          "subject": "Ask for agreement to the privacy notice on the open pages too"
+          "date": "2026-12-15",
+          "subject": "Update actions/setup-node from v7.1.0 to v7.2.0"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Say in the README that the API also requires agreement to the privacy notice"
+          "date": "2026-12-15",
+          "subject": "Run the API tests on the MongoDB version production runs"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Still answer a crisis message with help contacts before the privacy notice is agreed"
+          "date": "2026-12-15",
+          "subject": "Say in the README how the shared components take extra classes"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Refuse health records from accounts that have not agreed to the privacy notice"
+          "date": "2026-12-15",
+          "subject": "Let classes passed to the UI components replace their own"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Let screen readers say \"Still Here\" for the St;ll Here tagline"
+          "date": "2026-12-15",
+          "subject": "Show the arrow on the companion's Send button"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Lint the server code too"
+          "date": "2026-12-15",
+          "subject": "Update lucide-react from 1.86.0 to 1.89.0"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Answer a new address's sign-up before writing its link"
+          "date": "2026-12-15",
+          "subject": "Update @fontsource-variable/nunito from 5.3.0 to 5.3.1"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Only cancel a leaving professional's session while it is as it was found"
+          "date": "2026-12-15",
+          "subject": "Update @tanstack/react-query from 5.108.4 to 5.108.7"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Update @vitejs/plugin-react from 6.3.0 to 6.3.1"
+          "date": "2026-12-15",
+          "subject": "Update vite from 8.4.1 to 8.4.2"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Update lucide-react from 1.85.0 to 1.86.0"
+          "date": "2026-12-15",
+          "subject": "Update mongodb-memory-server to 12 and drop the mongodb override"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Update concurrently from 10.0.7 to 10.1.0"
+          "date": "2026-12-15",
+          "subject": "Update helmet from 8.3.0 to 8.3.1"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Give the tests' MongoDB server the patched 7.9 driver"
+          "date": "2026-12-15",
+          "subject": "Update mongoose from 9.13.2 to 9.13.3"
         }
       ]
     },
@@ -127,56 +127,56 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-10",
-      "commits": 465,
+      "updated": "2026-12-15",
+      "commits": 487,
       "recent": [
         {
-          "date": "2026-12-10",
-          "subject": "Backend image: the security upgrade runs with debconf's noninteractive frontend"
+          "date": "2026-12-15",
+          "subject": "Equipment import preview: a repeated tag's note no longer promises a number the import may not use"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Dashboard: the date picker opens on the day being shown and marks it as chosen, not today"
+          "date": "2026-12-15",
+          "subject": "Backend: psycopg 3.3.9 -> 3.3.10 (out-of-range numbers raise DataError instead of being sent wrong; leaked prepared statements fixed)"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Accessibility: the date picker's days are named with the full date, the chosen day is pressed, today is current, and month changes are announced"
+          "date": "2026-12-15",
+          "subject": "Accessibility: an import preview's summary is announced when it appears, on the Inventory and Students pages"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Equipment import: a confirm body of the wrong shape is refused with 400, not reported as a failed save"
+          "date": "2026-12-15",
+          "subject": "Database: PostgreSQL ends a statement of the backend's that runs past a minute, so a stuck one cannot hold a pooled connection; migrations are not limited"
         },
         {
-          "date": "2026-12-10",
-          "subject": "Images: install Debian/Alpine security updates on every deploy and drop pip from the backend image"
+          "date": "2026-12-15",
+          "subject": "Equipment import: a laptop already in the inventory is left as it is when the list is imported again, and the preview says so"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Accessibility: errors from a roster import, an equipment import and the resource rotation are announced (role=alert)"
+          "date": "2026-12-15",
+          "subject": "Equipment import: only a file's own problems are reported as the file's; a server failure while saving is a server error"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Accessibility: errors on the projects repository page, the export menu and the uploads page are announced (role=alert, as every other error)"
+          "date": "2026-12-15",
+          "subject": "Backend image: pip's run-as-root warning is turned off for the install and the uninstall, which run as root on purpose"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Accessibility: 'nothing matches' after a search or filter is a status message, so a screen reader announces it (WCAG 4.1.3)"
+          "date": "2026-12-15",
+          "subject": "CI: one job on Python 3.14, the version the image deploys; the backend requires 3.14 and the lock resolves for it alone"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Accessibility: the ten messages that confirm an action worked are status messages, so a screen reader announces them (WCAG 4.1.3)"
+          "date": "2026-12-15",
+          "subject": "Sign-in: a session must name its sign-in, so signing out always ends it, the built-in account's included"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Projects: number a repository read before checking for a code host, so a read still out when the connection goes cannot land"
+          "date": "2026-12-15",
+          "subject": "Sign-in: a token without an expiry is refused, for sessions and for the emailed-code ticket"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Projects: show only the newest repository read, so a slow older one cannot put another term's or host's comparison on the page"
+          "date": "2026-12-15",
+          "subject": "Tests: every database engine a test makes is disposed after it, and a connection left unclosed now fails the run"
         },
         {
-          "date": "2026-12-09",
-          "subject": "architecture.md: full stop between two sentences in the Security row"
+          "date": "2026-12-15",
+          "subject": "Backend image on Python 3.14: six CPython advisories in 3.12.16 are fixed only in newer Pythons; CI tests 3.11 and 3.14 and runs the image checks on 3.14"
         }
       ]
     },
