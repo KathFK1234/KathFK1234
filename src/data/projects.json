@@ -8,55 +8,55 @@
       "team": false,
       "started": "2026-10-06",
       "updated": "2026-12-18",
-      "commits": 324,
+      "commits": 335,
       "recent": [
         {
           "date": "2026-12-18",
+          "subject": "Find a therapist's shared intake notes through an index"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Say which note, key or session each intake button acts on"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Announce the intake note safety message only where it is new"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Put focus back on the button after an intake note dialog closes"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Keep the notes list and data download working when a note can't be opened"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Keep the intake note fields in step between the API and the web app"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Keep internal error text out of the MCP tool's answers"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Keep one MCP request to one message, and the draft cap at five"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Say that intake notes are in the data download and go with the account"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Let people's own AI assistants draft an intake note over MCP, switched off"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Update the railway SDK from 3.20.3 to 3.22.0"
+        },
+        {
+          "date": "2026-12-18",
           "subject": "Update lucide-react from 1.89.0 to 1.90.0"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update express-rate-limit from 8.7.5 to 8.7.6 and use its named export"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update nodemailer from 10.6.5 to 10.6.6"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update mongoose from 9.13.3 to 9.13.4"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Move the build tools' copy of semver from 6.3.1 to 6.3.2"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Move the API's copy of semver from 7.8.5 to 7.8.6"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update helmet from 8.3.1 to 9.0.0 and pin the API's security headers"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update @anthropic-ai/sdk from 1.18.0 to 1.20.0"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update actions/setup-node from v7.1.0 to v7.2.0"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Run the API tests on the MongoDB version production runs"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Say in the README how the shared components take extra classes"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Let classes passed to the UI components replace their own"
         }
       ]
     },
@@ -68,8 +68,12 @@
       "team": false,
       "started": "2026-06-05",
       "updated": "2026-12-18",
-      "commits": 398,
+      "commits": 399,
       "recent": [
+        {
+          "date": "2026-12-18",
+          "subject": "Update the railway package to 3.22.0"
+        },
         {
           "date": "2026-12-18",
           "subject": "Say in dependabot.yml which pinned files it doesn't update"
@@ -113,10 +117,6 @@
         {
           "date": "2026-12-18",
           "subject": "Update opentelemetry-api to 1.46.1"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update Playwright to 1.66.0"
         }
       ]
     },
@@ -128,8 +128,32 @@
       "team": false,
       "started": "2026-09-20",
       "updated": "2026-12-18",
-      "commits": 495,
+      "commits": 501,
       "recent": [
+        {
+          "date": "2026-12-18",
+          "subject": "Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "README: the inventory import line covers every kind of equipment and says a repeat takes the next free number"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Equipment import notes: each piece is called by its own kind (a headphone, not a laptop), and a repeat's number is the next free one, named nowhere"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Equipment import: a tag is kept as the file gives it; only the lab's laptop labels are written as tl-0922 (HDP-001 on a headphone was saved as tl-001)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Privacy: pypdf's warnings, which quote a damaged PDF (a roster's names), no longer reach the deploy logs"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Railway settings SDK: railway 3.21.0 -> 3.22.0 (sandbox additions only; the settings plan is unchanged)"
+        },
         {
           "date": "2026-12-18",
           "subject": "README: PostgreSQL 18 for deployment, the version Railway runs and CI tests (was '14+', never tested)"
@@ -153,30 +177,6 @@
         {
           "date": "2026-12-18",
           "subject": "Backend: pypdf 7.3.0 -> 7.3.1 (security: limits on /ToUnicode CMap work, named destinations and outline work)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Backend: idna 3.21 -> 3.22 (the Bidi Rule is applied to every label of a domain with a right-to-left label)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Backend: uvloop 0.23.0 -> 0.24.0 (libuv 1.53.0; a socket closed early by its transport is no longer closed twice)"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Equipment import preview: a repeated tag's note no longer promises a number the import may not use"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Backend: psycopg 3.3.9 -> 3.3.10 (out-of-range numbers raise DataError instead of being sent wrong; leaked prepared statements fixed)"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Accessibility: an import preview's summary is announced when it appears, on the Inventory and Students pages"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Database: PostgreSQL ends a statement of the backend's that runs past a minute, so a stuck one cannot hold a pooled connection; migrations are not limited"
         }
       ]
     },

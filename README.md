@@ -111,11 +111,11 @@ Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 50.3%" : 2392.1
-    "TypeScript · 21.8%" : 1039.3
-    "JavaScript · 17.4%" : 827.3
-    "CSS · 6.3%" : 297.6
-    "HTML · 2.8%" : 131.1
+    "Python · 49.6%" : 2398.0
+    "TypeScript · 21.5%" : 1039.3
+    "JavaScript · 18.6%" : 899.5
+    "CSS · 6.2%" : 297.6
+    "HTML · 2.7%" : 131.1
     "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
@@ -208,9 +208,9 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-18 | Update lucide-react from 1.89.0 to 1.90.0 |
-| MoodForecast AI | 2026-12-18 | Say in dependabot.yml which pinned files it doesn't update |
-| Murengeti Lab System | 2026-12-18 | README: PostgreSQL 18 for deployment, the version Railway runs and CI tests (was '14+', never tested) |
+| Healing Hive | 2026-12-18 | Find a therapist's shared intake notes through an index |
+| MoodForecast AI | 2026-12-18 | Update the railway package to 3.22.0 |
+| Murengeti Lab System | 2026-12-18 | Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind |
 | Kazi Hakika | 2026-12-14 | Test that reports are limited per person |
 
 <sub>Read from each project's repository several times a day.</sub>
