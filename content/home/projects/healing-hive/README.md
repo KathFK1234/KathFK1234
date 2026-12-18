@@ -24,6 +24,7 @@ v1 answered "can this exist?". v2 asks the harder question: what does a person i
   nuggets           short mental-health education; professionals submit, an admin publishes
   events            wellness events with limited places, without showing who else is going; hosts can edit theirs
   AI companion      a listener on Claude with stated limits, and a crisis reply that never depends on the AI being up
+  intake notes      built but switched off, and not live. Once switched on, it would let a person's own AI assistant draft a self-reported note over MCP, in the person's own words, which the person reviews and may share with one verified therapist for one booking. It stays off until a lawyer and a clinician approve it
   crisis contacts   Kenyan helplines checked against each organisation's own details, the ones that answer at any hour first, kept in the web app so they work when the server does not
 
 ## The web app
