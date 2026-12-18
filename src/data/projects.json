@@ -7,9 +7,41 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-15",
-      "commits": 316,
+      "updated": "2026-12-18",
+      "commits": 324,
       "recent": [
+        {
+          "date": "2026-12-18",
+          "subject": "Update lucide-react from 1.89.0 to 1.90.0"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Update express-rate-limit from 8.7.5 to 8.7.6 and use its named export"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Update nodemailer from 10.6.5 to 10.6.6"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Update mongoose from 9.13.3 to 9.13.4"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Move the build tools' copy of semver from 6.3.1 to 6.3.2"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Move the API's copy of semver from 7.8.5 to 7.8.6"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Update helmet from 8.3.1 to 9.0.0 and pin the API's security headers"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Update @anthropic-ai/sdk from 1.18.0 to 1.20.0"
+        },
         {
           "date": "2026-12-15",
           "subject": "Update actions/setup-node from v7.1.0 to v7.2.0"
@@ -25,38 +57,6 @@
         {
           "date": "2026-12-15",
           "subject": "Let classes passed to the UI components replace their own"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Show the arrow on the companion's Send button"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update lucide-react from 1.86.0 to 1.89.0"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update @fontsource-variable/nunito from 5.3.0 to 5.3.1"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update @tanstack/react-query from 5.108.4 to 5.108.7"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update vite from 8.4.1 to 8.4.2"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update mongodb-memory-server to 12 and drop the mongodb override"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update helmet from 8.3.0 to 8.3.1"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Update mongoose from 9.13.2 to 9.13.3"
         }
       ]
     },
@@ -67,56 +67,56 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-14",
-      "commits": 386,
+      "updated": "2026-12-18",
+      "commits": 398,
       "recent": [
         {
-          "date": "2026-12-14",
-          "subject": "Describe pytest.ini and test_db.py as they are now in the backend README"
+          "date": "2026-12-18",
+          "subject": "Say in dependabot.yml which pinned files it doesn't update"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Close the database connections when the app shuts down"
+          "date": "2026-12-18",
+          "subject": "Close the browser tests' HTTP responses, and the docs test's page on failure"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Fail the tests on deprecation and resource warnings, in CI too"
+          "date": "2026-12-18",
+          "subject": "Test that /docs really runs Swagger UI from its pinned files"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Close the tests' SQLite connections instead of leaving them to the garbage collector"
+          "date": "2026-12-18",
+          "subject": "Update Swagger UI on /docs to 5.36.0"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Update idna to 3.21"
+          "date": "2026-12-18",
+          "subject": "Update the railway package to 3.21.0"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Update SQLAlchemy to 2.1.10"
+          "date": "2026-12-18",
+          "subject": "Update uvicorn to 0.56.0"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Update pydantic-settings to 2.16.4"
+          "date": "2026-12-18",
+          "subject": "Update idna to 3.22"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Update FastAPI to 0.165.2"
+          "date": "2026-12-18",
+          "subject": "Update FastAPI to 0.167.0"
         },
         {
-          "date": "2026-12-14",
-          "subject": "Update httpx2 and httpcore2 to 2.18.0"
+          "date": "2026-12-18",
+          "subject": "Update uvloop to 0.24.0"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Hide tokens in the access log when the path is percent-encoded"
+          "date": "2026-12-18",
+          "subject": "Update httpx2 and httpcore2 to 2.18.1"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Update the railway package to 3.20.3"
+          "date": "2026-12-18",
+          "subject": "Update opentelemetry-api to 1.46.1"
         },
         {
-          "date": "2026-12-09",
-          "subject": "Update httpx2 and httpcore2 to 2.17.0"
+          "date": "2026-12-18",
+          "subject": "Update Playwright to 1.66.0"
         }
       ]
     },
@@ -127,9 +127,41 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-15",
-      "commits": 487,
+      "updated": "2026-12-18",
+      "commits": 495,
       "recent": [
+        {
+          "date": "2026-12-18",
+          "subject": "README: PostgreSQL 18 for deployment, the version Railway runs and CI tests (was '14+', never tested)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "docker-compose: PostgreSQL 16 -> 18, the version production and CI run (volume mounted where 18 keeps its data, under a new name)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Railway settings SDK: railway 3.20.3 -> 3.21.0 (checks the Railway CLI is 5.42.1 or newer; the settings plan is unchanged)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Frontend smoke test: puppeteer-core 26.0.0 -> 26.1.0 (Chrome 159; @puppeteer/browsers 3.3.2, ws 8.23.2)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Backend: fastapi 0.165.2 -> 0.167.0 (lifespan dependencies and Annotated dependencies in dependencies= lists; the OpenAPI schema is unchanged)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Backend: pypdf 7.3.0 -> 7.3.1 (security: limits on /ToUnicode CMap work, named destinations and outline work)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Backend: idna 3.21 -> 3.22 (the Bidi Rule is applied to every label of a domain with a right-to-left label)"
+        },
+        {
+          "date": "2026-12-18",
+          "subject": "Backend: uvloop 0.23.0 -> 0.24.0 (libuv 1.53.0; a socket closed early by its transport is no longer closed twice)"
+        },
         {
           "date": "2026-12-15",
           "subject": "Equipment import preview: a repeated tag's note no longer promises a number the import may not use"
@@ -145,38 +177,6 @@
         {
           "date": "2026-12-15",
           "subject": "Database: PostgreSQL ends a statement of the backend's that runs past a minute, so a stuck one cannot hold a pooled connection; migrations are not limited"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Equipment import: a laptop already in the inventory is left as it is when the list is imported again, and the preview says so"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Equipment import: only a file's own problems are reported as the file's; a server failure while saving is a server error"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Backend image: pip's run-as-root warning is turned off for the install and the uninstall, which run as root on purpose"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "CI: one job on Python 3.14, the version the image deploys; the backend requires 3.14 and the lock resolves for it alone"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Sign-in: a session must name its sign-in, so signing out always ends it, the built-in account's included"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Sign-in: a token without an expiry is refused, for sessions and for the emailed-code ticket"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Tests: every database engine a test makes is disposed after it, and a connection left unclosed now fails the run"
-        },
-        {
-          "date": "2026-12-15",
-          "subject": "Backend image on Python 3.14: six CPython advisories in 3.12.16 are fixed only in newer Pythons; CI tests 3.11 and 3.14 and runs the image checks on 3.14"
         }
       ]
     },
