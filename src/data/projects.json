@@ -8,8 +8,12 @@
       "team": false,
       "started": "2026-10-06",
       "updated": "2026-12-18",
-      "commits": 335,
+      "commits": 336,
       "recent": [
+        {
+          "date": "2026-12-18",
+          "subject": "Update eslint to 10.17.0"
+        },
         {
           "date": "2026-12-18",
           "subject": "Find a therapist's shared intake notes through an index"
@@ -53,10 +57,6 @@
         {
           "date": "2026-12-18",
           "subject": "Update the railway SDK from 3.20.3 to 3.22.0"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update lucide-react from 1.89.0 to 1.90.0"
         }
       ]
     },

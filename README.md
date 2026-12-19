@@ -208,7 +208,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-18 | Find a therapist's shared intake notes through an index |
+| Healing Hive | 2026-12-18 | Update eslint to 10.17.0 |
 | MoodForecast AI | 2026-12-18 | Update the railway package to 3.22.0 |
 | Murengeti Lab System | 2026-12-18 | Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind |
 | Kazi Hakika | 2026-12-14 | Test that reports are limited per person |
