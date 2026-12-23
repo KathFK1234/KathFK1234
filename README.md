@@ -65,7 +65,7 @@ flowchart TD
 
 <!-- stack:start -->
 <p align="center">
-  <a href="https://github.com/KathFK1234?tab=repositories&language=python" title="Python"><img src="https://skillicons.dev/icons?i=python" width="48" height="48" alt="Python" title="Python"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=html" title="HTML"><img src="https://skillicons.dev/icons?i=html" width="48" height="48" alt="HTML" title="HTML"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=css" title="CSS"><img src="https://skillicons.dev/icons?i=css" width="48" height="48" alt="CSS" title="CSS"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=javascript" title="JavaScript"><img src="https://skillicons.dev/icons?i=js" width="48" height="48" alt="JavaScript" title="JavaScript"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=typescript" title="TypeScript"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" title="TypeScript"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=c" title="C"><img src="https://skillicons.dev/icons?i=c" width="48" height="48" alt="C" title="C"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=ruby" title="Ruby"><img src="https://skillicons.dev/icons?i=ruby" width="48" height="48" alt="Ruby" title="Ruby"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=shell" title="Shell"><img src="https://skillicons.dev/icons?i=bash" width="48" height="48" alt="Shell" title="Shell"></a>
+  <a href="https://github.com/KathFK1234?tab=repositories&language=html" title="HTML"><img src="https://skillicons.dev/icons?i=html" width="48" height="48" alt="HTML" title="HTML"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=python" title="Python"><img src="https://skillicons.dev/icons?i=python" width="48" height="48" alt="Python" title="Python"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=css" title="CSS"><img src="https://skillicons.dev/icons?i=css" width="48" height="48" alt="CSS" title="CSS"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=javascript" title="JavaScript"><img src="https://skillicons.dev/icons?i=js" width="48" height="48" alt="JavaScript" title="JavaScript"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=typescript" title="TypeScript"><img src="https://skillicons.dev/icons?i=ts" width="48" height="48" alt="TypeScript" title="TypeScript"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=c" title="C"><img src="https://skillicons.dev/icons?i=c" width="48" height="48" alt="C" title="C"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=ruby" title="Ruby"><img src="https://skillicons.dev/icons?i=ruby" width="48" height="48" alt="Ruby" title="Ruby"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/KathFK1234?tab=repositories&language=shell" title="Shell"><img src="https://skillicons.dev/icons?i=bash" width="48" height="48" alt="Shell" title="Shell"></a>
 </p>
 
 <p align="center">
@@ -73,21 +73,21 @@ flowchart TD
 </p>
 
 <p align="center">
-  <a href="#toolbox" title="Vitest"><img src="https://skillicons.dev/icons?i=vitest" width="48" height="48" alt="Vitest" title="Vitest"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="GitHub Actions"><img src="https://skillicons.dev/icons?i=githubactions" width="48" height="48" alt="GitHub Actions" title="GitHub Actions"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Docker"><img src="https://skillicons.dev/icons?i=docker" width="48" height="48" alt="Docker" title="Docker"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="AWS"><img src="https://skillicons.dev/icons?i=aws" width="48" height="48" alt="AWS" title="AWS"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Linux"><img src="https://skillicons.dev/icons?i=linux" width="48" height="48" alt="Linux" title="Linux"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Git"><img src="https://skillicons.dev/icons?i=git" width="48" height="48" alt="Git" title="Git"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="GitHub"><img src="https://skillicons.dev/icons?i=github" width="48" height="48" alt="GitHub" title="GitHub"></a>
+  <a href="#toolbox" title="Vitest"><img src="https://skillicons.dev/icons?i=vitest" width="48" height="48" alt="Vitest" title="Vitest"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="GitHub Actions"><img src="https://skillicons.dev/icons?i=githubactions" width="48" height="48" alt="GitHub Actions" title="GitHub Actions"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Docker"><img src="https://skillicons.dev/icons?i=docker" width="48" height="48" alt="Docker" title="Docker"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Vercel"><img src="https://skillicons.dev/icons?i=vercel" width="48" height="48" alt="Vercel" title="Vercel"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="AWS"><img src="https://skillicons.dev/icons?i=aws" width="48" height="48" alt="AWS" title="AWS"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Linux"><img src="https://skillicons.dev/icons?i=linux" width="48" height="48" alt="Linux" title="Linux"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="Git"><img src="https://skillicons.dev/icons?i=git" width="48" height="48" alt="Git" title="Git"></a>&nbsp;&nbsp;&nbsp;<a href="#toolbox" title="GitHub"><img src="https://skillicons.dev/icons?i=github" width="48" height="48" alt="GitHub" title="GitHub"></a>
 </p>
 
 <br>
 
 | Found in my repositories | |
 | --- | --- |
-| **Languages** | Python · HTML · CSS · JavaScript · TypeScript · C · Ruby |
+| **Languages** | HTML · Python · CSS · JavaScript · TypeScript · C · Ruby |
 | **Backend** | FastAPI · SQLAlchemy · Pydantic · Django · Express · SQLModel |
 | **Frontend** | React · Vite · Tailwind CSS |
 | **Data & databases** | PostgreSQL · MongoDB |
 | **Testing** | pytest · Vitest · Playwright |
-| **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose |
+| **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 31 repositories (public and private) · last changed 2026-12-18</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-23</sub>
 <!-- stack:end -->
 
 <br>
@@ -106,16 +106,16 @@ flowchart TD
 ### Languages
 
 <!-- languages:start -->
-Python · HTML · CSS · JavaScript · TypeScript · C · Ruby
+HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 49.6%" : 2398.0
-    "TypeScript · 21.5%" : 1039.3
-    "JavaScript · 18.6%" : 899.5
-    "CSS · 6.2%" : 297.6
-    "HTML · 2.7%" : 131.1
+    "Python · 49.3%" : 2402.6
+    "TypeScript · 21.3%" : 1039.4
+    "JavaScript · 18.6%" : 906.3
+    "CSS · 6.4%" : 312.1
+    "HTML · 2.8%" : 138.6
     "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-23 | Update vite to 8.4.4 |
-| MoodForecast AI | 2026-12-23 | Update the railway package to 3.23.1 |
-| Murengeti Lab System | 2026-12-23 | Frontend: <span>@</span>fontsource/fraunces 5.3.1 -&gt; 5.3.2 (font package refresh; nothing else in the lock changes) |
-| Kazi Hakika | 2026-12-23 | Upgrade the Railway SDK to 3.23.1 and update the apply warning |
+| Healing Hive | 2026-12-23 | Update <span>@</span>anthropic-ai/sdk to 1.22.0 |
+| MoodForecast AI | 2026-12-23 | Update uvicorn to 0.58.0 |
+| Murengeti Lab System | 2026-12-23 | Privacy: nginx keeps only critical error lines, which no longer quote a request's query string (a student search) in the deploy logs when the backend is out of reach |
+| Kazi Hakika | 2026-12-23 | Test that an approved post leaves the admin's pending list |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

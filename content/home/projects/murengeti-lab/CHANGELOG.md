@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  505 commits · first 2026-09-20 · latest 2026-12-23
+  515 commits · first 2026-09-20 · latest 2026-12-23
 
+  2026-12-23  Privacy: nginx keeps only critical error lines, which no longer quote a request's query string (a student search) in the deploy logs when the backend is out of reach
+  2026-12-23  Inventory import: the card says equipment of any kind (the Type column, a laptop if none) and that an untagged row gets a made-up tag; the warning says 'no tag found'
+  2026-12-23  Accessibility: on phones the file input in a page's actions takes the full row, so Inventory's import no longer scrolls sideways at 320 px
+  2026-12-23  Accessibility: card grids never get wider than the screen (minmax(min(Npx, 100%), 1fr)), so Projects repository no longer scrolls sideways at 320 px
+  2026-12-23  Privacy: the backend's access log drops query strings, as nginx's does, so a student search never puts a name in the deploy logs
+  2026-12-23  Railway config SDK: railway 3.22.0 -> 3.23.1 (config plan: already up to date; the live setup does not change)
+  2026-12-23  Frontend: vite 8.4.2 -> 8.4.4 (rolldown 1.5.0, postcss 8.5.35; build fixes only)
+  2026-12-23  Backend: uvicorn 0.56.0 -> 0.58.0 (opt-in lame-duck shutdown; auto still picks httptools + uvloop, as zttp/zuvloop are not installed)
+  2026-12-23  Frontend: puppeteer-core 26.1.0 -> 26.2.0 for the smoke test (Chrome 160 protocol; @puppeteer/browsers 3.3.3, yargs-parser 22.0.1)
+  2026-12-23  Frontend: @types/react 19.3.3 -> 19.3.4 (type definitions only; tsc strict passes unchanged)
   2026-12-23  Frontend: @fontsource/fraunces 5.3.1 -> 5.3.2 (font package refresh; nothing else in the lock changes)
   2026-12-23  Backend: pyyaml 6.0.4 -> 6.0.5 (comes with uvicorn[standard]; base-60 integer parsing limited, CVE-2026-142207)
-  2026-12-23  Backend: pypdf 7.3.1 -> 7.4.0 (security limits on text extraction and articles; damaged PDFs still answer 422, never 500)
-  2026-12-23  Backend: fastapi 0.167.0 -> 0.168.1 (@contextmanager dependencies; the OpenAPI schema is unchanged)
-  2026-12-18  Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind
-  2026-12-18  README: the inventory import line covers every kind of equipment and says a repeat takes the next free number
-  2026-12-18  Equipment import notes: each piece is called by its own kind (a headphone, not a laptop), and a repeat's number is the next free one, named nowhere
-  2026-12-18  Equipment import: a tag is kept as the file gives it; only the lab's laptop labels are written as tl-0922 (HDP-001 on a headphone was saved as tl-001)
-  2026-12-18  Privacy: pypdf's warnings, which quote a damaged PDF (a roster's names), no longer reach the deploy logs
-  2026-12-18  Railway settings SDK: railway 3.21.0 -> 3.22.0 (sandbox additions only; the settings plan is unchanged)
-  2026-12-18  README: PostgreSQL 18 for deployment, the version Railway runs and CI tests (was '14+', never tested)
-  2026-12-18  docker-compose: PostgreSQL 16 -> 18, the version production and CI run (volume mounted where 18 keeps its data, under a new name)
 
 From anywhere in this terminal, `updates` shows the same for every project.

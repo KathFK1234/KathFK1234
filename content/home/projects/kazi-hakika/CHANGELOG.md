@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  306 commits · first 2026-11-20 · latest 2026-12-23
+  317 commits · first 2026-11-20 · latest 2026-12-23
 
+  2026-12-23  Test that an approved post leaves the admin's pending list
+  2026-12-23  Say which Railway CLIs planned the Postgres sleep change
+  2026-12-23  Pin the secret scan's tools with hashes
+  2026-12-23  Type the admin queue's filters as SQL conditions
+  2026-12-23  Upgrade mypy to 2.5.0 and type the board queries for it
+  2026-12-23  Install the pinned versions in the README's local setup
+  2026-12-23  Upgrade markdown-it-py to 4.4.0 in the check tools
+  2026-12-23  Upgrade actions/setup-node to 7.2.0
+  2026-12-23  Have Dependabot wait until a release is 7 days old
+  2026-12-23  Upgrade uvicorn to 0.58.0 and FastAPI to 0.168.1
+  2026-12-23  Upgrade vite, oxlint, jsdom and @types/react
   2026-12-23  Upgrade the Railway SDK to 3.23.1 and update the apply warning
-  2026-12-23  Upgrade sse-starlette from 3.7.1 to 4.0.1
-  2026-12-23  Pin CI's check tools with hashes in requirements-dev.txt
-  2026-12-14  Test that reports are limited per person
-  2026-12-14  End transactions left idle, and test none is open during checks
-  2026-12-14  Show form errors in plain words
-  2026-12-14  Say on /privacy that the host logs IP addresses with each request
-  2026-12-14  Fail the daily run when sending stops on repeated failures
-  2026-12-14  Judge IPv4-translated addresses by the IPv4 address they carry
-  2026-12-14  Run the web tests in Nairobi time and test the hours after midnight
-  2026-12-14  Test that a role due in exactly 7 days is due soon
-  2026-12-14  Let list items break a long word on narrow screens
 
 From anywhere in this terminal, `updates` shows the same for every project.

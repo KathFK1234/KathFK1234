@@ -8,8 +8,28 @@
       "team": false,
       "started": "2026-10-06",
       "updated": "2026-12-23",
-      "commits": 341,
+      "commits": 346,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Update @anthropic-ai/sdk to 1.22.0"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Keep one token hash and one regex escape in utils"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Answer a password reset request before saving its link"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update the Railway SDK to 3.23.1"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update mongoose to 9.13.6"
+        },
         {
           "date": "2026-12-23",
           "subject": "Update vite to 8.4.4"
@@ -37,26 +57,6 @@
         {
           "date": "2026-12-18",
           "subject": "Find a therapist's shared intake notes through an index"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Say which note, key or session each intake button acts on"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Announce the intake note safety message only where it is new"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Put focus back on the button after an intake note dialog closes"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Keep the notes list and data download working when a note can't be opened"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Keep the intake note fields in step between the API and the web app"
         }
       ]
     },
@@ -68,8 +68,12 @@
       "team": false,
       "started": "2026-06-05",
       "updated": "2026-12-23",
-      "commits": 402,
+      "commits": 403,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Update uvicorn to 0.58.0"
+        },
         {
           "date": "2026-12-23",
           "subject": "Update the railway package to 3.23.1"
@@ -113,10 +117,6 @@
         {
           "date": "2026-12-18",
           "subject": "Update idna to 3.22"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update FastAPI to 0.167.0"
         }
       ]
     },
@@ -128,8 +128,48 @@
       "team": false,
       "started": "2026-09-20",
       "updated": "2026-12-23",
-      "commits": 505,
+      "commits": 515,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Privacy: nginx keeps only critical error lines, which no longer quote a request's query string (a student search) in the deploy logs when the backend is out of reach"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Inventory import: the card says equipment of any kind (the Type column, a laptop if none) and that an untagged row gets a made-up tag; the warning says 'no tag found'"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Accessibility: on phones the file input in a page's actions takes the full row, so Inventory's import no longer scrolls sideways at 320 px"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Accessibility: card grids never get wider than the screen (minmax(min(Npx, 100%), 1fr)), so Projects repository no longer scrolls sideways at 320 px"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Privacy: the backend's access log drops query strings, as nginx's does, so a student search never puts a name in the deploy logs"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Railway config SDK: railway 3.22.0 -> 3.23.1 (config plan: already up to date; the live setup does not change)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Frontend: vite 8.4.2 -> 8.4.4 (rolldown 1.5.0, postcss 8.5.35; build fixes only)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Backend: uvicorn 0.56.0 -> 0.58.0 (opt-in lame-duck shutdown; auto still picks httptools + uvloop, as zttp/zuvloop are not installed)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Frontend: puppeteer-core 26.1.0 -> 26.2.0 for the smoke test (Chrome 160 protocol; @puppeteer/browsers 3.3.3, yargs-parser 22.0.1)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Frontend: @types/react 19.3.3 -> 19.3.4 (type definitions only; tsc strict passes unchanged)"
+        },
         {
           "date": "2026-12-23",
           "subject": "Frontend: @fontsource/fraunces 5.3.1 -> 5.3.2 (font package refresh; nothing else in the lock changes)"
@@ -137,46 +177,6 @@
         {
           "date": "2026-12-23",
           "subject": "Backend: pyyaml 6.0.4 -> 6.0.5 (comes with uvicorn[standard]; base-60 integer parsing limited, CVE-2026-142207)"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Backend: pypdf 7.3.1 -> 7.4.0 (security limits on text extraction and articles; damaged PDFs still answer 422, never 500)"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Backend: fastapi 0.167.0 -> 0.168.1 (@contextmanager dependencies; the OpenAPI schema is unchanged)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "README: the inventory import line covers every kind of equipment and says a repeat takes the next free number"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Equipment import notes: each piece is called by its own kind (a headphone, not a laptop), and a repeat's number is the next free one, named nowhere"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Equipment import: a tag is kept as the file gives it; only the lab's laptop labels are written as tl-0922 (HDP-001 on a headphone was saved as tl-001)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Privacy: pypdf's warnings, which quote a damaged PDF (a roster's names), no longer reach the deploy logs"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Railway settings SDK: railway 3.21.0 -> 3.22.0 (sandbox additions only; the settings plan is unchanged)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "README: PostgreSQL 18 for deployment, the version Railway runs and CI tests (was '14+', never tested)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "docker-compose: PostgreSQL 16 -> 18, the version production and CI run (volume mounted where 18 keeps its data, under a new name)"
         }
       ]
     },
@@ -188,55 +188,55 @@
       "team": false,
       "started": "2026-11-20",
       "updated": "2026-12-23",
-      "commits": 306,
+      "commits": 317,
       "recent": [
         {
           "date": "2026-12-23",
+          "subject": "Test that an approved post leaves the admin's pending list"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Say which Railway CLIs planned the Postgres sleep change"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Pin the secret scan's tools with hashes"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Type the admin queue's filters as SQL conditions"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade mypy to 2.5.0 and type the board queries for it"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Install the pinned versions in the README's local setup"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade markdown-it-py to 4.4.0 in the check tools"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade actions/setup-node to 7.2.0"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Have Dependabot wait until a release is 7 days old"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade uvicorn to 0.58.0 and FastAPI to 0.168.1"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade vite, oxlint, jsdom and @types/react"
+        },
+        {
+          "date": "2026-12-23",
           "subject": "Upgrade the Railway SDK to 3.23.1 and update the apply warning"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade sse-starlette from 3.7.1 to 4.0.1"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Pin CI's check tools with hashes in requirements-dev.txt"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Test that reports are limited per person"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "End transactions left idle, and test none is open during checks"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Show form errors in plain words"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Say on /privacy that the host logs IP addresses with each request"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Fail the daily run when sending stops on repeated failures"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Judge IPv4-translated addresses by the IPv4 address they carry"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Run the web tests in Nairobi time and test the hours after midnight"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Test that a role due in exactly 7 days is due soon"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Let list items break a long word on narrow screens"
         }
       ]
     },
