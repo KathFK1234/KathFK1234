@@ -57,7 +57,7 @@ It aims at about $5 a month on Railway, with caps so a bug cannot run up a bill:
   Model Context Protocol (the official Python SDK) and OAuth 2.1, for the connector
   Resend or Brevo for email · Docker · Railway
 
-CI is set up to run on every push: the linters and type checks, the API tests on real PostgreSQL (failing below 90% coverage, and if any API route loses its guard), a check that the migrations match the models, the web app's tests and build, a scan for secrets, a check of the pinned packages on both sides for known vulnerabilities, and a build of the image. The Python packages are pinned to their files' hashes, so the image installs nothing else, and Railway deploys a commit only once CI has passed on it. Dependabot raises every update, majors included, and each one is applied together with fixes for anything it breaks. The code is open source under the MIT licence.
+CI is set up to run on every push: the linters and type checks, the API tests on real PostgreSQL (failing below 90% coverage, and if any API route loses its guard), a check that the migrations match the models, the web app's tests and build, a scan for secrets, a check of the pinned packages on both sides for known vulnerabilities, and a build of the image. The Python packages are pinned to their files' hashes, so the image installs nothing else, the tools CI checks the code with are pinned the same way, and Railway deploys a commit only once CI has passed on it. Dependabot raises every update, majors included, once the release is a week old (a security fix straight away), and each one is applied together with fixes for anything it breaks. The code is open source under the MIT licence.
 
 ## Links
 
