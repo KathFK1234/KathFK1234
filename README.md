@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-18 | Update eslint to 10.17.0 |
-| MoodForecast AI | 2026-12-18 | Update the railway package to 3.22.0 |
-| Murengeti Lab System | 2026-12-18 | Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind |
-| Kazi Hakika | 2026-12-14 | Test that reports are limited per person |
+| Healing Hive | 2026-12-23 | Update vite to 8.4.4 |
+| MoodForecast AI | 2026-12-23 | Update the railway package to 3.23.1 |
+| Murengeti Lab System | 2026-12-23 | Frontend: <span>@</span>fontsource/fraunces 5.3.1 -&gt; 5.3.2 (font package refresh; nothing else in the lock changes) |
+| Kazi Hakika | 2026-12-23 | Upgrade the Railway SDK to 3.23.1 and update the apply warning |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

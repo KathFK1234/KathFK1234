@@ -7,9 +7,29 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-18",
-      "commits": 336,
+      "updated": "2026-12-23",
+      "commits": 341,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Update vite to 8.4.4"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update nodemailer to 10.6.7"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update lucide-react to 1.93.0"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update @hono/node-server to 2.1.13"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update hono to 4.13.27"
+        },
         {
           "date": "2026-12-18",
           "subject": "Update eslint to 10.17.0"
@@ -37,26 +57,6 @@
         {
           "date": "2026-12-18",
           "subject": "Keep the intake note fields in step between the API and the web app"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Keep internal error text out of the MCP tool's answers"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Keep one MCP request to one message, and the draft cap at five"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Say that intake notes are in the data download and go with the account"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Let people's own AI assistants draft an intake note over MCP, switched off"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update the railway SDK from 3.20.3 to 3.22.0"
         }
       ]
     },
@@ -67,9 +67,21 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-18",
-      "commits": 399,
+      "updated": "2026-12-23",
+      "commits": 402,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Update the railway package to 3.23.1"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update FastAPI to 0.168.1"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Update PyYAML to 6.0.5"
+        },
         {
           "date": "2026-12-18",
           "subject": "Update the railway package to 3.22.0"
@@ -105,18 +117,6 @@
         {
           "date": "2026-12-18",
           "subject": "Update FastAPI to 0.167.0"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update uvloop to 0.24.0"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update httpx2 and httpcore2 to 2.18.1"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Update opentelemetry-api to 1.46.1"
         }
       ]
     },
@@ -127,9 +127,25 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-18",
-      "commits": 501,
+      "updated": "2026-12-23",
+      "commits": 505,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Frontend: @fontsource/fraunces 5.3.1 -> 5.3.2 (font package refresh; nothing else in the lock changes)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Backend: pyyaml 6.0.4 -> 6.0.5 (comes with uvicorn[standard]; base-60 integer parsing limited, CVE-2026-142207)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Backend: pypdf 7.3.1 -> 7.4.0 (security limits on text extraction and articles; damaged PDFs still answer 422, never 500)"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Backend: fastapi 0.167.0 -> 0.168.1 (@contextmanager dependencies; the OpenAPI schema is unchanged)"
+        },
         {
           "date": "2026-12-18",
           "subject": "Import notes: tags and their rows are paired strictly, so a mismatch would fail instead of naming another row's kind"
@@ -161,22 +177,6 @@
         {
           "date": "2026-12-18",
           "subject": "docker-compose: PostgreSQL 16 -> 18, the version production and CI run (volume mounted where 18 keeps its data, under a new name)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Railway settings SDK: railway 3.20.3 -> 3.21.0 (checks the Railway CLI is 5.42.1 or newer; the settings plan is unchanged)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Frontend smoke test: puppeteer-core 26.0.0 -> 26.1.0 (Chrome 159; @puppeteer/browsers 3.3.2, ws 8.23.2)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Backend: fastapi 0.165.2 -> 0.167.0 (lifespan dependencies and Annotated dependencies in dependencies= lists; the OpenAPI schema is unchanged)"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Backend: pypdf 7.3.0 -> 7.3.1 (security: limits on /ToUnicode CMap work, named destinations and outline work)"
         }
       ]
     },
@@ -187,9 +187,21 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-14",
-      "commits": 303,
+      "updated": "2026-12-23",
+      "commits": 306,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade the Railway SDK to 3.23.1 and update the apply warning"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade sse-starlette from 3.7.1 to 4.0.1"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Pin CI's check tools with hashes in requirements-dev.txt"
+        },
         {
           "date": "2026-12-14",
           "subject": "Test that reports are limited per person"
@@ -225,18 +237,6 @@
         {
           "date": "2026-12-14",
           "subject": "Let list items break a long word on narrow screens"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Test that each emailed link works only for its own purpose"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Test that expired confirmation and reset links are refused"
-        },
-        {
-          "date": "2026-12-14",
-          "subject": "Test that an unconfirmed admin address gets no admin rights"
         }
       ]
     },
