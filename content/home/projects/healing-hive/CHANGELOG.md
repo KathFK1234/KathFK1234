@@ -2,8 +2,9 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  346 commits · first 2026-10-06 · latest 2026-12-23
+  347 commits · first 2026-10-06 · latest 2026-12-23
 
+  2026-12-23  Update react-router-dom to 7.18.8
   2026-12-23  Update @anthropic-ai/sdk to 1.22.0
   2026-12-23  Keep one token hash and one regex escape in utils
   2026-12-23  Answer a password reset request before saving its link
@@ -15,6 +16,5 @@ Written by a script from the repository's own history, so this list keeps up as 
   2026-12-23  Update @hono/node-server to 2.1.13
   2026-12-23  Update hono to 4.13.27
   2026-12-18  Update eslint to 10.17.0
-  2026-12-18  Find a therapist's shared intake notes through an index
 
 From anywhere in this terminal, `updates` shows the same for every project.

@@ -2,8 +2,10 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  317 commits · first 2026-11-20 · latest 2026-12-23
+  319 commits · first 2026-11-20 · latest 2026-12-23
 
+  2026-12-23  Upgrade react-router to 8.5.5
+  2026-12-23  Say in pyproject that CI installs the pinned tool versions
   2026-12-23  Test that an approved post leaves the admin's pending list
   2026-12-23  Say which Railway CLIs planned the Postgres sleep change
   2026-12-23  Pin the secret scan's tools with hashes
@@ -14,7 +16,5 @@ Written by a script from the repository's own history, so this list keeps up as 
   2026-12-23  Upgrade actions/setup-node to 7.2.0
   2026-12-23  Have Dependabot wait until a release is 7 days old
   2026-12-23  Upgrade uvicorn to 0.58.0 and FastAPI to 0.168.1
-  2026-12-23  Upgrade vite, oxlint, jsdom and @types/react
-  2026-12-23  Upgrade the Railway SDK to 3.23.1 and update the apply warning
 
 From anywhere in this terminal, `updates` shows the same for every project.

@@ -8,8 +8,12 @@
       "team": false,
       "started": "2026-10-06",
       "updated": "2026-12-23",
-      "commits": 346,
+      "commits": 347,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Update react-router-dom to 7.18.8"
+        },
         {
           "date": "2026-12-23",
           "subject": "Update @anthropic-ai/sdk to 1.22.0"
@@ -53,10 +57,6 @@
         {
           "date": "2026-12-18",
           "subject": "Update eslint to 10.17.0"
-        },
-        {
-          "date": "2026-12-18",
-          "subject": "Find a therapist's shared intake notes through an index"
         }
       ]
     },
@@ -128,8 +128,12 @@
       "team": false,
       "started": "2026-09-20",
       "updated": "2026-12-23",
-      "commits": 515,
+      "commits": 516,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Frontend: react-router-dom 7.18.7 -> 7.18.8 (react-router 7.18.8; patch release)"
+        },
         {
           "date": "2026-12-23",
           "subject": "Privacy: nginx keeps only critical error lines, which no longer quote a request's query string (a student search) in the deploy logs when the backend is out of reach"
@@ -173,10 +177,6 @@
         {
           "date": "2026-12-23",
           "subject": "Frontend: @fontsource/fraunces 5.3.1 -> 5.3.2 (font package refresh; nothing else in the lock changes)"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Backend: pyyaml 6.0.4 -> 6.0.5 (comes with uvicorn[standard]; base-60 integer parsing limited, CVE-2026-142207)"
         }
       ]
     },
@@ -188,8 +188,16 @@
       "team": false,
       "started": "2026-11-20",
       "updated": "2026-12-23",
-      "commits": 317,
+      "commits": 319,
       "recent": [
+        {
+          "date": "2026-12-23",
+          "subject": "Upgrade react-router to 8.5.5"
+        },
+        {
+          "date": "2026-12-23",
+          "subject": "Say in pyproject that CI installs the pinned tool versions"
+        },
         {
           "date": "2026-12-23",
           "subject": "Test that an approved post leaves the admin's pending list"
@@ -229,14 +237,6 @@
         {
           "date": "2026-12-23",
           "subject": "Upgrade uvicorn to 0.58.0 and FastAPI to 0.168.1"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade vite, oxlint, jsdom and @types/react"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade the Railway SDK to 3.23.1 and update the apply warning"
         }
       ]
     },

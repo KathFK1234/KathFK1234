@@ -113,9 +113,9 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 pie title Share of code across my repositories
     "Python · 49.3%" : 2402.6
     "TypeScript · 21.3%" : 1039.4
-    "JavaScript · 18.6%" : 906.3
-    "CSS · 6.4%" : 312.1
-    "HTML · 2.8%" : 138.6
+    "JavaScript · 18.7%" : 910.2
+    "CSS · 6.4%" : 313.9
+    "HTML · 2.8%" : 138.7
     "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-23 | Update <span>@</span>anthropic-ai/sdk to 1.22.0 |
+| Healing Hive | 2026-12-23 | Update react-router-dom to 7.18.8 |
 | MoodForecast AI | 2026-12-23 | Update uvicorn to 0.58.0 |
-| Murengeti Lab System | 2026-12-23 | Privacy: nginx keeps only critical error lines, which no longer quote a request's query string (a student search) in the deploy logs when the backend is out of reach |
-| Kazi Hakika | 2026-12-23 | Test that an approved post leaves the admin's pending list |
+| Murengeti Lab System | 2026-12-23 | Frontend: react-router-dom 7.18.7 -&gt; 7.18.8 (react-router 7.18.8; patch release) |
+| Kazi Hakika | 2026-12-23 | Upgrade react-router to 8.5.5 |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->
