@@ -297,13 +297,14 @@ jobs:
           # Every status Railway posted for this commit, newest first. A push GitHub delivers twice starts
           # two deploys, and Railway cancels one after the other has succeeded (#195), so any success
           # counts, and a cancelled deploy is not a result: another deploy replaced it.
+          # GitHub failing to answer one time is no result either: it is asked again, like any other wait.
           for attempt in $(seq 1 60); do
             state="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/statuses?per_page=100" --jq '
               [.[] | select(.context | startswith("Personal Website"))] as $all
               | if any($all[]; .state == "success") then "success"
                 elif ($all | length) == 0 then "none"
                 elif $all[0].state == "error" and ($all[0].description // "" | test("cancel"; "i")) then "cancelled"
-                else $all[0].state end')"
+                else $all[0].state end')" || state=unread
             case "$state" in
               success)
                 curl -fsS --retry 3 --retry-all-errors -o /dev/null "$SITE"
@@ -317,7 +318,7 @@ jobs:
             esac
             sleep 10
           done
-          head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          head="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" || head="$SHA"
           if [ "$state" = cancelled ] && [ "$head" != "$SHA" ]; then
             echo "Railway cancelled this deploy for a newer commit ($head); that commit's run follows it."
             exit 0

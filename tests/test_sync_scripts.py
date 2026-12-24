@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 from contextlib import chdir, redirect_stdout
@@ -986,6 +987,69 @@ class ReadingAClone(unittest.TestCase):
 
     def test_a_mark_the_clone_does_not_have_is_said_to_be_lost(self):
         self.assertTrue(self.reader.since(self.PROJECT, "0" * 40)["lost"])
+
+
+class FollowingRailway(unittest.TestCase):
+    """The workflow's own script for the railway job, run as the runner runs it (bash -e) with gh, curl and sleep standing in."""
+
+    SHA = "a" * 40
+
+    def setUp(self):
+        workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+        step = workflow.split("- name: Follow Railway's deploy of this commit\n", 1)[1]
+        self.script = textwrap.dedent(step.split("run: |\n", 1)[1])
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    # Each call to gh takes the next line of its list: FAIL is an error from GitHub, and the last line repeats.
+    # Bash functions, not files on the PATH, so sixty tries take no time.
+    STAND_INS = """
+        gh() {
+          local list=main lines
+          case "$2" in */statuses*) list=statuses;; esac
+          mapfile -t lines < "$HERE/$list"
+          [ ${#lines[@]} -eq 1 ] || printf '%s\\n' "${lines[@]:1}" > "$HERE/$list"
+          [ "${lines[0]}" != FAIL ] || return 1
+          echo "${lines[0]}"
+        }
+        curl() { :; }
+        sleep() { :; }
+    """
+
+    def follow(self, statuses, main=SHA):
+        (self.folder / "statuses").write_text("\n".join(statuses) + "\n", encoding="utf-8")
+        (self.folder / "main").write_text(main + "\n", encoding="utf-8")
+        env = {"PATH": os.environ["PATH"], "HERE": str(self.folder), "SHA": self.SHA,
+               "GITHUB_REPOSITORY": "owner/name", "SITE": "https://example.invalid/"}
+        done = subprocess.run(["bash", "-e", "-c", textwrap.dedent(self.STAND_INS) + self.script], env=env, capture_output=True, text=True)
+        return done.returncode, done.stdout
+
+    def test_a_deploy_that_succeeds_passes(self):
+        code, said = self.follow(["none", "pending", "success"])
+        self.assertEqual(code, 0)
+        self.assertIn("Railway deployed this commit", said)
+
+    def test_github_failing_to_answer_once_is_asked_again(self):
+        code, said = self.follow(["pending", "FAIL", "success"])
+        self.assertEqual(code, 0)
+        self.assertIn("Railway deployed this commit", said)
+
+    def test_a_failed_deploy_fails_the_run(self):
+        code, said = self.follow(["pending", "failure"])
+        self.assertEqual(code, 1)
+        self.assertIn("::error title=Railway deploy failed::", said)
+
+    def test_no_result_at_all_fails_the_run_and_says_so(self):
+        for statuses, main in ((["pending"], self.SHA), (["FAIL"], "FAIL")):
+            with self.subTest(statuses=statuses):
+                code, said = self.follow(statuses, main)
+                self.assertEqual(code, 1)
+                self.assertIn("::error title=Railway did not report::", said)
+
+    def test_a_deploy_cancelled_for_a_newer_commit_is_not_a_failure(self):
+        self.assertEqual(self.follow(["cancelled"], "b" * 40)[0], 0)
+        self.assertEqual(self.follow(["cancelled"])[0], 1)
 
 
 class WritingTheToolbox(unittest.TestCase):
