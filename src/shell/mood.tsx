@@ -1105,6 +1105,9 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   if (words.length === 1 && SURPRISE.includes(words[0].toLowerCase())) return reading(elsewhere(session, 1)[0], ctx);
 
   const first = words[0].toLowerCase();
+  // "mood week in nairobi", "mood activities for mombasa": nor is it after a word that asks for a place.
+  const asksForPlace = first === 'week' || found.some(candidate => candidate.name === first && isPlace(candidate));
+  if (asksForPlace && words.length > 2 && /^(in|for|at)$/i.test(words[1])) words.splice(1, 1);
   const rest = words.slice(1).join(' ');
   if (words.length === 1 && (first === 'api' || first === 'features')) return api(session);
 

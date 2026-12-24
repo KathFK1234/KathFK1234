@@ -790,6 +790,24 @@ describe('mood', () => {
     expect(calls).toEqual([]);
   });
 
+  it('reads "week in nairobi" as the week in Nairobi, not as a plan or a place called "in nairobi"', async () => {
+    const calls = serve({});
+    const { run } = shell();
+    for (const [line, path] of [
+      ['mood week in nairobi', '/api/forecast/nairobi'],
+      ['mood forecast for cape town', '/api/forecast/cape town'],
+      ['mood activities in mombasa', '/api/activities/mombasa'],
+      ['mood random-activity at cairo', '/api/random-activity/cairo'],
+      ['mood wellbeing in kigali', '/api/wellbeing/kigali'],
+      // A plan still keeps its place after "in"
+      ['mood run in kigali', '/api/activity/kigali?activity=run'],
+    ]) {
+      calls.length = 0;
+      await run(line);
+      expect(calls[0], line).toBe(path);
+    }
+  });
+
   it('shows the score, the reasons behind it and the weather', async () => {
     serve({ '/api/wellbeing/nairobi': NAIROBI });
     const { run } = shell();
