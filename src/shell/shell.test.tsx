@@ -448,6 +448,12 @@ describe('commands', () => {
     await run('whoami');
     expect(await run('pwd')).toBe('/home/katheu');
     expect(ctx.state.mode).toBeNull();
+    // So does a shortcut for one
+    for (const [shortcut, command] of [['ll', 'ls -l'], ['la', 'ls -a'], ['..', 'cd ..'], ['~', 'cd ~']]) {
+      await run('whoami');
+      expect(await run(shortcut), shortcut).toBe(await run(command));
+      expect(ctx.state.mode).toBeNull();
+    }
   });
 
   it('answers a line that sounds like crisis before the open question, and drops the question', async () => {

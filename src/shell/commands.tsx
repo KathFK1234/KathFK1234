@@ -2129,8 +2129,8 @@ export async function execute(line: string, ctx: Ctx): Promise<void> {
 
   if (ctx.state.mode === 'whoami') {
     ctx.state.mode = null;
-    // A real command (typed, or clicked in the nav) cancels the question instead of answering it.
-    const first = tokenize(trimmed)[0]?.toLowerCase() ?? '';
+    // A real command (typed, clicked in the nav, or a shortcut such as ll) cancels the question instead of answering it.
+    const first = tokenize(expandShortcut(trimmed))[0]?.toLowerCase() ?? '';
     if (!findCommand(first) || first === 'hire-me') {
       ctx.print(whoamiAnswer(trimmed));
       return;
