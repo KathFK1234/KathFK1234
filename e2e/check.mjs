@@ -5,6 +5,7 @@
 // that Enter confirming a word in an input method (Japanese, Chinese, Korean) does not run the line,
 // then that an answer that cannot be drawn leaves the terminal working and that history -c reaches every open tab,
 // that no line of output is over 100 characters wide,
+// that lists lose nothing on a phone, even with the text twice as large,
 // then that a line sounding like crisis shows helplines and is not saved, as does one about being hurt or threatened
 // (the GBV and Child lines), that in high-contrast mode the caret, the word grep found, the completion Tab has
 // picked and the focus on a command name still show, and that nothing still moves after five seconds. The mood service is answered from fixed data, so no network is needed.
@@ -254,6 +255,28 @@ await page.keyboard.press('Enter');
 await new Promise(resolve => setTimeout(resolve, 300));
 if ((await lines()) !== linesBefore + 1) problems.push('keyboard: Enter did not run the line once the composed word was confirmed');
 await ime.detach();
+
+// Lists with the longest names keep every character on a phone, at the text's own size and at twice it (WCAG 1.4.4)
+for (const command of ['ls notes/build-journal', 'ls -l notes/build-journal', 'ls -l projects', 'help', 'updates', 'stack', 'mood nairobi vs tokyo']) {
+  await run('clear');
+  await run(command);
+  for (const width of [320, 390]) {
+    await page.setViewport({ width, height: 844 });
+    for (const scale of [1, 2]) {
+      const lost = await page.evaluate(scale => {
+        const { style } = document.documentElement;
+        style.removeProperty('--size');
+        style.setProperty('--size', `${parseFloat(getComputedStyle(document.body).fontSize) * scale}px`);
+        const terminal = document.querySelector('.terminal');
+        const over = terminal.scrollWidth - terminal.clientWidth;
+        style.removeProperty('--size');
+        return over;
+      }, scale);
+      if (lost > 0) problems.push(`${command}: ${lost}px cut off at ${width}px wide, text at ${scale * 100}%`);
+    }
+  }
+}
+await page.setViewport({ width: 390, height: 844 });
 
 // Someone hurt or threatened by another person gets the violence lines, and the line is not saved either
 await page.focus('input');

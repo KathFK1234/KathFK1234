@@ -211,6 +211,8 @@ body {
   margin: 2px 0 14px;
   /* On a wide screen a full-width line is too long to find the next one from */
   max-width: 100ch;
+  /* Lists below ask how many characters fit here, which counts enlarged text as well as a narrow screen */
+  container-type: inline-size;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   animation: appear 0.16s ease-out;
@@ -343,6 +345,25 @@ body {
 /* A wrapped link lines up with its label by its first line, not its last */
 .rows .link {
   vertical-align: top;
+}
+
+/* A name never shrinks, so where few characters fit, what is beside it goes underneath instead of off the edge (WCAG 1.4.4, 1.4.10). */
+@container (max-width: 60ch) {
+  .rows-3 {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .rows-3 > :nth-child(3n) {
+    grid-column: 1 / -1;
+    padding-left: 2ch;
+  }
+}
+@container (max-width: 32ch) {
+  .rows:not(.rows-bars, .rows-pair) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rows:not(.rows-3, .rows-bars, .rows-pair) > :nth-child(even) {
+    padding-left: 2ch;
+  }
 }
 
 /* A command you can click or tap to run. */
