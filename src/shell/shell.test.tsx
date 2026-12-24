@@ -371,6 +371,35 @@ describe('commands', () => {
     expect(await run('tree projects')).toMatch(/\d+ directories, \d+ files/);
   });
 
+  it('looks for files only in the folder find is given, and says when there is no such folder', async () => {
+    const { ctx, run } = shell();
+    const lines = async (line: string) => (await run(line)).trim().split('\n');
+    const below = (folder: string[]) => walk(folder).filter(({ node }) => node.type === 'file');
+    for (const line of ['find notes -type f', 'find notes/ -type f', 'find ~/notes -type f', 'find -type f notes/']) {
+      const found = await lines(line);
+      expect(found.length, line).toBe(below(['notes']).length);
+      expect(found.every(path => /^(~\/)?notes\//.test(path)), line).toBe(true);
+    }
+    for (const line of ['find projects -name "*.md"', 'find projects .md', 'find projects -type f -iname "*.MD"']) {
+      const found = await lines(line);
+      expect(found.length, line).toBe(below(['projects']).filter(({ node }) => node.name.endsWith('.md')).length);
+      expect(found.every(path => path.startsWith('projects/')), line).toBe(true);
+    }
+    expect(await run('find nowhere -name "*.md"')).toBe('find: nowhere: No such file or directory');
+    // A path it prints can be read from where the visitor is, also from outside the folder
+    await run('cd research');
+    const [first] = await lines('find ../notes -type f');
+    expect(first).toMatch(/^\.\.\/notes\//);
+    expect(resolvePath(ctx.state.cwd, first)).not.toBeNull();
+    // One word is still a name to search for, everywhere below here
+    await run('cd');
+    expect(await run('find notes')).toMatch(/^\.\/notes\n/m);
+    expect(await run('find healing hive')).toBe(await run('find hive'));
+    expect(await lines('find README.md -type f')).toEqual(['README.md']);
+    expect((await lines('find')).length).toBe(walk([]).length);
+    expect((await lines('find .')).length).toBe(walk([]).length);
+  });
+
   it('handles flags, quotes and things a real shell would do differently', async () => {
     const { run } = shell();
     expect(await run('head -n 0 README.md')).toBe('');

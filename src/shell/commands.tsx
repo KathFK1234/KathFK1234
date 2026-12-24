@@ -1211,26 +1211,43 @@ export const commands: Command[] = [
   {
     name: 'find',
     summary: 'find a file or folder by name',
-    usage: 'find [name] [-type d|f]',
+    usage: 'find [folder] [name] [-name name] [-type d|f]',
     group: 'files',
     run: (args, ctx) => {
       let kind: 'dir' | 'file' | null = null;
+      let name: string | undefined;
       const operands: string[] = [];
       for (let i = 0; i < args.length; i++) {
         if (args[i] === '-type') {
           const type = args[++i];
           kind = type === 'd' ? 'dir' : type === 'f' ? 'file' : null;
         }
-        else if (!args[i].startsWith('-') && args[i] !== '.') operands.push(args[i]);
+        else if (args[i] === '-name' || args[i] === '-iname') name = args[++i] ?? '';
+        else if (!args[i].startsWith('-')) operands.push(args[i]);
       }
-      const query = (operands[operands.length - 1] ?? '').replace(/\*/g, '').toLowerCase();
-      const matches = walk(ctx.state.cwd).filter(
-        entry => entry.node.name.toLowerCase().includes(query) && (!kind || entry.node.type === kind),
-      );
+      const exists = (path: string) => resolvePath(ctx.state.cwd, path) !== null;
+      // As in a real shell, what comes before the options is where to look. Here a word on its own is a name:
+      // `find mood` searches for it, while `find notes -type f`, `find .` and `find ~/notes` look in that folder.
+      let folder = operands[0] ?? '.';
+      if (name === undefined && operands.length) {
+        const only = operands.length === 1;
+        const isFolder = exists(folder) && (!only || (args[0] === folder && args.length > 1) || /^[.~]|\//.test(folder));
+        if (!only || !isFolder) name = operands[operands.length - 1];
+        if (!isFolder) folder = '.';
+      }
+      const start = resolvePath(ctx.state.cwd, folder);
+      const from = start && getNode(start);
+      if (!start || !from) return <Warn>find: {folder}: No such file or directory</Warn>;
+
+      const query = (name ?? '').replace(/\*/g, '').toLowerCase();
+      const below = from.type === 'dir' ? walk(start) : [{ node: from, segments: start }];
+      const matches = below.filter(entry => entry.node.name.toLowerCase().includes(query) && (!kind || entry.node.type === kind));
       if (!matches.length) return <Dim>find: no paths matched “{query}”.</Dim>;
+      // Each path starts with the folder as it was typed, so it can be read from here
+      const shownAs = folder.replace(/\/+$/, '') || '~';
       return matches.map(({ node, segments }) => (
         <Fragment key={segments.join('/')}>
-          <span className={node.type === 'dir' ? 'accent2' : undefined}>{relativeTo(ctx.state.cwd, segments)}</span>
+          <span className={node.type === 'dir' ? 'accent2' : undefined}>{[shownAs, ...segments.slice(start.length)].join('/')}</span>
           {'\n'}
         </Fragment>
       ));
@@ -1844,7 +1861,7 @@ export const EXAMPLES: Record<string, string[]> = {
   tail: ['tail contact.txt', 'tail -n 2 README.md'],
   wc: ['wc README.md'],
   grep: ['grep psychology', 'grep friction notes'],
-  find: ['find mood', 'find . -name "*.py"'],
+  find: ['find mood', 'find . -name "*.py"', 'find notes -type f'],
   tree: ['tree projects', 'tree -L 1'],
   open: ['open github', 'open linkedin', 'open moodforecast'],
   man: ['man mood', 'man grep', 'man man'],
