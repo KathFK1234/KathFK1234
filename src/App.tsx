@@ -194,6 +194,9 @@ export default function App() {
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const { key } = event;
+    // While an input method is composing a word (Japanese, Chinese, Korean), its keys pick and confirm that word:
+    // Enter must not run the half-written line. Safari ends the composition just before that Enter and marks it 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
 
     if (key === 'Tab') {
       // Shift+Tab is the browser's, so the keyboard can always leave the prompt for the links and buttons.

@@ -2,6 +2,7 @@
 // a Content-Security-Policy violation, a failed asset, sideways scrolling, text cut off inside the terminal
 // or an accessibility problem; then the keyboard: Tab completion and how the Tab menu is announced, history,
 // Shift+Tab out of the prompt to a nav button with the site's own focus ring, and Enter on a command;
+// that Enter confirming a word in an input method (Japanese, Chinese, Korean) does not run the line,
 // then that an answer that cannot be drawn leaves the terminal working and that history -c reaches every open tab,
 // that no line of output is over 100 characters wide,
 // then that a line sounding like crisis shows helplines and is not saved, as does one about being hurt or threatened
@@ -238,6 +239,21 @@ await page.bringToFront();
 await run('pwd');
 const kept = await page.evaluate(() => localStorage.getItem('katheu:history'));
 if (kept !== '["pwd"]') problems.push(`history: cleared in another tab, this one still saved ${kept?.slice(0, 80)}`);
+
+// An input method composing a word (Japanese, Chinese, Korean) uses Enter to confirm it, which must not run the line
+await page.focus('input');
+const lines = () => page.evaluate(() => document.querySelectorAll('[role="log"] .prompt-line').length);
+const linesBefore = await lines();
+const ime = await page.createCDPSession();
+await ime.send('Input.imeSetComposition', { text: '東京', selectionStart: 2, selectionEnd: 2 });
+await page.keyboard.press('Enter');
+const composing = await page.evaluate(() => document.querySelector('input').value);
+if ((await lines()) !== linesBefore || composing !== '東京') problems.push('keyboard: Enter while a word was being composed ran the line');
+await ime.send('Input.insertText', { text: '東京' });
+await page.keyboard.press('Enter');
+await new Promise(resolve => setTimeout(resolve, 300));
+if ((await lines()) !== linesBefore + 1) problems.push('keyboard: Enter did not run the line once the composed word was confirmed');
+await ime.detach();
 
 // Someone hurt or threatened by another person gets the violence lines, and the line is not saved either
 await page.focus('input');
