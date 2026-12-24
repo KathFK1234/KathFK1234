@@ -111,10 +111,10 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 49.1%" : 2441.1
-    "TypeScript · 21.2%" : 1052.3
-    "JavaScript · 19.1%" : 947.3
-    "CSS · 6.3%" : 314.7
+    "Python · 49.1%" : 2462.9
+    "TypeScript · 21.3%" : 1069.9
+    "JavaScript · 19.1%" : 956.3
+    "CSS · 6.3%" : 316.4
     "HTML · 2.8%" : 138.7
     "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-24 | Colour the Shared badge and say when the assistant keys can't be loaded |
-| MoodForecast AI | 2026-12-24 | Make a second confirmation wait for the first |
-| Murengeti Lab System | 2026-12-24 | Upgrade: opentelemetry-api 1.46.1 -&gt; 1.46.2 |
-| Kazi Hakika | 2026-12-24 | Test how the checker reads accented and joined letters |
+| Healing Hive | 2026-12-24 | Remove a leftover mongodb entry from the lock file |
+| MoodForecast AI | 2026-12-24 | Make the highlighted city button readable in snow |
+| Murengeti Lab System | 2026-12-24 | Inventory: a photo that could not be loaded is asked for again, and the edit form says so in place of offering to add one |
+| Kazi Hakika | 2026-12-24 | Upgrade python-multipart to 0.0.36 |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->
