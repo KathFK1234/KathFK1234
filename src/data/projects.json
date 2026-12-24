@@ -7,56 +7,56 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-23",
-      "commits": 347,
+      "updated": "2026-12-24",
+      "commits": 372,
       "recent": [
         {
-          "date": "2026-12-23",
-          "subject": "Update react-router-dom to 7.18.8"
+          "date": "2026-12-24",
+          "subject": "Colour the Shared badge and say when the assistant keys can't be loaded"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update @anthropic-ai/sdk to 1.22.0"
+          "date": "2026-12-24",
+          "subject": "Ask for a time left empty in the weekly hours"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Keep one token hash and one regex escape in utils"
+          "date": "2026-12-24",
+          "subject": "Keep the practice details when going back during professional sign-up"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Answer a password reset request before saving its link"
+          "date": "2026-12-24",
+          "subject": "Let password reset and sign-up links work while someone is signed in"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update the Railway SDK to 3.23.1"
+          "date": "2026-12-24",
+          "subject": "Show applicants their application in Settings, not an invitation to apply"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update mongoose to 9.13.6"
+          "date": "2026-12-24",
+          "subject": "Show line breaks where people read what others wrote"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update vite to 8.4.4"
+          "date": "2026-12-24",
+          "subject": "Keep what is typed while the companion is answering"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update nodemailer to 10.6.7"
+          "date": "2026-12-24",
+          "subject": "Keep completed sessions on screen when refreshing them fails"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update lucide-react to 1.93.0"
+          "date": "2026-12-24",
+          "subject": "Keep a filter chosen right after typing a search"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update @hono/node-server to 2.1.13"
+          "date": "2026-12-24",
+          "subject": "Show the Join button when it is time, without a reload"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update hono to 4.13.27"
+          "date": "2026-12-24",
+          "subject": "Let only the account that started connect a Google calendar"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Update eslint to 10.17.0"
+          "date": "2026-12-24",
+          "subject": "Update actions/upload-pages-artifact to v5.0.1"
         }
       ]
     },
@@ -67,56 +67,56 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-23",
-      "commits": 403,
+      "updated": "2026-12-24",
+      "commits": 415,
       "recent": [
         {
-          "date": "2026-12-23",
-          "subject": "Update uvicorn to 0.58.0"
+          "date": "2026-12-24",
+          "subject": "Make a second confirmation wait for the first"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update the railway package to 3.23.1"
+          "date": "2026-12-24",
+          "subject": "Keep row values out of logged database errors"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update FastAPI to 0.168.1"
+          "date": "2026-12-24",
+          "subject": "Show focus and selection in high contrast mode"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Update PyYAML to 6.0.5"
+          "date": "2026-12-24",
+          "subject": "Keep tips within the activity advice's wind and heat limits"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Update the railway package to 3.22.0"
+          "date": "2026-12-24",
+          "subject": "Keep Nominatim requests a second apart after a stall"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Say in dependabot.yml which pinned files it doesn't update"
+          "date": "2026-12-24",
+          "subject": "Correct two small mistakes in the docs"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Close the browser tests' HTTP responses, and the docs test's page on failure"
+          "date": "2026-12-24",
+          "subject": "Keep every tip indoors in freezing rain and thunderstorms"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Test that /docs really runs Swagger UI from its pinned files"
+          "date": "2026-12-24",
+          "subject": "Answer a second confirmation link opened at the same moment"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Update Swagger UI on /docs to 5.36.0"
+          "date": "2026-12-24",
+          "subject": "Count a form email before it is sent"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Update the railway package to 3.21.0"
+          "date": "2026-12-24",
+          "subject": "Keep the alert loop's database calls off the event loop"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Update uvicorn to 0.56.0"
+          "date": "2026-12-24",
+          "subject": "Stop reading snow grains as rain"
         },
         {
-          "date": "2026-12-18",
-          "subject": "Update idna to 3.22"
+          "date": "2026-12-24",
+          "subject": "Update SQLModel to 0.0.51"
         }
       ]
     },
@@ -127,56 +127,56 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-23",
-      "commits": 516,
+      "updated": "2026-12-24",
+      "commits": 531,
       "recent": [
         {
-          "date": "2026-12-23",
-          "subject": "Frontend: react-router-dom 7.18.7 -> 7.18.8 (react-router 7.18.8; patch release)"
+          "date": "2026-12-24",
+          "subject": "Upgrade: opentelemetry-api 1.46.1 -> 1.46.2"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Privacy: nginx keeps only critical error lines, which no longer quote a request's query string (a student search) in the deploy logs when the backend is out of reach"
+          "date": "2026-12-24",
+          "subject": "Lessons, projects: of equal requests sent at the same moment only one is saved (the group or project row is locked while the rule is checked)"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Inventory import: the card says equipment of any kind (the Type column, a laptop if none) and that an untagged row gets a made-up tag; the warning says 'no tag found'"
+          "date": "2026-12-24",
+          "subject": "No connection: every page says the server could not be reached, in place of the browser's 'Failed to fetch'"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Accessibility: on phones the file input in a page's actions takes the full row, so Inventory's import no longer scrolls sideways at 320 px"
+          "date": "2026-12-24",
+          "subject": "Saved changes: when only the list cannot be read again, the message says it is saved, and an equipment import is not offered a second time"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Accessibility: card grids never get wider than the screen (minmax(min(Npx, 100%), 1fr)), so Projects repository no longer scrolls sideways at 320 px"
+          "date": "2026-12-24",
+          "subject": "Forms: a second click or Enter while a record is being saved does not add it twice"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Privacy: the backend's access log drops query strings, as nginx's does, so a student search never puts a name in the deploy logs"
+          "date": "2026-12-24",
+          "subject": "Lessons, classes, students, exports, projects: an action that fails says so, with the server's reason"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Railway config SDK: railway 3.22.0 -> 3.23.1 (config plan: already up to date; the live setup does not change)"
+          "date": "2026-12-24",
+          "subject": "Pop-ups: Escape closes only the one on top, and adding a username keeps what was typed in the profile, so unsaved work is not lost"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Frontend: vite 8.4.2 -> 8.4.4 (rolldown 1.5.0, postcss 8.5.35; build fixes only)"
+          "date": "2026-12-24",
+          "subject": "Resource rotation: a sheet is shown only for the lesson and equipment it was asked for, so its ticks cannot be saved for another lesson"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Backend: uvicorn 0.56.0 -> 0.58.0 (opt-in lame-duck shutdown; auto still picks httptools + uvloop, as zttp/zuvloop are not installed)"
+          "date": "2026-12-24",
+          "subject": "Back4App, code hosts, Resend: a connection dropped before or during the answer counts as out of reach, not a 500 (a sign-in then falls back to the password known here)"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Frontend: puppeteer-core 26.1.0 -> 26.2.0 for the smoke test (Chrome 160 protocol; @puppeteer/browsers 3.3.3, yargs-parser 22.0.1)"
+          "date": "2026-12-24",
+          "subject": "Timetable import: 7 o'clock is the morning (7:30 - 8:30 was saved as 19:30 - 08:30), and a column whose time ends before it starts is left out with a warning"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Frontend: @types/react 19.3.3 -> 19.3.4 (type definitions only; tsc strict passes unchanged)"
+          "date": "2026-12-24",
+          "subject": "Lessons: a cancelled lesson cannot be put back onto a time another lesson has taken, and one recorded as cancelled needs no free time"
         },
         {
-          "date": "2026-12-23",
-          "subject": "Frontend: @fontsource/fraunces 5.3.1 -> 5.3.2 (font package refresh; nothing else in the lock changes)"
+          "date": "2026-12-24",
+          "subject": "Uploads: deleting a key such as import-² is 404, not a 500 (isdecimal, which is what int() takes, here and for Content-Length)"
         }
       ]
     },
@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-23",
-      "commits": 319,
+      "updated": "2026-12-24",
+      "commits": 330,
       "recent": [
+        {
+          "date": "2026-12-24",
+          "subject": "Test how the checker reads accented and joined letters"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Test that the daily job clears expired links and keeps live ones"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Wake the site in one step instead of four"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Name every table row-level security protects in the README"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Add a missing space between two sentences on /privacy"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Reload entries when one is added before the list has loaded"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Let a failed board search be tried again"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Say when we can't tell if someone is signed in"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Give a sleeping site time to wake in the smoke test"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Accept only public IPv6 addresses in the link checker"
+        },
+        {
+          "date": "2026-12-24",
+          "subject": "Bound the time the checker's text rules take"
+        },
         {
           "date": "2026-12-23",
           "subject": "Upgrade react-router to 8.5.5"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Say in pyproject that CI installs the pinned tool versions"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Test that an approved post leaves the admin's pending list"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Say which Railway CLIs planned the Postgres sleep change"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Pin the secret scan's tools with hashes"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Type the admin queue's filters as SQL conditions"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade mypy to 2.5.0 and type the board queries for it"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Install the pinned versions in the README's local setup"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade markdown-it-py to 4.4.0 in the check tools"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade actions/setup-node to 7.2.0"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Have Dependabot wait until a release is 7 days old"
-        },
-        {
-          "date": "2026-12-23",
-          "subject": "Upgrade uvicorn to 0.58.0 and FastAPI to 0.168.1"
         }
       ]
     },

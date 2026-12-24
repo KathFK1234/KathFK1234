@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  403 commits · first 2026-06-05 · latest 2026-12-23
+  415 commits · first 2026-06-05 · latest 2026-12-24
 
-  2026-12-23  Update uvicorn to 0.58.0
-  2026-12-23  Update the railway package to 3.23.1
-  2026-12-23  Update FastAPI to 0.168.1
-  2026-12-23  Update PyYAML to 6.0.5
-  2026-12-18  Update the railway package to 3.22.0
-  2026-12-18  Say in dependabot.yml which pinned files it doesn't update
-  2026-12-18  Close the browser tests' HTTP responses, and the docs test's page on failure
-  2026-12-18  Test that /docs really runs Swagger UI from its pinned files
-  2026-12-18  Update Swagger UI on /docs to 5.36.0
-  2026-12-18  Update the railway package to 3.21.0
-  2026-12-18  Update uvicorn to 0.56.0
-  2026-12-18  Update idna to 3.22
+  2026-12-24  Make a second confirmation wait for the first
+  2026-12-24  Keep row values out of logged database errors
+  2026-12-24  Show focus and selection in high contrast mode
+  2026-12-24  Keep tips within the activity advice's wind and heat limits
+  2026-12-24  Keep Nominatim requests a second apart after a stall
+  2026-12-24  Correct two small mistakes in the docs
+  2026-12-24  Keep every tip indoors in freezing rain and thunderstorms
+  2026-12-24  Answer a second confirmation link opened at the same moment
+  2026-12-24  Count a form email before it is sent
+  2026-12-24  Keep the alert loop's database calls off the event loop
+  2026-12-24  Stop reading snow grains as rain
+  2026-12-24  Update SQLModel to 0.0.51
 
 From anywhere in this terminal, `updates` shows the same for every project.

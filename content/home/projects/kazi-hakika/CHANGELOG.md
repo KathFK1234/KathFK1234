@@ -2,19 +2,19 @@
 
 Written by a script from the repository's own history, so this list keeps up as the project does.
 
-  319 commits · first 2026-11-20 · latest 2026-12-23
+  330 commits · first 2026-11-20 · latest 2026-12-24
 
+  2026-12-24  Test how the checker reads accented and joined letters
+  2026-12-24  Test that the daily job clears expired links and keeps live ones
+  2026-12-24  Wake the site in one step instead of four
+  2026-12-24  Name every table row-level security protects in the README
+  2026-12-24  Add a missing space between two sentences on /privacy
+  2026-12-24  Reload entries when one is added before the list has loaded
+  2026-12-24  Let a failed board search be tried again
+  2026-12-24  Say when we can't tell if someone is signed in
+  2026-12-24  Give a sleeping site time to wake in the smoke test
+  2026-12-24  Accept only public IPv6 addresses in the link checker
+  2026-12-24  Bound the time the checker's text rules take
   2026-12-23  Upgrade react-router to 8.5.5
-  2026-12-23  Say in pyproject that CI installs the pinned tool versions
-  2026-12-23  Test that an approved post leaves the admin's pending list
-  2026-12-23  Say which Railway CLIs planned the Postgres sleep change
-  2026-12-23  Pin the secret scan's tools with hashes
-  2026-12-23  Type the admin queue's filters as SQL conditions
-  2026-12-23  Upgrade mypy to 2.5.0 and type the board queries for it
-  2026-12-23  Install the pinned versions in the README's local setup
-  2026-12-23  Upgrade markdown-it-py to 4.4.0 in the check tools
-  2026-12-23  Upgrade actions/setup-node to 7.2.0
-  2026-12-23  Have Dependabot wait until a release is 7 days old
-  2026-12-23  Upgrade uvicorn to 0.58.0 and FastAPI to 0.168.1
 
 From anywhere in this terminal, `updates` shows the same for every project.

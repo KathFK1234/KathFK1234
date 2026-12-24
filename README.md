@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-23</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-24</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,10 +111,10 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 49.3%" : 2402.6
-    "TypeScript · 21.3%" : 1039.4
-    "JavaScript · 18.7%" : 910.2
-    "CSS · 6.4%" : 313.9
+    "Python · 49.1%" : 2441.1
+    "TypeScript · 21.2%" : 1052.3
+    "JavaScript · 19.1%" : 947.3
+    "CSS · 6.3%" : 314.7
     "HTML · 2.8%" : 138.7
     "C · 1.3%" : 62.7
     "Ruby · 0.2%" : 10.1
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-23 | Update react-router-dom to 7.18.8 |
-| MoodForecast AI | 2026-12-23 | Update uvicorn to 0.58.0 |
-| Murengeti Lab System | 2026-12-23 | Frontend: react-router-dom 7.18.7 -&gt; 7.18.8 (react-router 7.18.8; patch release) |
-| Kazi Hakika | 2026-12-23 | Upgrade react-router to 8.5.5 |
+| Healing Hive | 2026-12-24 | Colour the Shared badge and say when the assistant keys can't be loaded |
+| MoodForecast AI | 2026-12-24 | Make a second confirmation wait for the first |
+| Murengeti Lab System | 2026-12-24 | Upgrade: opentelemetry-api 1.46.1 -&gt; 1.46.2 |
+| Kazi Hakika | 2026-12-24 | Test how the checker reads accented and joined letters |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->
