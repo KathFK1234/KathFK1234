@@ -239,6 +239,17 @@ function refuseOption(command: string, args: string[], known: string): ReactNode
   );
 }
 
+/** The same for a second file or folder where a command reads one: leaving it out unsaid would pass for a full answer. */
+function refuseExtra(command: string, args: string[], operands: string[]): ReactNode {
+  if (operands.length < 2) return null;
+  const first = args.filter(arg => arg !== '--' && !operands.slice(1).includes(arg)).join(' ');
+  return (
+    <>
+      <Warn>{command}: one at a time here.</Warn> <Dim>start with</Dim> <Cmd>{`${command} ${first}`}</Cmd>
+    </>
+  );
+}
+
 function editDistance(a: string, b: string): number {
   const row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
@@ -964,6 +975,8 @@ export const commands: Command[] = [
       const refused = refuseOption('ls', args, 'aAl1h');
       if (refused) return refused;
       const { flags, operands } = splitFlags(args);
+      const extra = refuseExtra('ls', args, operands);
+      if (extra) return extra;
       const target = operands[0] ?? '.';
       const segments = resolvePath(ctx.state.cwd, target);
       const node = segments && getNode(segments);
@@ -1011,6 +1024,8 @@ export const commands: Command[] = [
     completes: 'dirs',
     run: (args, ctx) => {
       const { state } = ctx;
+      const extra = refuseExtra('cd', args, args);
+      if (extra) return extra;
       const target = args[0] ?? '~';
 
       if (!args.length && state.cwd.length === 0) {
@@ -1107,6 +1122,8 @@ export const commands: Command[] = [
           </>
         );
       }
+      const extra = refuseExtra('head', args, operands);
+      if (extra) return extra;
       const result = readFile('head', ctx.state.cwd, operands[0], count !== 10 ? `head -n ${count}` : 'head');
       if (!isFile(result)) return result;
       if (!count) return;
@@ -1132,6 +1149,8 @@ export const commands: Command[] = [
           </>
         );
       }
+      const extra = refuseExtra('tail', args, operands);
+      if (extra) return extra;
       const result = readFile('tail', ctx.state.cwd, operands[0], count !== 10 ? `tail -n ${count}` : 'tail');
       if (!isFile(result)) return result;
       if (!count) return;
@@ -1156,6 +1175,8 @@ export const commands: Command[] = [
           </>
         );
       }
+      const extra = refuseExtra('wc', args, operands);
+      if (extra) return extra;
       const result = readFile('wc', ctx.state.cwd, operands[0], ['wc', ...args.filter(arg => !operands.includes(arg))].join(' '));
       if (!isFile(result)) return result;
       const lines = result.text.split('\n').length - 1;
@@ -1183,6 +1204,9 @@ export const commands: Command[] = [
             <Dim>try</Dim> <Cmd>grep psychology</Cmd>
           </>
         );
+      }
+      if (operands.length > 2) {
+        return <><Warn>grep: one word or phrase, in one place.</Warn> <Dim>quotes keep a phrase together:</Dim> <Cmd>{`grep "${operands.join(' ')}"`}</Cmd></>;
       }
       const base = resolvePath(ctx.state.cwd, target);
       const baseNode = base && getNode(base);
@@ -1314,6 +1338,8 @@ export const commands: Command[] = [
       const refused = refuseOption('tree', rest, 'a');
       if (refused) return refused;
       const { flags, operands } = splitFlags(rest);
+      const extra = refuseExtra('tree', args, operands);
+      if (extra) return extra;
       const target = operands[0] ?? '.';
       const base = resolvePath(ctx.state.cwd, target);
       const baseNode = base && getNode(base);

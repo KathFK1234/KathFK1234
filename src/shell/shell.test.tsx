@@ -340,13 +340,26 @@ describe('commands', () => {
     expect((await run('wc -cl contact.txt')).trim().split(/ +/)).toEqual([lines, characters, 'contact.txt']);
     expect(await run('wc -l')).toMatch(/missing file operand/);
     expect(await run('wc -l projects/kazi-hakika')).toContain('try wc -l projects/kazi-hakika/README.md');
-    expect(await run('wc -l projects/kazi-hakika notes')).toContain('try wc -l projects/kazi-hakika/README.md');
     expect(await run('cat -n contact.txt')).toBe(await run('cat contact.txt'));
     expect(await run('ls -1')).toBe(await run('ls'));
     expect(await run('tree -L1')).toBe(await run('tree -L 1'));
     expect(await run('tree -L2 projects')).toBe(await run('tree -L 2 projects'));
     expect(await run('tree -L0')).toBe(await run('tree -L 0'));
     expect(await run('tree -L10')).toBe(await run('tree -L 10'));
+  });
+
+  it('says it reads one file or folder at a time, rather than leave the second out', async () => {
+    const { ctx, run } = shell();
+    for (const [line, first] of [
+      ['ls notes research', 'ls notes'], ['ls -l notes research', 'ls -l notes'], ['cd notes research', 'cd notes'], ['tree -L 1 notes research', 'tree -L 1 notes'],
+      ['head -n 2 README.md contact.txt', 'head -n 2 README.md'], ['tail README.md contact.txt', 'tail README.md'], ['wc -l README.md contact.txt', 'wc -l README.md'],
+    ]) {
+      expect(await run(line), line).toBe(`${line.split(' ')[0]}: one at a time here. start with ${first}`);
+    }
+    expect(ctx.state.cwd).toEqual([]);
+    expect(await run('grep people get stuck')).toMatch(/quotes keep a phrase together: grep (&quot;|")people get stuck/);
+    // cat takes several, as it always has
+    expect(await run('cat README.md contact.txt')).toMatch(/Katheu Kilonzo.*fastest route/s);
   });
 
   it('refuses an option a command does not have, rather than answering another question', async () => {
