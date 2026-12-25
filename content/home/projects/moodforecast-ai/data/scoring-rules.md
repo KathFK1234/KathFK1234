@@ -16,6 +16,8 @@ Start at 65 (neutral), apply at most one delta from each group, clamp to 0-100. 
 
   humidity      above 80%                -8
 
+Snow grains count as snow, although "grains" has the letters of "rain" in it.
+
 ## From score to labels
 
   score     energy      outlook

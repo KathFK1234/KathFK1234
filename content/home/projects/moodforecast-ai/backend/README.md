@@ -8,6 +8,7 @@
   app/routers/subscribe.py         daily email alerts: subscribe, confirm by email, unsubscribe
   app/services/weather.py          async client for Open-Meteo
   app/services/mood_engine.py      rule-based scoring (see ../data)
+  app/services/conditions.py       which conditions are rain ("Snow Grains" is not)
   app/services/activity_advisor.py is the weather right for this activity?
   app/services/locality.py         what a place offers: the sea, snow, wildlife, the sports played there
   app/services/curiosity.py        questions that point to other places

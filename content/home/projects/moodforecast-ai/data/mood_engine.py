@@ -1,5 +1,6 @@
 """Rule-based mood scoring engine with psychological rationale."""
-# excerpt from backend/app/services/mood_engine.py
+# excerpt from backend/app/services/mood_engine.py; is_rain() comes from conditions.py, next to it:
+# "rain" counts only at the start of a word, because "Snow Grains" has those letters in it and is snow
 
 BASELINE_SCORE = 65  # neutral baseline
 
@@ -23,7 +24,7 @@ def mood_factors(condition: str, temperature_c: float, humidity: float, is_day: 
             factors.append({"label": "Clear night", "delta": 5})   # Calm, but no sunlight to benefit from
     elif "cloudy" in condition_lower or "overcast" in condition_lower:
         factors.append({"label": "Cloud cover", "delta": -5})      # Reduced UV and light exposure
-    elif "rain" in condition_lower:
+    elif is_rain(condition):
         factors.append({"label": "Rain", "delta": -10})            # Barometric drop + reduced activity
     elif "drizzle" in condition_lower:
         factors.append({"label": "Drizzle", "delta": -5})          # Dull light, mild disruption
