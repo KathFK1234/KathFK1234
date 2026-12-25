@@ -1211,19 +1211,30 @@ export const commands: Command[] = [
   {
     name: 'find',
     summary: 'find a file or folder by name',
-    usage: 'find [folder] [name] [-name name] [-type d|f]',
+    usage: 'find [folder] [name] [-name name] [-type d|f] [-maxdepth levels]',
     group: 'files',
     run: (args, ctx) => {
       let kind: 'dir' | 'file' | null = null;
       let name: string | undefined;
+      let deepest = Infinity;
       const operands: string[] = [];
       for (let i = 0; i < args.length; i++) {
         if (args[i] === '-type') {
           const type = args[++i];
-          kind = type === 'd' ? 'dir' : type === 'f' ? 'file' : null;
+          if (type !== 'd' && type !== 'f') return <><Warn>find: -type: say d for folders or f for files.</Warn> <Cmd>find . -type d</Cmd></>;
+          kind = type === 'd' ? 'dir' : 'file';
         }
         else if (args[i] === '-name' || args[i] === '-iname') name = args[++i] ?? '';
+        else if (args[i] === '-maxdepth') {
+          const levels = args[++i] ?? '';
+          if (!/^\d+$/.test(levels)) return <><Warn>find: -maxdepth: say how many levels down to look.</Warn> <Cmd>find . -maxdepth 1</Cmd></>;
+          deepest = Number(levels);
+        }
         else if (!args[i].startsWith('-')) operands.push(args[i]);
+        // Skipping an option would answer a different question: `-not -name x` would list exactly what is not wanted
+        else if (args[i] !== '-print') {
+          return <><Warn>find: {args[i]}: not an option here.</Warn> <Dim>it knows -name, -type and -maxdepth:</Dim> <Cmd>man find</Cmd></>;
+        }
       }
       const exists = (path: string) => resolvePath(ctx.state.cwd, path) !== null;
       // As in a real shell, what comes before the options is where to look. Here a word on its own is a name:
@@ -1241,8 +1252,9 @@ export const commands: Command[] = [
 
       const query = (name ?? '').replace(/\*/g, '').toLowerCase();
       const below = from.type === 'dir' ? walk(start) : [{ node: from, segments: start }];
-      const matches = below.filter(entry => entry.node.name.toLowerCase().includes(query) && (!kind || entry.node.type === kind));
-      if (!matches.length) return <Dim>find: no paths matched “{query}”.</Dim>;
+      const matches = below.filter(entry => entry.node.name.toLowerCase().includes(query)
+        && (!kind || entry.node.type === kind) && entry.segments.length - start.length <= deepest);
+      if (!matches.length) return <Dim>{query ? `find: no paths matched “${query}”.` : 'find: nothing there to list.'}</Dim>;
       // Each path starts with the folder as it was typed, so it can be read from here
       const shownAs = folder.replace(/\/+$/, '') || '~';
       return matches.map(({ node, segments }) => (
@@ -1861,7 +1873,7 @@ export const EXAMPLES: Record<string, string[]> = {
   tail: ['tail contact.txt', 'tail -n 2 README.md'],
   wc: ['wc README.md'],
   grep: ['grep psychology', 'grep friction notes'],
-  find: ['find mood', 'find . -name "*.py"', 'find notes -type f'],
+  find: ['find mood', 'find . -name "*.py"', 'find notes -type f', 'find . -maxdepth 1'],
   tree: ['tree projects', 'tree -L 1'],
   open: ['open github', 'open linkedin', 'open moodforecast'],
   man: ['man mood', 'man grep', 'man man'],

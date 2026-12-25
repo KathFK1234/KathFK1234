@@ -228,9 +228,11 @@ describe('commands', () => {
     expect(page).not.toMatch(/numbers are real/);
   });
 
-  it('ignores a find -type that is not d or f, even one named like a built-in', async () => {
+  it('refuses a find -type that is not d or f, even one named like a built-in', async () => {
     const { run } = shell();
-    expect(await run('find -type constructor mood')).toBe(await run('find mood'));
+    for (const line of ['find -type constructor mood', 'find . -type l', 'find . -type']) {
+      expect(await run(line), line).toMatch(/^find: -type: say d for folders or f for files/);
+    }
   });
 
   it('has unique names and aliases', () => {
@@ -398,6 +400,24 @@ describe('commands', () => {
     expect(await lines('find README.md -type f')).toEqual(['README.md']);
     expect((await lines('find')).length).toBe(walk([]).length);
     expect((await lines('find .')).length).toBe(walk([]).length);
+  });
+
+  it('looks only as deep as find is told, and refuses an option it does not have instead of skipping it', async () => {
+    const { run } = shell();
+    const lines = async (line: string) => (await run(line)).trim().split('\n');
+    const within = (folder: string[], levels: number) => walk(folder).filter(({ segments }) => segments.length - folder.length <= levels);
+    expect((await lines('find . -maxdepth 1')).length).toBe(within([], 1).length);
+    expect((await lines('find projects -maxdepth 2')).length).toBe(within(['projects'], 2).length);
+    expect(await lines('find . -maxdepth 1 -type d')).toEqual(within([], 1).filter(({ node }) => node.type === 'dir').map(({ node }) => `./${node.name}`));
+    expect(await run('find projects -maxdepth 1 -name "*hive*"')).toBe('projects/healing-hive\n');
+    expect(await run('find -maxdepth 9 mood -print')).toBe(await run('find mood'));
+    expect(await run('find . -maxdepth 0')).toBe('find: nothing there to list.');
+    for (const line of ['find . -maxdepth', 'find . -maxdepth -1', 'find . -maxdepth few']) {
+      expect(await run(line), line).toMatch(/-maxdepth: say how many levels/);
+    }
+    for (const [line, option] of [['find . -not -name "*.md"', '-not'], ['find . -mtime 3', '-mtime'], ['find . -name "*.md" -delete', '-delete']]) {
+      expect(await run(line), line).toMatch(new RegExp(`^find: ${option}: not an option here.*man find$`));
+    }
   });
 
   it('handles flags, quotes and things a real shell would do differently', async () => {
