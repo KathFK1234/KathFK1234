@@ -115,7 +115,7 @@ pie title Share of code across my repositories
     "TypeScript · 21.4%" : 1079.5
     "JavaScript · 19.0%" : 958.4
     "CSS · 6.3%" : 317.7
-    "HTML · 2.8%" : 142.6
+    "HTML · 2.8%" : 142.9
     "C · 1.2%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
