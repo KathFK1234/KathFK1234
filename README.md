@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-24</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-25</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,12 +111,12 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%
 pie title Share of code across my repositories
-    "Python · 49.1%" : 2462.9
-    "TypeScript · 21.3%" : 1069.9
-    "JavaScript · 19.1%" : 956.3
-    "CSS · 6.3%" : 316.4
-    "HTML · 2.8%" : 138.7
-    "C · 1.3%" : 62.7
+    "Python · 48.9%" : 2464.2
+    "TypeScript · 21.4%" : 1079.5
+    "JavaScript · 19.0%" : 958.4
+    "CSS · 6.3%" : 317.7
+    "HTML · 2.8%" : 142.6
+    "C · 1.2%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
 <!-- languages:end -->
