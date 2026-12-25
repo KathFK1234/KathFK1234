@@ -237,10 +237,6 @@ function editDistance(a: string, b: string): number {
   return row[b.length];
 }
 
-function relativeTo(base: string[], segments: string[]): string {
-  return `./${segments.slice(base.length).join('/')}`;
-}
-
 function environment(ctx: Ctx): Record<string, string> {
   return {
     USER: 'visitor',
@@ -1171,6 +1167,8 @@ export const commands: Command[] = [
       const hits: ReactNode[] = [];
       let total = 0;
       const limit = 30;
+      // Each path starts with the folder or file as it was typed, so it can be read from here
+      const shownAs = target.replace(/\/+$/, '') || '~';
 
       for (const { node, segments } of files) {
         if (node.type !== 'file') continue;
@@ -1179,7 +1177,7 @@ export const commands: Command[] = [
           if (at < 0) return;
           total++;
           if (hits.length >= limit) return;
-          const path = baseNode.type === 'file' ? node.name : relativeTo(base, segments);
+          const path = [shownAs, ...segments.slice(base.length)].join('/');
           hits.push(
             <Fragment key={`${path}:${index}`}>
               <Accent2>{path}</Accent2>

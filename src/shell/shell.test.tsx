@@ -368,6 +368,17 @@ describe('commands', () => {
     const { run } = shell();
     expect(await run('grep friction')).toMatch(/\.\/notes\/systems-thinking\/friction\.md:\d+:/);
     expect(await run('grep zzzznotthere')).toMatch(/no matches/);
+    // Every path it prints can be read from where the visitor is, wherever it searched
+    const { ctx, run: from } = shell();
+    await from('cd research');
+    for (const [line, start] of [['grep friction', './'], ['grep friction ../notes/', '../notes/'], ['grep friction ~/notes', '~/notes/'], ['grep friction ../notes/systems-thinking/friction.md', '../notes/']]) {
+      const paths = (await from(line)).trim().split('\n').map(hit => hit.split(':')[0]);
+      expect(paths.length, line).toBeGreaterThan(0);
+      for (const path of paths) {
+        expect(path.startsWith(start), `${line}: ${path}`).toBe(true);
+        expect(getNode(resolvePath(ctx.state.cwd, path) ?? ['nowhere'])?.type, `${line}: ${path}`).toBe('file');
+      }
+    }
     expect(await run('find mood')).toMatch(/\.\/projects\/moodforecast-ai/);
     expect(await run('find . -name "*.py"')).toMatch(/main\.py/);
     expect(await run('tree projects')).toMatch(/\d+ directories, \d+ files/);
