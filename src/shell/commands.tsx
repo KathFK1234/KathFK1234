@@ -1917,7 +1917,15 @@ const MAN_NOTES: Record<string, string> = {
   top: 'curiosity has been the top process since boot.',
 };
 
-const SHELL_OPERATORS = new Set(['|', '||', '&&', ';', '>', '>>', '<', '&']);
+const SHELL_OPERATORS = new Set(['|', '||', '&&', ';', '>', '>>', '2>', '<', '&']);
+// The same without a space beside them: `ls|wc`, `pwd;ls`, `cat notes&&ls`, `2>/dev/null`. A smiley is not one of these.
+const JOINED_OPERATOR = /[\w./~*-](?:\|{1,2}|&&|;)[\w./~]|^\d?>{1,2}[A-Za-z0-9./~&]/;
+
+/** Whether a line pipes, redirects or chains commands. Inside quotes these are ordinary characters: `grep "|"`. */
+function hasOperator(line: string): boolean {
+  const words = line.replace(/"[^"]*"|'[^']*'/g, 'quoted').split(/\s+/);
+  return words.some(word => SHELL_OPERATORS.has(word) || JOINED_OPERATOR.test(word) || /[\w./~*-];$/.test(word));
+}
 const SHORTCUTS: Record<string, string> = { ll: 'ls -l', la: 'ls -a', '..': 'cd ..', '~': 'cd ~' };
 
 /** A shortcut written out in full, or the line as it is. */
@@ -2128,7 +2136,8 @@ const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
 /** Run one line. Output goes through `ctx.print`; the caller echoes the line itself. */
 export async function execute(line: string, ctx: Ctx): Promise<void> {
-  const trimmed = line.trim();
+  // A last semicolon ends the command and starts no other
+  const trimmed = line.trim().replace(/([^\s;])\s*;$/, '$1');
   if (!trimmed) return;
 
   // Before anything else, so the words are never sent to a service or taken for a place.
@@ -2151,9 +2160,9 @@ export async function execute(line: string, ctx: Ctx): Promise<void> {
 
   const expanded = expandShortcut(trimmed);
   const [name, ...args] = tokenize(expanded);
-  if ([name, ...args].some(word => SHELL_OPERATORS.has(word)) || /;$/.test(name)) {
-    // A line that starts with an operator names no command to start with.
-    const start = SHELL_OPERATORS.has(name) ? '' : name.replace(/;$/, '');
+  if (hasOperator(expanded)) {
+    // What comes before the operator is the command to start with; a line that starts with one names none.
+    const start = name.split(/[|;&<>]/)[0];
     ctx.print(
       <>
         <Warn>ksh: pipes, redirects and chains are not wired up in this universe.</Warn>{'\n'}

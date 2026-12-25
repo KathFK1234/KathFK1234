@@ -438,6 +438,17 @@ describe('commands', () => {
     for (const line of [';', '|', '&& ls', '> x']) {
       expect(await run(line), line).toMatch(/pipes, redirects.*start with help/s);
     }
+    // Also with no space beside it, or after an argument; the words are not sent on as a file or a place
+    for (const line of ['ls|wc', 'pwd;ls', 'ls projects; ls notes', 'cat contact.txt&&ls', 'mood nairobi; mood tokyo', 'find . 2>/dev/null', 'ls nowhere 2> errors', 'echo hi >x', 'grep "friction"|wc']) {
+      expect(await run(line), line).toMatch(new RegExp(`pipes, redirects.*start with ${/^[a-z]+/.exec(line)![0]}$`, 's'));
+    }
+    // In quotes it is an ordinary character, a last semicolon only ends the line, and a smiley is a smiley
+    expect(await run('grep ";" projects/kazi-hakika/README.md')).toMatch(/README\.md:\d+:/);
+    expect(await run("echo 'a' '|' 'b;' c")).toBe('a | b; c');
+    expect(await run('echo a"|b"c')).not.toMatch(/pipes/);
+    expect(await run('ls projects;')).toBe(await run('ls projects'));
+    expect(await run('pwd ;')).toBe(await run('pwd'));
+    expect(await run('echo thanks ;) >_<')).toBe('thanks ;) &gt;_&lt;');
     // Suggestions only when most of the word matched.
     expect(await run(';x')).not.toMatch(/did you mean/);
     expect(await run('!!')).not.toMatch(/did you mean/);
