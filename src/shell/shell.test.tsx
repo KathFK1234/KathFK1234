@@ -349,6 +349,25 @@ describe('commands', () => {
     expect(await run('tree -L10')).toBe(await run('tree -L 10'));
   });
 
+  it('refuses an option a command does not have, rather than answering another question', async () => {
+    const { run } = shell();
+    for (const [line, option] of [
+      ['grep -v psychology README.md', '-v'], ['grep -rl friction', '-rl'], ['grep friction --count', '--count'], ['ls -R projects', '-R'],
+      ['ls -lat', '-lat'], ['cat -A contact.txt', '-A'], ['wc -m contact.txt', '-m'], ['tree -d', '-d'], ['head -c 5 README.md', '-c'], ['tail -f README.md', '-f'],
+    ]) {
+      const command = line.split(' ')[0];
+      expect(await run(line), line).toBe(`${command}: ${option}: not an option here. what it takes: man ${command}`);
+    }
+    // One that asks for what it does anyway changes nothing
+    expect(await run('grep -rin FRICTION notes')).toBe(await run('grep friction notes'));
+    expect(await run('ls -lAh')).toBe(await run('ls -la'));
+    // After -- a word is a word, even one that starts with a dash
+    expect(await run('grep -- -n README.md')).toMatch(/no matches for “-n”/);
+    expect(await run('ls -- projects')).toBe(await run('ls projects'));
+    expect(await run('head -n 2 -- README.md')).toBe(await run('head -n 2 README.md'));
+    for (const line of ['tree -L', 'tree -L few', 'tree -L -1']) expect(await run(line), line).toMatch(/tree: -L: say how many levels/);
+  });
+
   it('answers --help and help <command> with the manual, and sends nothing anywhere', async () => {
     const calls = serve({});
     const { run } = shell();

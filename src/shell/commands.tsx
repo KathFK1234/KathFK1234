@@ -216,11 +216,27 @@ export function tokenize(line: string): string[] {
 function splitFlags(args: string[]): { flags: string; operands: string[] } {
   const operands: string[] = [];
   let flags = '';
-  for (const arg of args) {
-    if (/^-[a-zA-Z0-9]+$/.test(arg)) flags += arg.slice(1);
+  const end = args.indexOf('--');
+  args.forEach((arg, index) => {
+    if (index === end) return;
+    if (/^-[a-zA-Z0-9]+$/.test(arg) && (end < 0 || index < end)) flags += arg.slice(1);
     else operands.push(arg);
-  }
+  });
   return { flags, operands };
+}
+
+/** Says so when a command is given an option it does not have. Skipping it would answer another question:
+    `grep -v word` would list exactly the lines that were not wanted. `known` holds the letters it takes. */
+function refuseOption(command: string, args: string[], known: string): ReactNode {
+  const end = args.indexOf('--');
+  const options = (end < 0 ? args : args.slice(0, end)).filter(arg => /^-./.test(arg));
+  const unknown = options.find(arg => [...arg.slice(1)].some(letter => !known.includes(letter)));
+  if (!unknown) return null;
+  return (
+    <>
+      <Warn>{command}: {unknown}: not an option here.</Warn> <Dim>what it takes:</Dim> <Cmd>{`man ${command}`}</Cmd>
+    </>
+  );
 }
 
 function editDistance(a: string, b: string): number {
@@ -310,7 +326,7 @@ function lineCount(args: string[]): { count: number; operands: string[]; missing
     }
     else if (args[i].startsWith('-n')) ask(args[i].slice(2));
     else if (/^-\d+$/.test(args[i])) count = Number(args[i].slice(1));
-    else operands.push(args[i]);
+    else if (args[i] !== '--') operands.push(args[i]);
   }
   return { count, operands, missing };
 }
@@ -945,6 +961,8 @@ export const commands: Command[] = [
     group: 'files',
     completes: 'paths',
     run: (args, ctx) => {
+      const refused = refuseOption('ls', args, 'aAl1h');
+      if (refused) return refused;
       const { flags, operands } = splitFlags(args);
       const target = operands[0] ?? '.';
       const segments = resolvePath(ctx.state.cwd, target);
@@ -959,7 +977,7 @@ export const commands: Command[] = [
       }
       if (node.type === 'file') return node.name;
 
-      const entries = listDir(node, flags.includes('a'));
+      const entries = listDir(node, /a/i.test(flags));
       if (!entries.length) return <Dim>empty directory. the universe is calm for now.</Dim>;
 
       const long = flags.includes('l');
@@ -1056,6 +1074,8 @@ export const commands: Command[] = [
     aliases: ['less', 'more', 'bat'],
     completes: 'paths',
     run: (args, ctx) => {
+      const refused = refuseOption('cat', args, 'n');
+      if (refused) return refused;
       const { operands } = splitFlags(args);
       if (!operands.length) return '(=^.^=)\nhehehe\nI love cats :)';
       return operands.map((target, index) => {
@@ -1077,6 +1097,8 @@ export const commands: Command[] = [
     run: (args, ctx) => {
       const { count, operands, missing } = lineCount(args);
       if (missing) return missingCount('head', 'head -n 3 README.md');
+      const refused = refuseOption('head', operands, '');
+      if (refused) return refused;
       if (!operands.length) {
         return (
           <>
@@ -1100,6 +1122,8 @@ export const commands: Command[] = [
     run: (args, ctx) => {
       const { count, operands, missing } = lineCount(args);
       if (missing) return missingCount('tail', 'tail -n 3 contact.txt');
+      const refused = refuseOption('tail', operands, '');
+      if (refused) return refused;
       if (!operands.length) {
         return (
           <>
@@ -1121,6 +1145,8 @@ export const commands: Command[] = [
     group: 'files',
     completes: 'paths',
     run: (args, ctx) => {
+      const refused = refuseOption('wc', args, 'lwc');
+      if (refused) return refused;
       const { flags, operands } = splitFlags(args);
       if (!operands.length) {
         return (
@@ -1145,6 +1171,9 @@ export const commands: Command[] = [
     usage: 'grep pattern [path]',
     group: 'files',
     run: (args, ctx) => {
+      // What it does anyway: every file below, any case, names and line numbers, the word as it is written
+      const refused = refuseOption('grep', args, 'rRinHF');
+      if (refused) return refused;
       const { operands } = splitFlags(args);
       const [pattern, target = '.'] = operands;
       if (!pattern) {
@@ -1275,9 +1304,15 @@ export const commands: Command[] = [
       for (let i = 0; i < args.length; i++) {
         const attached = /^-L(\d+)$/.exec(args[i]);
         if (attached) depth = Math.max(1, Number(attached[1]) || 3);
-        else if (args[i] === '-L' && args[i + 1]) depth = Math.max(1, Number(args[++i]) || 3);
+        else if (args[i] === '-L') {
+          const levels = args[++i] ?? '';
+          if (!/^\d+$/.test(levels)) return <><Warn>tree: -L: say how many levels down to draw.</Warn> <Cmd>tree -L 1</Cmd></>;
+          depth = Math.max(1, Number(levels) || 3);
+        }
         else rest.push(args[i]);
       }
+      const refused = refuseOption('tree', rest, 'a');
+      if (refused) return refused;
       const { flags, operands } = splitFlags(rest);
       const target = operands[0] ?? '.';
       const base = resolvePath(ctx.state.cwd, target);
