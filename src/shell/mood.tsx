@@ -1081,6 +1081,17 @@ async function other(endpoint: Endpoint, words: string[], ctx: Ctx): Promise<Rea
   );
 }
 
+const BEFORE_PLACE = /^(in|for|at)$/i;
+
+/** For a line that asks for something but stops before its place. `before` is what to put a place after. */
+function whichPlace(said: string, before: string, session: MoodSession): ReactNode {
+  return (
+    <>
+      <Warn>mood {said}: which place?</Warn> <PlaceCmds places={elsewhere(session, 3)} before={before} />
+    </>
+  );
+}
+
 export async function mood(args: string[], ctx: Ctx): Promise<ReactNode> {
   try {
     return await answer(args, ctx);
@@ -1094,7 +1105,7 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   const session = ctx.state.mood;
   const words = args.filter(Boolean);
   // "mood in nairobi", "mood for tokyo": the first word is not part of the place.
-  if (words.length > 1 && /^(in|for|at)$/i.test(words[0])) words.shift();
+  if (words.length > 1 && BEFORE_PLACE.test(words[0])) words.shift();
   // Every use starts by asking the service what it offers (once per visit), so
   // suggestions and commands match what is deployed right now.
   if (!words.length) {
@@ -1107,7 +1118,7 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   const first = words[0].toLowerCase();
   // "mood week in nairobi", "mood activities for mombasa": nor is it after a word that asks for a place.
   const asksForPlace = first === 'week' || found.some(candidate => candidate.name === first && isPlace(candidate));
-  if (asksForPlace && words.length > 2 && /^(in|for|at)$/i.test(words[1])) words.splice(1, 1);
+  if (asksForPlace && words.length > 2 && BEFORE_PLACE.test(words[1])) words.splice(1, 1);
   const rest = words.slice(1).join(' ');
   if (words.length === 1 && (first === 'api' || first === 'features')) return api(session);
 
@@ -1118,26 +1129,31 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
     if (endpoint?.name === 'activities') return ideas(rest, ctx);
     if (endpoint && !(endpoint.name in BUILT_IN)) return other(endpoint, words.slice(1), ctx);
   }
+  const aboutWeek = first === 'week' || first === 'forecast';
   // Endpoints that are not about one place: `mood activities`, `mood locations nai`.
   const general = found.find(candidate => candidate.name === first && !isPlace(candidate));
   if (general && (!rest || !found.some(candidate => candidate.name === first && isPlace(candidate)))) {
     return generalEndpoint(general, words.slice(1), ctx);
   }
 
+  // The name of something to ask about, or a line that ends in "in", is never itself looked up as a place.
+  if (BEFORE_PLACE.test(words[words.length - 1])) {
+    const said = words.join(' ').toLowerCase();
+    return whichPlace(said, words.length > 1 ? `mood ${said}` : 'mood', session);
+  }
+  const named = !rest && found.find(candidate => candidate.name === first && isPlace(candidate));
+  if (named && !aboutWeek) {
+    if (first === 'activity') return <Warn>usage: {BUILT_IN.activity}</Warn>;
+    return named.params.some(param => param.required) ? other(named, [], ctx) : whichPlace(first, `mood ${first}`, session);
+  }
+  // Before plans, so "week nairobi in kenya" is a week and not a plan called "week nairobi"
+  if (aboutWeek) return rest ? week(rest, ctx) : whichPlace(first, 'mood week', session);
+
   // "picnic in cape town", "can i go for a run in kigali"
   const inAt = words.findIndex((word, index) => index > 0 && word.toLowerCase() === 'in');
   if (inAt > 0 && inAt < words.length - 1) {
     return plan(words.slice(0, inAt).join(' '), words.slice(inAt + 1).join(' '), ctx);
   }
-  if (first === 'week' || first === 'forecast') {
-    if (rest) return week(rest, ctx);
-    return (
-      <>
-        <Warn>mood {first}: which place?</Warn> <PlaceCmds places={elsewhere(session, 3)} before="mood week" />
-      </>
-    );
-  }
-
   const split = words.findIndex(word => /^(vs\.?|versus)$/i.test(word));
   if (split >= 0) {
     const pair: [string, string] = [words.slice(0, split).join(' '), words.slice(split + 1).join(' ')];

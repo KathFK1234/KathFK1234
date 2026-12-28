@@ -984,6 +984,23 @@ describe('mood', () => {
     }
   });
 
+  it('asks which place when a line stops before one, rather than looking its own words up as a place', async () => {
+    const calls = serve({
+      '/openapi.json': { paths: Object.fromEntries(['wellbeing', 'activity', 'random-activity', 'forecast', 'tides'].map(name => [`/api/${name}/{location}`, { get: { parameters: name === 'tides' ? [{ name: 'date', in: 'query', required: true }] : [] } }])) },
+    });
+    for (const [line, said, before] of [
+      ['mood random-activity', 'random-activity', 'mood random-activity'], ['mood wellbeing', 'wellbeing', 'mood wellbeing'], ['mood forecast', 'forecast', 'mood week'],
+      ['mood in', 'in', 'mood'], ['mood picnic in', 'picnic in', 'mood picnic in'], ['mood week in', 'week in', 'mood week in'],
+    ]) {
+      expect(await shell().run(line), line).toMatch(new RegExp(`^mood ${said}: which place\\? ${before} \\p{L}`, 'u'));
+    }
+    expect(await shell().run('mood activity')).toBe('usage: mood &lt;activity&gt; in &lt;place&gt;');
+    expect(await shell().run('mood tides')).toMatch(/^usage: mood tides &lt;place&gt; date=/);
+    expect(calls).toEqual([]);
+    await shell().run('mood week nairobi in kenya');
+    expect(calls[0]).toBe('/api/forecast/nairobi in kenya');
+  });
+
   it('shows the score, the reasons behind it and the weather', async () => {
     serve({ '/api/wellbeing/nairobi': NAIROBI });
     const { run } = shell();
