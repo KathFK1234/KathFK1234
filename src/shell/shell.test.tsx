@@ -414,6 +414,17 @@ describe('commands', () => {
     expect(await run('ls projects/murengeti-lab/README.md')).toBe('projects/murengeti-lab/README.md');
   });
 
+  it('takes a folder after ll and la, as after the ls they stand for', async () => {
+    const { ctx, run } = shell();
+    expect(await run('ll projects')).toBe(await run('ls -l projects'));
+    expect(await run('LA notes')).toBe(await run('ls -a notes'));
+    expect(await run('.. notes')).toMatch(/^cd: one at a time here/);
+    expect(canDeepLink('ll projects')).toBe(true);
+    expect(canDeepLink('.. notes')).toBe(false);
+    ctx.state.mode = 'whoami';
+    expect(await run('ll projects')).toContain('moodforecast-ai');
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [

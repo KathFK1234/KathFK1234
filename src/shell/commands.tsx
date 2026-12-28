@@ -2014,8 +2014,12 @@ function hasOperator(line: string): boolean {
 }
 const SHORTCUTS: Record<string, string> = { ll: 'ls -l', la: 'ls -a', '..': 'cd ..', '~': 'cd ~' };
 
-/** A shortcut written out in full, or the line as it is. */
-const expandShortcut = (line: string) => (Object.hasOwn(SHORTCUTS, line.toLowerCase()) ? SHORTCUTS[line.toLowerCase()] : line);
+/** The line with a shortcut at its start written out in full, keeping what follows: `ll projects` is `ls -l projects`. */
+function expandShortcut(line: string): string {
+  const word = /^\S*/.exec(line)![0];
+  const full = word.toLowerCase();
+  return Object.hasOwn(SHORTCUTS, full) ? SHORTCUTS[full] + line.slice(word.length) : line;
+}
 
 export function findCommand(name: string): Command | undefined {
   return commands.find(command => command.name === name || command.aliases?.includes(name));
