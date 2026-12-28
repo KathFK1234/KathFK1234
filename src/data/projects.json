@@ -7,9 +7,41 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-24",
-      "commits": 377,
+      "updated": "2026-12-28",
+      "commits": 385,
       "recent": [
+        {
+          "date": "2026-12-28",
+          "subject": "Update vite to 8.4.5"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update nodemailer to 10.6.10"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update minimatch to 11.0.20"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update @anthropic-ai/sdk to 1.23.0"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update mongodb-memory-server to 12.1.0"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update @modelcontextprotocol/sdk to 1.32.3"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update the Railway SDK to 3.26.0"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update @tanstack/react-query to 5.108.9"
+        },
         {
           "date": "2026-12-24",
           "subject": "Remove a leftover mongodb entry from the lock file"
@@ -25,38 +57,6 @@
         {
           "date": "2026-12-24",
           "subject": "Keep nothing of a companion chat when the account is deleted meanwhile"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Follow the stored session when another tab signs out or in"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Colour the Shared badge and say when the assistant keys can't be loaded"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Ask for a time left empty in the weekly hours"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Keep the practice details when going back during professional sign-up"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Let password reset and sign-up links work while someone is signed in"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Show applicants their application in Settings, not an invitation to apply"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Show line breaks where people read what others wrote"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Keep what is typed while the companion is answering"
         }
       ]
     },
@@ -67,9 +67,21 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-24",
-      "commits": 418,
+      "updated": "2026-12-28",
+      "commits": 421,
       "recent": [
+        {
+          "date": "2026-12-28",
+          "subject": "Update Starlette to 1.11.2"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update Playwright to 1.66.1"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update the railway package to 3.26.0"
+        },
         {
           "date": "2026-12-24",
           "subject": "Make the highlighted city button readable in snow"
@@ -105,18 +117,6 @@
         {
           "date": "2026-12-24",
           "subject": "Correct two small mistakes in the docs"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Keep every tip indoors in freezing rain and thunderstorms"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Answer a second confirmation link opened at the same moment"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Count a form email before it is sent"
         }
       ]
     },
@@ -127,9 +127,37 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-24",
-      "commits": 534,
+      "updated": "2026-12-28",
+      "commits": 541,
       "recent": [
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: vite 8.4.4 -> 8.4.5"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: ws 8.23.3 -> 8.23.4"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: starlette 1.10.0 -> 1.11.2"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: python-multipart 0.0.36 -> 0.0.37"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: typescript 7.0.2 -> 7.1.2"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: railway 3.23.1 -> 3.26.0"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Upgrade: pypdf 7.4.0 -> 7.4.2"
+        },
         {
           "date": "2026-12-24",
           "subject": "Inventory: a photo that could not be loaded is asked for again, and the edit form says so in place of offering to add one"
@@ -149,34 +177,6 @@
         {
           "date": "2026-12-24",
           "subject": "Lessons, projects: of equal requests sent at the same moment only one is saved (the group or project row is locked while the rule is checked)"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "No connection: every page says the server could not be reached, in place of the browser's 'Failed to fetch'"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Saved changes: when only the list cannot be read again, the message says it is saved, and an equipment import is not offered a second time"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Forms: a second click or Enter while a record is being saved does not add it twice"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Lessons, classes, students, exports, projects: an action that fails says so, with the server's reason"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Pop-ups: Escape closes only the one on top, and adding a username keeps what was typed in the profile, so unsaved work is not lost"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Resource rotation: a sheet is shown only for the lesson and equipment it was asked for, so its ticks cannot be saved for another lesson"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Back4App, code hosts, Resend: a connection dropped before or during the answer counts as out of reach, not a 500 (a sign-in then falls back to the password known here)"
         }
       ]
     },
@@ -187,56 +187,56 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-24",
-      "commits": 337,
+      "updated": "2026-12-28",
+      "commits": 406,
       "recent": [
         {
-          "date": "2026-12-24",
-          "subject": "Upgrade python-multipart to 0.0.36"
+          "date": "2026-12-28",
+          "subject": "Add an evaluation of the chats"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Keep the newest list when a slow, older reply comes late"
+          "date": "2026-12-28",
+          "subject": "Drop an unsent question when someone signs out"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Upgrade opentelemetry-api to 1.46.2"
+          "date": "2026-12-28",
+          "subject": "Put the chat on the tracker behind a switch of its own"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Test the reset limit per address and the unsaved-map warning"
+          "date": "2026-12-28",
+          "subject": "Upgrade AI Connect to 0.1.28"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Test four web safeguards that nothing checked"
+          "date": "2026-12-28",
+          "subject": "Show Home, the list and the new menu in the README"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Lock a row while it is being changed"
+          "date": "2026-12-28",
+          "subject": "Mention Dira to people connecting an app only while it is on"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Fit Dira's confidence charts on a small phone with large text"
+          "date": "2026-12-28",
+          "subject": "Bring the Connect page up to date, with copy buttons"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Test how the checker reads accented and joined letters"
+          "date": "2026-12-28",
+          "subject": "Keep Home's Try again button, and its focus, until there is an answer"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Test that the daily job clears expired links and keeps live ones"
+          "date": "2026-12-28",
+          "subject": "Let the page's slide be seen when the side menu folds"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Wake the site in one step instead of four"
+          "date": "2026-12-28",
+          "subject": "Upgrade fastapi to 0.168.4"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Name every table row-level security protects in the README"
+          "date": "2026-12-28",
+          "subject": "Let the tests wait for the page title"
         },
         {
-          "date": "2026-12-24",
-          "subject": "Add a missing space between two sentences on /privacy"
+          "date": "2026-12-28",
+          "subject": "Add a little calm movement, and a loading mark of our own"
         }
       ]
     },

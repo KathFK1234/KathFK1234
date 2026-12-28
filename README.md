@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-25</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-28</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,11 +111,11 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#d28e05", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#9887ef"}}}%%
 pie title Share of code across my repositories
-    "Python · 48.9%" : 2464.2
-    "TypeScript · 21.4%" : 1079.5
-    "JavaScript · 19.0%" : 958.4
-    "CSS · 6.3%" : 317.7
-    "HTML · 2.8%" : 142.9
+    "Python · 47.6%" : 2564.9
+    "TypeScript · 23.9%" : 1287.8
+    "JavaScript · 17.8%" : 958.5
+    "CSS · 6.6%" : 357.1
+    "HTML · 2.7%" : 143.7
     "C · 1.2%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Healing Hive | 2026-12-24 | Remove a leftover mongodb entry from the lock file |
-| MoodForecast AI | 2026-12-24 | Make the highlighted city button readable in snow |
-| Murengeti Lab System | 2026-12-24 | Inventory: a photo that could not be loaded is asked for again, and the edit form says so in place of offering to add one |
-| Kazi Hakika | 2026-12-24 | Upgrade python-multipart to 0.0.36 |
+| Healing Hive | 2026-12-28 | Update vite to 8.4.5 |
+| MoodForecast AI | 2026-12-28 | Update Starlette to 1.11.2 |
+| Murengeti Lab System | 2026-12-28 | Upgrade: vite 8.4.4 -&gt; 8.4.5 |
+| Kazi Hakika | 2026-12-28 | Add an evaluation of the chats |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->
