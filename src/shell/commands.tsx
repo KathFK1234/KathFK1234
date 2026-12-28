@@ -135,13 +135,15 @@ function linkify(line: string, keyPrefix: string): ReactNode[] {
   });
 }
 
-function FileText({ name, text }: { name: string; text: string }) {
+/** `from` numbers the lines, starting there. */
+function FileText({ name, text, from }: { name: string; text: string; from?: number }) {
   const isProse = /\.(md|txt)$/i.test(name);
   const lines = text.replace(/\n$/, '').split('\n');
   return (
     <>
       {lines.map((line, index) => (
         <Fragment key={index}>
+          {from !== undefined ? <Dim>{`${String(from + index).padStart(6)}  `}</Dim> : null}
           {isProse && /^#{1,6}\s/.test(line) ? (
             <span className="md-h">{line}</span>
           ) : (
@@ -989,12 +991,13 @@ export const commands: Command[] = [
           </>
         );
       }
-      if (node.type === 'file') return node.name;
+      const long = flags.includes('l');
+      if (node.type === 'file' && !long) return target;
 
-      const entries = listDir(node, /a/i.test(flags));
+      // A file on its own goes by the path that was typed
+      const entries = node.type === 'file' ? [{ ...node, name: target }] : listDir(node, /a/i.test(flags));
       if (!entries.length) return <Dim>empty directory. the universe is calm for now.</Dim>;
 
-      const long = flags.includes('l');
       return (
         <div className={long ? 'rows rows-3' : 'rows'}>
           {entries.map(entry => (
@@ -1086,20 +1089,24 @@ export const commands: Command[] = [
   {
     name: 'cat',
     summary: 'print a file (or, with no file, a very important cat)',
-    usage: 'cat [file ...]',
+    usage: 'cat [-n] [file ...]',
     group: 'files',
     aliases: ['less', 'more', 'bat'],
     completes: 'paths',
     run: (args, ctx) => {
       const refused = refuseOption('cat', args, 'n');
       if (refused) return refused;
-      const { operands } = splitFlags(args);
+      const { flags, operands } = splitFlags(args);
+      // Numbers run on from one file to the next, as they do in a real shell
+      let line = 1;
       if (!operands.length) return '(=^.^=)\nhehehe\nI love cats :)';
       return operands.map((target, index) => {
         const result = readFile('cat', ctx.state.cwd, target);
+        const from = flags.includes('n') ? line : undefined;
+        if (isFile(result)) line += result.text.replace(/\n$/, '').split('\n').length;
         return (
           <Fragment key={index}>
-            {isFile(result) ? <FileText name={result.name} text={result.text} /> : <>{result}{'\n'}</>}
+            {isFile(result) ? <FileText name={result.name} text={result.text} from={from} /> : <>{result}{'\n'}</>}
           </Fragment>
         );
       });
@@ -1947,7 +1954,7 @@ export const commands: Command[] = [
 export const EXAMPLES: Record<string, string[]> = {
   ls: ['ls -l', 'ls -a', 'ls projects'],
   cd: ['cd projects', 'cd projects/moodforecast-ai', 'cd ..', 'cd -'],
-  cat: ['cat README.md', 'cat contact.txt', 'cat projects/moodforecast-ai/README.md'],
+  cat: ['cat README.md', 'cat -n contact.txt', 'cat projects/moodforecast-ai/README.md'],
   head: ['head README.md', 'head -n 3 contact.txt'],
   tail: ['tail contact.txt', 'tail -n 2 README.md'],
   wc: ['wc README.md'],

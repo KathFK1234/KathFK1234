@@ -335,7 +335,6 @@ describe('commands', () => {
     expect((await run('wc -cl contact.txt')).trim().split(/ +/)).toEqual([lines, characters, 'contact.txt']);
     expect(await run('wc -l')).toMatch(/missing file operand/);
     expect(await run('wc -l projects/kazi-hakika')).toContain('try wc -l projects/kazi-hakika/README.md');
-    expect(await run('cat -n contact.txt')).toBe(await run('cat contact.txt'));
     expect(await run('ls -1')).toBe(await run('ls'));
     expect(await run('tree -L1')).toBe(await run('tree -L 1'));
     expect(await run('tree -L2 projects')).toBe(await run('tree -L 2 projects'));
@@ -401,6 +400,18 @@ describe('commands', () => {
     const started = Date.now();
     expect(nameMatches('a'.repeat(2000), '*a'.repeat(500) + 'b')).toBe(false);
     expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it('does what cat -n and ls -l ask for, on a file too', async () => {
+    const { run } = shell();
+    const numbered = (await run('cat -n contact.txt README.md')).split('\n').filter(line => /^\s*\d+  /.test(line));
+    const lines = (await run('wc -l contact.txt')).trim().split(/\s+/)[0];
+    expect(numbered[0]).toMatch(/^\s*1  email:/);
+    expect(numbered[Number(lines)]).toMatch(new RegExp(`^\\s*${Number(lines) + 1}  # Katheu Kilonzo`));
+    expect(await run('cat contact.txt')).not.toMatch(/^\s*1  /);
+    expect(await run('ls -l contact.txt')).toMatch(/^-rw-r--r--\s+\d+\s*contact\.txt\s*email:/);
+    expect(await run('ls -l projects/murengeti-lab/README.md')).toMatch(/\d\s*projects\/murengeti-lab\/README\.md/);
+    expect(await run('ls projects/murengeti-lab/README.md')).toBe('projects/murengeti-lab/README.md');
   });
 
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
