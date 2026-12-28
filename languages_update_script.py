@@ -146,6 +146,13 @@ LANGUAGE_ICONS = {
     "Dart": "dart",
 }
 
+# Pie slices, in the order they are given out. Neighbours are told apart with colour-blind sight too, and
+# every one is clear on GitHub's white and near-black pages. The languages here keep their colour whatever
+# their share; any other takes the first one free.
+CHART_COLOURS = ["#257de0", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#008a17", "#9887ef", "#ec4647"]
+CHART_LANGUAGES = ["Python", "TypeScript", "JavaScript", "CSS", "HTML", "C", "Ruby"]
+OTHER_COLOUR = "#7d8590"
+
 # Tools that never appear in a dependency file but belong in the icon row.
 # Kept to skills Katheu lists on LinkedIn (2026-11-26).
 BASE_ICONS = {
@@ -369,17 +376,34 @@ class GitHubLanguageFetcher:
             key=lambda item: item[1],
             reverse=True,
         )
+        sizes = [(lang, size) for lang, size in sizes if size]
         total = sum(size for _, size in sizes) or 1
+        if len(sizes) > len(CHART_COLOURS):
+            # A ninth colour would look like one of the eight, so the smallest share a grey one
+            kept = len(CHART_COLOURS) - 1
+            sizes = sizes[:kept] + [("Other", sum(size for _, size in sizes[kept:]))]
+        own = {lang: CHART_COLOURS[CHART_LANGUAGES.index(lang)] for lang, _ in sizes if lang in CHART_LANGUAGES}
+        own["Other"] = OTHER_COLOUR
+        free = iter([colour for colour in CHART_COLOURS if colour not in own.values()])
+        theme = {
+            # Percentages go in the legend; this hides the ones drawn on the slices
+            "pieSectionTextSize": "0px",
+            # Full strength (Mermaid draws slices at 70%), with a white line between them
+            "pieOpacity": "1",
+            "pieStrokeColor": "#ffffff",
+            "pieStrokeWidth": "2px",
+            "pieOuterStrokeWidth": "0px",
+            # Mermaid gives pie1 to the largest slice, pie2 to the next
+            **{f"pie{rank}": own.get(lang) or next(free) for rank, (lang, _) in enumerate(sizes, 1)},
+        }
         lines = [
             "```mermaid",
-            # Percentages go in the legend; this hides the ones drawn on the slices
-            '%%{init: {"themeVariables": {"pieSectionTextSize": "0px"}}}%%',
+            "%%{init: " + json.dumps({"themeVariables": theme}) + "}%%",
             "pie title Share of code across my repositories",
         ]
         lines += [
             f'    "{lang} · {size / total:.1%}" : {size / 1024:.1f}'
             for lang, size in sizes
-            if size
         ]
         lines.append("```")
         return "\n".join(lines)

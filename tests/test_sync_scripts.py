@@ -1075,6 +1075,29 @@ class WritingTheToolbox(unittest.TestCase):
         self.assertIn('"C · 33.3%" : 2.9', chart)
         self.assertLess(chart.index("Python"), chart.index('"C'))
 
+    def chart_colours(self, sizes):
+        self.fetcher.language_bytes = languages.Counter(sizes)
+        chart = self.fetcher.format_chart_for_readme(list(sizes)).splitlines()
+        theme = json.loads(chart[1].removeprefix("%%{init: ").removesuffix("}%%"))["themeVariables"]
+        names = [line.split('"')[1].split(" · ")[0] for line in chart[3:-1]]
+        return theme, {name: theme[f"pie{rank}"] for rank, name in enumerate(names, 1)}
+
+    def test_a_language_keeps_its_chart_colour_when_the_order_changes(self):
+        theme, first = self.chart_colours({"Python": 9, "C": 5, "Zig": 1})
+        _, later = self.chart_colours({"Python": 1, "C": 5, "Zig": 9})
+        self.assertEqual(first, later)
+        self.assertEqual(len(set(first.values())), 3)
+        self.assertEqual(theme["pieOpacity"], "1")
+
+    def test_no_two_chart_slices_share_a_colour_and_the_smallest_are_grouped(self):
+        many = {f"Lang{number}": 100 - number for number in range(9)} | {"Python": 1, "Ruby": 2, "Empty": 0}
+        _, colours = self.chart_colours(many)
+        self.assertEqual(len(colours), 8)
+        self.assertEqual(len(set(colours.values())), 8)
+        self.assertEqual(colours["Other"], languages.OTHER_COLOUR)
+        self.assertEqual(len(self.chart_colours({f"Lang{n}": 9 - n for n in range(8)})[1]), 8)
+        self.assertNotIn("Empty", self.chart_colours({"Python": 2, "Empty": 0})[1])
+
     def test_tools_are_grouped_with_the_most_used_first(self):
         self.assertEqual(self.fetcher.tools_by_category(), [("Backend", ["FastAPI", "Django"]), ("Testing", ["pytest"])])
 
