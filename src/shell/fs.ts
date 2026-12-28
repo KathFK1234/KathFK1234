@@ -153,6 +153,35 @@ export function describe(node: FsNode): string {
     .trim();
 }
 
+/**
+ * Whether a name is one `find` was asked for, in any case. With * or ? the pattern has to cover the whole name,
+ * as in a shell; a plain word can be any part of it.
+ */
+export function nameMatches(name: string, wanted: string): boolean {
+  const text = name.toLowerCase();
+  const pattern = wanted.toLowerCase();
+  if (!/[*?]/.test(pattern)) return text.includes(pattern);
+  // Only ever goes back to the last star, so a pattern made of nothing but stars cannot make it slow.
+  let at = 0;
+  let next = 0;
+  let star = -1;
+  let from = 0;
+  while (at < text.length) {
+    if (pattern[next] === '*') {
+      star = next++;
+      from = at;
+    } else if (next < pattern.length && (pattern[next] === '?' || pattern[next] === text[at])) {
+      next++;
+      at++;
+    } else if (star >= 0) {
+      next = star + 1;
+      at = ++from;
+    } else return false;
+  }
+  while (pattern[next] === '*') next++;
+  return next === pattern.length;
+}
+
 export interface WalkEntry {
   node: FsNode;
   segments: string[];

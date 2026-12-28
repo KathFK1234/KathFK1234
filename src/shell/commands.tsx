@@ -9,6 +9,7 @@ import {
   getNode,
   HOME_PATH,
   listDir,
+  nameMatches,
   resolvePath,
   walk,
   type DirNode,
@@ -1306,9 +1307,9 @@ export const commands: Command[] = [
       const from = start && getNode(start);
       if (!start || !from) return <Warn>find: {folder}: No such file or directory</Warn>;
 
-      const query = (name ?? '').replace(/\*/g, '').toLowerCase();
+      const query = name ?? '';
       const below = from.type === 'dir' ? walk(start) : [{ node: from, segments: start }];
-      const matches = below.filter(entry => entry.node.name.toLowerCase().includes(query)
+      const matches = below.filter(entry => nameMatches(entry.node.name, query)
         && (!kind || entry.node.type === kind) && entry.segments.length - start.length <= deepest);
       if (!matches.length) return <Dim>{query ? `find: no paths matched “${query}”.` : 'find: nothing there to list.'}</Dim>;
       // Each path starts with the folder as it was typed, so it can be read from here

@@ -8,7 +8,7 @@ import { commonPrefix, complete, ghostFor, menuStatus } from './complete';
 import { safetyReplyFor, type Helpline } from './crisis';
 import { readEndpoints } from './mood';
 import { Link } from './ui';
-import { buildTree, describe as describeNode, displayPath, getNode, resolvePath, root, walk } from './fs';
+import { buildTree, describe as describeNode, displayPath, getNode, nameMatches, resolvePath, root, walk } from './fs';
 
 // Keyed like the terminal keys each entry, so React's key warnings stay for real ones
 const renderPrinted = (printed: ReactNode[]) =>
@@ -382,6 +382,25 @@ describe('commands', () => {
     for (const line of ['tree -L 0', 'tree -L0 projects', 'tree -Lx']) expect(await run(line), line).toMatch(/^tree: -L: say how many levels/);
     expect(await run('tree -L2 projects')).toBe(await run('tree -L 2 projects'));
     expect(await run('head -n 0 README.md')).toBe('');
+  });
+
+  it('matches a pattern with wildcards against the whole name, as a shell does', async () => {
+    const { run } = shell();
+    const names = async (line: string) => (await run(line)).trim().split(/\s+/).map(path => path.split('/').pop());
+    expect(await names('find . -name "*mood*ai*"')).toContain('moodforecast-ai');
+    expect(await names('find . -name "?EADME.md" -maxdepth 1')).toEqual(['README.md']);
+    expect(new Set(await names('find . -name "q*.md"'))).toEqual(new Set(['questions.md']));
+    expect((await names('find "*.py"')).every(name => name?.endsWith('.py'))).toBe(true);
+    expect(await run('find . -name "eadme*"')).toMatch(/no paths matched “eadme\*”/);
+    // A plain word is still any part of a name, and a star alone is every name
+    expect(await names('find eadme')).toContain('README.md');
+    expect(await run('find . -name "*"')).toBe(await run('find .'));
+    for (const [name, pattern, fits] of [['aab', '*ab', true], ['abcabd', '*ab?', true], ['ab', 'a?b', false], ['ab', 'ab*', true], ['ab', '**', true], ['ab', 'b*', false]] as const) {
+      expect(nameMatches(name, pattern), `${name} ${pattern}`).toBe(fits);
+    }
+    const started = Date.now();
+    expect(nameMatches('a'.repeat(2000), '*a'.repeat(500) + 'b')).toBe(false);
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
