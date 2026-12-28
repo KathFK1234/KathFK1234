@@ -323,6 +323,12 @@ function readFile(command: string, cwd: string[], target: string, again = comman
   return { name: node.name, text: node.content };
 }
 
+/** The same where a command takes one of a few names. `theme amber please` is plain enough, so only a second name is refused. */
+function refuseSecond(command: string, args: string[], names: string[]): ReactNode {
+  const isName = (arg: string) => names.includes(arg.toLowerCase());
+  return isName(args[0] ?? '') && args.slice(1).some(isName) ? refuseExtra(command, args, args) : null;
+}
+
 function isFile(result: ReturnType<typeof readFile>): result is { name: string; text: string } {
   return typeof result === 'object' && result !== null && 'text' in result;
 }
@@ -1590,15 +1596,20 @@ export const commands: Command[] = [
     run: (args, ctx) => {
       const refused = refuseOption('history', args, 'c');
       if (refused) return refused;
-      if (args[0] === '-c') {
+      if (args.includes('-c')) {
         ctx.state.history.length = 0;
         return <Dim>history cleared. a fresh start.</Dim>;
       }
+      const operands = args.filter(arg => arg !== '--');
+      const extra = refuseExtra('history', args, operands);
+      if (extra) return extra;
+      const last = operands[0] ?? '';
+      if (last && !/^\d+$/.test(last)) return <><Warn>history: {last}: not a number of commands.</Warn> <Cmd>history 5</Cmd></>;
       if (!ctx.state.history.length) {
         return <Dim>history is empty. try a command and come back. bravery is a habit.</Dim>;
       }
       // `history 5` is the last five, under the numbers they have in the full list
-      const from = /^\d+$/.test(args[0] ?? '') ? Math.max(0, ctx.state.history.length - Number(args[0])) : 0;
+      const from = last ? Math.max(0, ctx.state.history.length - Number(last)) : 0;
       return ctx.state.history.map((entry, index) => index < from ? null : (
         <Fragment key={index}>
           <Dim>{String(index + 1).padStart(4)}</Dim>  {entry}{'\n'}
@@ -1627,6 +1638,8 @@ export const commands: Command[] = [
     completes: Object.keys(THEMES),
     run: (args, ctx) => {
       const name = (args[0] ?? '').toLowerCase();
+      const extra = refuseSecond('theme', args, Object.keys(THEMES));
+      if (extra) return extra;
       if (Object.hasOwn(THEMES, name)) {
         ctx.setPrefs({ theme: name as ThemeName });
         return <>theme set to <Accent>{name}</Accent>. <Dim>it will be remembered on this device.</Dim></>;
@@ -1652,6 +1665,8 @@ export const commands: Command[] = [
     completes: Object.keys(FONTS),
     run: (args, ctx) => {
       const name = (args[0] ?? '').toLowerCase();
+      const extra = refuseSecond('font', args, Object.keys(FONTS));
+      if (extra) return extra;
       if (Object.hasOwn(FONTS, name)) {
         ctx.setPrefs({ font: name as FontName });
         return <>font set to <Accent>{FONTS[name as FontName].label}</Accent>.</>;
@@ -1684,6 +1699,8 @@ export const commands: Command[] = [
           </>
         );
       }
+      const extra = refuseSecond('crt', args, ['on', 'off']);
+      if (extra) return extra;
       const on = asked ? asked === 'on' : !ctx.prefs.crt;
       ctx.setPrefs({ crt: on });
       return on ? <>scanlines <Accent>on</Accent>. <Dim>please do not degauss the visitor.</Dim></> : <>scanlines <Accent>off</Accent>.</>;
@@ -1711,8 +1728,11 @@ export const commands: Command[] = [
     group: 'system',
     usage: 'date [-u]',
     run: args => {
+      const refused = refuseOption('date', args, 'u');
+      if (refused) return refused;
+      if (args.some(arg => !arg.startsWith('-'))) return <><Warn>date: only the time right now here.</Warn> <Cmd>date</Cmd> <Cmd>date -u</Cmd></>;
       const now = new Date();
-      return refuseOption('date', args, 'u') ?? <Accent>{args.includes('-u') ? now.toUTCString() : now.toString()}</Accent>;
+      return <Accent>{args.includes('-u') ? now.toUTCString() : now.toString()}</Accent>;
     },
   },
   {

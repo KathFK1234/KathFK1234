@@ -450,6 +450,22 @@ describe('commands', () => {
     expect(await run('uname -s')).toBe('Linux');
   });
 
+  it('leaves no word after history, date, theme, font or crt unanswered', async () => {
+    const { ctx, run } = shell();
+    ctx.state.history.push('ls', 'pwd');
+    expect(await run('history abc')).toBe('history: abc: not a number of commands. history 5');
+    expect(await run('history 1 2')).toBe('history: one at a time here. start with history 1');
+    expect(await run('date tomorrow')).toBe('date: only the time right now here. date date -u');
+    const before = { ...ctx.prefs };
+    expect(await run('theme amber paper')).toBe('theme: one at a time here. start with theme amber');
+    expect(await run('font vt323 jetbrains')).toBe('font: one at a time here. start with font vt323');
+    expect(await run('crt on off')).toBe('crt: one at a time here. start with crt on');
+    expect(ctx.prefs).toEqual(before);
+    expect(await run('theme amber please')).toMatch(/theme set to amber/);
+    expect(await run('history 5 -c')).toMatch(/history cleared/);
+    expect(ctx.state.history).toEqual([]);
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [
