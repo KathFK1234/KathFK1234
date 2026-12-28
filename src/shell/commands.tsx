@@ -324,31 +324,28 @@ function isFile(result: ReturnType<typeof readFile>): result is { name: string; 
   return typeof result === 'object' && result !== null && 'text' in result;
 }
 
-/** `-n 5`, `-n5` or `-5`. `missing` is set when `-n` comes last, with no number after it. */
-function lineCount(args: string[]): { count: number; operands: string[]; missing: boolean } {
+/** `-n 5`, `-n5` or `-5`. `unusable` is set to what came after `-n` when that is not a number of lines ('' for nothing at all). */
+function lineCount(args: string[]): { count: number; operands: string[]; unusable?: string } {
   const operands: string[] = [];
   let count = 10;
-  let missing = false;
+  let unusable: string | undefined;
   const ask = (text: string) => {
-    const asked = Number(text);
-    count = Number.isInteger(asked) && asked >= 0 ? asked : 10;
+    if (/^\d+$/.test(text)) count = Number(text);
+    else unusable ??= text;
   };
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '-n') {
-      if (i + 1 >= args.length) missing = true;
-      else ask(args[++i]);
-    }
+    if (args[i] === '-n') ask(args[++i] ?? '');
     else if (args[i].startsWith('-n')) ask(args[i].slice(2));
     else if (/^-\d+$/.test(args[i])) count = Number(args[i].slice(1));
     else if (args[i] !== '--') operands.push(args[i]);
   }
-  return { count, operands, missing };
+  return { count, operands, unusable };
 }
 
-function missingCount(command: string, example: string): ReactNode {
+function refuseCount(command: string, unusable: string, example: string): ReactNode {
   return (
     <>
-      <Warn>{command}: option requires an argument -- n</Warn>{'\n'}
+      <Warn>{command}: {unusable ? `${unusable}: not a number of lines` : 'option requires an argument -- n'}</Warn>{'\n'}
       <Dim>say how many lines:</Dim> <Cmd>{example}</Cmd>
     </>
   );
@@ -1114,8 +1111,8 @@ export const commands: Command[] = [
     group: 'files',
     completes: 'paths',
     run: (args, ctx) => {
-      const { count, operands, missing } = lineCount(args);
-      if (missing) return missingCount('head', 'head -n 3 README.md');
+      const { count, operands, unusable } = lineCount(args);
+      if (unusable !== undefined) return refuseCount('head', unusable, 'head -n 3 README.md');
       const refused = refuseOption('head', operands, '');
       if (refused) return refused;
       if (!operands.length) {
@@ -1141,8 +1138,8 @@ export const commands: Command[] = [
     group: 'files',
     completes: 'paths',
     run: (args, ctx) => {
-      const { count, operands, missing } = lineCount(args);
-      if (missing) return missingCount('tail', 'tail -n 3 contact.txt');
+      const { count, operands, unusable } = lineCount(args);
+      if (unusable !== undefined) return refuseCount('tail', unusable, 'tail -n 3 contact.txt');
       const refused = refuseOption('tail', operands, '');
       if (refused) return refused;
       if (!operands.length) {
@@ -1279,7 +1276,11 @@ export const commands: Command[] = [
           if (type !== 'd' && type !== 'f') return <><Warn>find: -type: say d for folders or f for files.</Warn> <Cmd>find . -type d</Cmd></>;
           kind = type === 'd' ? 'dir' : 'file';
         }
-        else if (args[i] === '-name' || args[i] === '-iname') name = args[++i] ?? '';
+        else if (args[i] === '-name' || args[i] === '-iname') {
+          const option = args[i];
+          name = args[++i];
+          if (!name) return <><Warn>find: {option}: say which name to look for.</Warn> <Cmd>find . -name "*.py"</Cmd></>;
+        }
         else if (args[i] === '-maxdepth') {
           const levels = args[++i] ?? '';
           if (!/^\d+$/.test(levels)) return <><Warn>find: -maxdepth: say how many levels down to look.</Warn> <Cmd>find . -maxdepth 1</Cmd></>;
@@ -1330,12 +1331,10 @@ export const commands: Command[] = [
       let depth = 3;
       const rest: string[] = [];
       for (let i = 0; i < args.length; i++) {
-        const attached = /^-L(\d+)$/.exec(args[i]);
-        if (attached) depth = Math.max(1, Number(attached[1]) || 3);
-        else if (args[i] === '-L') {
-          const levels = args[++i] ?? '';
-          if (!/^\d+$/.test(levels)) return <><Warn>tree: -L: say how many levels down to draw.</Warn> <Cmd>tree -L 1</Cmd></>;
-          depth = Math.max(1, Number(levels) || 3);
+        if (args[i].startsWith('-L')) {
+          const levels = args[i].slice(2) || (args[++i] ?? '');
+          if (!/^0*[1-9]\d*$/.test(levels)) return <><Warn>tree: -L: say how many levels down to draw.</Warn> <Cmd>tree -L 1</Cmd></>;
+          depth = Number(levels);
         }
         else rest.push(args[i]);
       }

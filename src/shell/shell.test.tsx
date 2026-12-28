@@ -316,11 +316,6 @@ describe('commands', () => {
     expect((await run('head -n 1 README.md')).trim().split('\n')).toHaveLength(1);
     expect((await run('tail -2 contact.txt')).trim()).toMatch(/Email is the fastest route/);
     expect(await run('wc contact.txt')).toMatch(/contact\.txt$/);
-    // A count that is not a whole number, or is below zero, reads the usual ten lines
-    for (const bad of ['abc', '-3', '1.5']) {
-      expect(await run(`head -n ${bad} projects/kazi-hakika/README.md`), bad).toBe(await run('head projects/kazi-hakika/README.md'));
-      expect(await run(`tail -n ${bad} projects/kazi-hakika/README.md`), bad).toBe(await run('tail projects/kazi-hakika/README.md'));
-    }
     // The count may sit right against the -n
     const readme = 'projects/kazi-hakika/README.md';
     for (const command of ['head', 'tail']) {
@@ -372,6 +367,21 @@ describe('commands', () => {
     expect(await run('man 1 ls')).toBe(await run('man ls'));
     expect(await run('man 1')).toMatch(/^What manual page do you want/);
     expect(await run('which ls nothing vi')).toMatch(/^\/usr\/bin\/ls\s+which: no nothing in PATH\s+\/usr\/bin\/vim$/);
+  });
+
+  it('says when the value of an option cannot be used, rather than answering as if it was not there', async () => {
+    const { run } = shell();
+    for (const [line, value] of [
+      ['head -n abc README.md', 'abc'], ['head -nabc README.md', 'abc'], ['head -n -3 README.md', '-3'], ['tail -n +3 contact.txt', '+3'],
+      ['tail -n 1.5 contact.txt', '1.5'], ['head -n README.md', 'README.md'],
+    ]) {
+      const command = line.split(' ')[0];
+      expect(await run(line), line).toMatch(new RegExp(`^${command}: ${value.replace(/[+.]/g, '\\$&')}: not a number of lines\\s+say how many lines: ${command} -n 3 `));
+    }
+    for (const line of ['find . -name', 'find -iname ""']) expect(await run(line), line).toMatch(/^find: -i?name: say which name to look for\. find \. -name/);
+    for (const line of ['tree -L 0', 'tree -L0 projects', 'tree -Lx']) expect(await run(line), line).toMatch(/^tree: -L: say how many levels/);
+    expect(await run('tree -L2 projects')).toBe(await run('tree -L 2 projects'));
+    expect(await run('head -n 0 README.md')).toBe('');
   });
 
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
