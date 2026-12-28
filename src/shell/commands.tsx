@@ -242,10 +242,13 @@ function refuseOption(command: string, args: string[], known: string): ReactNode
 /** The same for a second file or folder where a command reads one: leaving it out unsaid would pass for a full answer. */
 function refuseExtra(command: string, args: string[], operands: string[]): ReactNode {
   if (operands.length < 2) return null;
-  const first = args.filter(arg => arg !== '--' && !operands.slice(1).includes(arg)).join(' ');
+  // The operands stand in `args` in the same order. Each one after the first is left out where it stands, not wherever
+  // its word appears: the first operand or the number after -n can be the same word.
+  let next = 0;
+  const first = args.filter(arg => arg !== operands[next] || next++ === 0);
   return (
     <>
-      <Warn>{command}: one at a time here.</Warn> <Dim>start with</Dim> <Cmd>{`${command} ${first}`}</Cmd>
+      <Warn>{command}: one at a time here.</Warn> <Dim>start with</Dim> <Cmd>{[command, ...first].join(' ')}</Cmd>
     </>
   );
 }
@@ -1024,11 +1027,12 @@ export const commands: Command[] = [
     completes: 'dirs',
     run: (args, ctx) => {
       const { state } = ctx;
-      const extra = refuseExtra('cd', args, args);
+      const operands = args.filter(arg => arg !== '--');
+      const extra = refuseExtra('cd', args, operands);
       if (extra) return extra;
-      const target = args[0] ?? '~';
+      const target = operands[0] ?? '~';
 
-      if (!args.length && state.cwd.length === 0) {
+      if (!operands.length && state.cwd.length === 0) {
         return (
           <>
             <Dim>home, sweet home. somewhere to go:</Dim>{' '}

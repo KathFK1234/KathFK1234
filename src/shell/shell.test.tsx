@@ -348,6 +348,20 @@ describe('commands', () => {
     expect(await run('tree -L10')).toBe(await run('tree -L 10'));
   });
 
+  it('starts a line for two files with a command that works, even when a word comes twice', async () => {
+    const { ctx, run } = shell();
+    for (const [line, first] of [
+      ['ls notes notes', 'ls notes'], ['head -n 2 README.md 2', 'head -n 2 README.md'], ['tail contact.txt -n 2 2', 'tail contact.txt -n 2'],
+      ['tree -L 2 projects 2', 'tree -L 2 projects'], ['cd notes notes', 'cd notes'], ['ls -- notes research', 'ls -- notes'],
+    ]) {
+      expect(await run(line), line).toBe(`${line.split(' ')[0]}: one at a time here. start with ${first}`);
+      expect(await run(first), first).not.toMatch(/one at a time|No such file|not an option/);
+      ctx.state.cwd = [];
+    }
+    await run('cd -- projects');
+    expect(ctx.state.cwd).toEqual(['projects']);
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [
