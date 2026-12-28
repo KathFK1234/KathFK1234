@@ -425,6 +425,17 @@ describe('commands', () => {
     expect(await run('ll projects')).toContain('moodforecast-ai');
   });
 
+  it('takes "third" for exploring, not hiring, and a number with a full stop for the number', async () => {
+    const { ctx, run } = shell();
+    for (const [answer, reply] of [
+      ['the third one', 'explorer mode'], ['third', 'explorer mode'], ['3.', 'explorer mode'], ['2.', 'collaboration profile'], ['1)', 'hiring profile'],
+      ['we are hiring', 'hiring profile'], ['a job', 'hiring profile'], ['12', 'explorer mode'],
+    ]) {
+      ctx.state.mode = 'whoami';
+      expect(await run(answer), answer).toContain(reply);
+    }
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [

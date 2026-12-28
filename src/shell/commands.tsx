@@ -2033,7 +2033,8 @@ export function commandNames(includeHidden = true): string[] {
 function whoamiAnswer(answer: string): ReactNode {
   const text = answer.trim().toLowerCase();
 
-  if (text === '1' || /hir|job|recruit/.test(text)) {
+  // From the start of a word: there is a "hir" in third, too
+  if (/^1\b/.test(text) || /\bhir|\bjob|recruit/.test(text)) {
     return (
       <>
         <Accent>hiring profile</Accent>{'\n'}
@@ -2056,7 +2057,7 @@ function whoamiAnswer(answer: string): ReactNode {
     );
   }
 
-  if (text === '2' || /collab|build|partner/.test(text)) {
+  if (/^2\b/.test(text) || /collab|build|partner/.test(text)) {
     return (
       <>
         <Accent>collaboration profile</Accent>{'\n'}
