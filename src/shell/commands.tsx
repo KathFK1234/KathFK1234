@@ -1398,7 +1398,10 @@ export const commands: Command[] = [
       const asked = (args[0] ?? '').toLowerCase();
       // `kazi-hakika` and `kazi hakika` are the link kazihakika
       const target = linkNamed(asked) ?? linkNamed(args.join('')) ?? asked;
+      // `open github now` is plain enough; a later word that could be opened as well is not left out unsaid
+      const more = args.slice(1).some(word => linkNamed(word) || resolvePath(ctx.state.cwd, word));
       if (Object.hasOwn(LINKS, target)) {
+        if (more) return refuseExtra('open', args, args);
         const url = LINKS[target as keyof typeof LINKS];
         if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener,noreferrer');
         return (
@@ -1409,6 +1412,7 @@ export const commands: Command[] = [
       }
       const segments = target ? resolvePath(ctx.state.cwd, args[0]) : null;
       const node = segments && getNode(segments);
+      if (node && more) return refuseExtra('open', args, args);
       if (node?.type === 'file') return <FileText name={node.name} text={node.content} />;
       if (node?.type === 'dir') {
         return (
@@ -1470,7 +1474,9 @@ export const commands: Command[] = [
     usage: 'man <command>',
     group: 'system',
     completes: 'commands',
-    run: args => {
+    run: asked => {
+      // `man 1 ls`: every manual here is in section 1
+      const args = /^\d$/.test(asked[0]) ? asked.slice(1) : asked;
       const name = (args[0] ?? '').toLowerCase();
       if (!name) {
         const picks = commands
@@ -1512,6 +1518,9 @@ export const commands: Command[] = [
           </>
         );
       }
+
+      const extra = refuseExtra('man', args, args);
+      if (extra) return extra;
 
       // Its neighbours in `help`, so one manual leads to the next.
       const group = commands.filter(other => other.group === command.group && !other.hidden);
@@ -1736,7 +1745,7 @@ export const commands: Command[] = [
   {
     name: 'which',
     summary: 'locate a command',
-    usage: 'which command',
+    usage: 'which command ...',
     group: 'system',
     hidden: true,
     completes: 'commands',
@@ -1748,8 +1757,15 @@ export const commands: Command[] = [
           </>
         );
       }
-      const command = findCommand(args[0].toLowerCase());
-      return command ? `/usr/bin/${command.name}` : <Warn>which: no {args[0]} in PATH</Warn>;
+      return args.map((name, index) => {
+        const command = findCommand(name.toLowerCase());
+        return (
+          <Fragment key={index}>
+            {index ? '\n' : null}
+            {command ? `/usr/bin/${command.name}` : <Warn>which: no {name} in PATH</Warn>}
+          </Fragment>
+        );
+      });
     },
   },
   {

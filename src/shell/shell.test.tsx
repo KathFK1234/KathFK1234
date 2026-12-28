@@ -362,6 +362,18 @@ describe('commands', () => {
     expect(ctx.state.cwd).toEqual(['projects']);
   });
 
+  it('answers for every word given to open, man and which, or says it takes one', async () => {
+    const { run } = shell();
+    expect(await run('open github linkedin')).toBe('open: one at a time here. start with open github');
+    expect(await run('open README.md contact.txt')).toBe('open: one at a time here. start with open README.md');
+    expect(await run('open kazi hakika')).toContain('opening kazihakika');
+    expect(await run('open healing hive')).toContain('notes: cat ~/projects/healing-hive/README.md');
+    expect(await run('man ls cat')).toBe('man: one at a time here. start with man ls');
+    expect(await run('man 1 ls')).toBe(await run('man ls'));
+    expect(await run('man 1')).toMatch(/^What manual page do you want/);
+    expect(await run('which ls nothing vi')).toMatch(/^\/usr\/bin\/ls\s+which: no nothing in PATH\s+\/usr\/bin\/vim$/);
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [
