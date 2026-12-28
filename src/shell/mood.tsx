@@ -1154,8 +1154,18 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   if (inAt > 0 && inAt < words.length - 1) {
     return plan(words.slice(0, inAt).join(' '), words.slice(inAt + 1).join(' '), ctx);
   }
-  const split = words.findIndex(word => /^(vs\.?|versus)$/i.test(word));
+  const isVersus = (word: string) => /^(vs\.?|versus)$/i.test(word);
+  const split = words.findIndex(isVersus);
   if (split >= 0) {
+    const third = words.findIndex((word, index) => index > split && isVersus(word));
+    // "nairobi vs tokyo vs cairo": one pair at a time, not a place called "tokyo vs cairo"
+    if (third > split + 1 && split > 0) {
+      return (
+        <>
+          <Warn>mood vs: two places at a time.</Warn> <Dim>start with</Dim> <Cmd>{`mood ${words.slice(0, third).join(' ')}`}</Cmd>
+        </>
+      );
+    }
     const pair: [string, string] = [words.slice(0, split).join(' '), words.slice(split + 1).join(' ')];
     if (pair[0] && pair[1]) return versus(pair, ctx);
     const known = pair[0] || pair[1];

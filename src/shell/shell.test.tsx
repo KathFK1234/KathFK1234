@@ -1136,6 +1136,14 @@ describe('mood', () => {
     expect(await run('mood nairobi vs')).toMatch(/takes two places.*mood nairobi vs [a-z]/s);
   });
 
+  it('compares one pair when three places are named, and says so', async () => {
+    const calls = serve({});
+    expect(await shell().run('mood nairobi vs cape town versus cairo')).toBe('mood vs: two places at a time. start with mood nairobi vs cape town');
+    expect(await shell().run('mood nairobi vs tokyo vs')).toContain('start with mood nairobi vs tokyo');
+    expect(await shell().run('mood vs vs')).toMatch(/takes two places/);
+    expect(calls).toEqual([]);
+  });
+
   it('lists what the service offers and uses endpoints it was never told about', async () => {
     const location = { name: 'location', in: 'path', required: true };
     const openapi = {
