@@ -436,6 +436,20 @@ describe('commands', () => {
     }
   });
 
+  it('refuses the options history, date and uname do not have, and does what the others ask', async () => {
+    const { ctx, run } = shell();
+    for (const [line, option] of [['history -d 3', '-d'], ['date -I', '-I'], ['date --utc', '--utc'], ['uname -r', '-r']]) {
+      const command = line.split(' ')[0];
+      expect(await run(line), line).toBe(`${command}: ${option}: not an option here. what it takes: man ${command}`);
+    }
+    ctx.state.history.push('ls', 'pwd', 'help');
+    expect((await run('history 2')).trim().split(/\s*\n\s*/)).toEqual(['2  pwd', '3  help']);
+    expect(await run('history 99')).toBe(await run('history'));
+    expect(await run('date -u')).toMatch(/GMT$/);
+    expect(await run('uname -a')).toMatch(/x86_64/);
+    expect(await run('uname -s')).toBe('Linux');
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [

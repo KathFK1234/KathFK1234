@@ -1585,9 +1585,11 @@ export const commands: Command[] = [
   {
     name: 'history',
     summary: 'show the commands you have explored (history -c clears)',
-    usage: 'history [-c]',
+    usage: 'history [-c] [how many]',
     group: 'system',
     run: (args, ctx) => {
+      const refused = refuseOption('history', args, 'c');
+      if (refused) return refused;
       if (args[0] === '-c') {
         ctx.state.history.length = 0;
         return <Dim>history cleared. a fresh start.</Dim>;
@@ -1595,7 +1597,9 @@ export const commands: Command[] = [
       if (!ctx.state.history.length) {
         return <Dim>history is empty. try a command and come back. bravery is a habit.</Dim>;
       }
-      return ctx.state.history.map((entry, index) => (
+      // `history 5` is the last five, under the numbers they have in the full list
+      const from = /^\d+$/.test(args[0] ?? '') ? Math.max(0, ctx.state.history.length - Number(args[0])) : 0;
+      return ctx.state.history.map((entry, index) => index < from ? null : (
         <Fragment key={index}>
           <Dim>{String(index + 1).padStart(4)}</Dim>  {entry}{'\n'}
         </Fragment>
@@ -1705,14 +1709,18 @@ export const commands: Command[] = [
     name: 'date',
     summary: 'print the current timestamp',
     group: 'system',
-    run: () => <Accent>{new Date().toString()}</Accent>,
+    usage: 'date [-u]',
+    run: args => {
+      const now = new Date();
+      return refuseOption('date', args, 'u') ?? <Accent>{args.includes('-u') ? now.toUTCString() : now.toString()}</Accent>;
+    },
   },
   {
     name: 'uname',
     summary: 'reveal the machine identity',
     usage: 'uname [-a]',
     group: 'system',
-    run: args => (args.includes('-a') ? 'Linux katheu 6.8.0-52-generic x86_64 GNU/Linux' : 'Linux'),
+    run: args => refuseOption('uname', args, 'as') ?? (args.some(arg => /^-.*a/.test(arg)) ? 'Linux katheu 6.8.0-52-generic x86_64 GNU/Linux' : 'Linux'),
   },
   {
     name: 'hostname',
@@ -1964,7 +1972,8 @@ export const EXAMPLES: Record<string, string[]> = {
   open: ['open github', 'open linkedin', 'open moodforecast'],
   man: ['man mood', 'man grep', 'man man'],
   updates: ['updates', 'updates healing-hive', 'updates moodforecast-ai'],
-  history: ['history', 'history -c'],
+  date: ['date', 'date -u'],
+  history: ['history', 'history 5', 'history -c'],
   theme: ['theme', 'theme amber', 'theme matrix', 'theme paper'],
   font: ['font', 'font vt323', 'font jetbrains'],
   crt: ['crt on', 'crt off'],
