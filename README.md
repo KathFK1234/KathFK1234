@@ -111,11 +111,11 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#d28e05", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#9887ef"}}}%%
 pie title Share of code across my repositories
-    "Python · 46.4%" : 2574.5
-    "TypeScript · 26.0%" : 1440.6
-    "JavaScript · 17.3%" : 958.8
-    "CSS · 6.5%" : 359.5
-    "HTML · 2.6%" : 143.7
+    "Python · 46.9%" : 2703.6
+    "TypeScript · 26.4%" : 1519.9
+    "JavaScript · 16.6%" : 958.8
+    "CSS · 6.2%" : 359.9
+    "HTML · 2.5%" : 143.7
     "C · 1.1%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
@@ -208,7 +208,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Kazi Hakika | 2026-12-29 | Keep room to type with text twice as large |
+| Kazi Hakika | 2026-12-29 | Get the chat on /ask to its first answer sooner |
 | Healing Hive | 2026-12-28 | Update vite to 8.4.5 |
 | MoodForecast AI | 2026-12-28 | Update Starlette to 1.11.2 |
 | Murengeti Lab System | 2026-12-28 | Upgrade: vite 8.4.4 -&gt; 8.4.5 |
