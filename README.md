@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-28</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-29</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,12 +111,12 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#d28e05", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#9887ef"}}}%%
 pie title Share of code across my repositories
-    "Python · 47.6%" : 2564.9
-    "TypeScript · 23.9%" : 1287.8
-    "JavaScript · 17.8%" : 958.5
-    "CSS · 6.6%" : 357.1
-    "HTML · 2.7%" : 143.7
-    "C · 1.2%" : 62.7
+    "Python · 46.9%" : 2568.9
+    "TypeScript · 25.2%" : 1380.3
+    "JavaScript · 17.5%" : 958.5
+    "CSS · 6.5%" : 358.1
+    "HTML · 2.6%" : 143.7
+    "C · 1.1%" : 62.7
     "Ruby · 0.2%" : 10.1
 ```
 <!-- languages:end -->
@@ -211,7 +211,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 | Healing Hive | 2026-12-28 | Update vite to 8.4.5 |
 | MoodForecast AI | 2026-12-28 | Update Starlette to 1.11.2 |
 | Murengeti Lab System | 2026-12-28 | Upgrade: vite 8.4.4 -&gt; 8.4.5 |
-| Kazi Hakika | 2026-12-28 | Add an evaluation of the chats |
+| Kazi Hakika | 2026-12-28 | Keep clear of a phone's notch and home bar |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

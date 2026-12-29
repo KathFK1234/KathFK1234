@@ -188,55 +188,55 @@
       "team": false,
       "started": "2026-11-20",
       "updated": "2026-12-28",
-      "commits": 406,
+      "commits": 422,
       "recent": [
         {
           "date": "2026-12-28",
-          "subject": "Add an evaluation of the chats"
+          "subject": "Keep clear of a phone's notch and home bar"
         },
         {
           "date": "2026-12-28",
-          "subject": "Drop an unsent question when someone signs out"
+          "subject": "Keep very large text on a phone inside the page"
         },
         {
           "date": "2026-12-28",
-          "subject": "Put the chat on the tracker behind a switch of its own"
+          "subject": "Suggest a question the board can answer"
         },
         {
           "date": "2026-12-28",
-          "subject": "Upgrade AI Connect to 0.1.28"
+          "subject": "Let a question lose its draft mark once it has been read"
         },
         {
           "date": "2026-12-28",
-          "subject": "Show Home, the list and the new menu in the README"
+          "subject": "Stop attempts in Kiswahili to override the instructions"
         },
         {
           "date": "2026-12-28",
-          "subject": "Mention Dira to people connecting an app only while it is on"
+          "subject": "Point to where the scratch site is explained"
         },
         {
           "date": "2026-12-28",
-          "subject": "Bring the Connect page up to date, with copy buttons"
+          "subject": "Show the chat on the tracker in the README"
         },
         {
           "date": "2026-12-28",
-          "subject": "Keep Home's Try again button, and its focus, until there is an answer"
+          "subject": "Fail an evaluated change that empties something, and stop without a price"
         },
         {
           "date": "2026-12-28",
-          "subject": "Let the page's slide be seen when the side menu folds"
+          "subject": "Show no half ids on the narrowest phones, and a shorter hint"
         },
         {
           "date": "2026-12-28",
-          "subject": "Upgrade fastapi to 0.168.4"
+          "subject": "Bring a conversation back only once the server has said who is there"
         },
         {
           "date": "2026-12-28",
-          "subject": "Let the tests wait for the page title"
+          "subject": "Say plainly when a change would clear a deadline or the pay"
         },
         {
           "date": "2026-12-28",
-          "subject": "Add a little calm movement, and a loading mark of our own"
+          "subject": "Ignore an answer about the sign-in that comes too late"
         }
       ]
     },
