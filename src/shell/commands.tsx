@@ -632,8 +632,9 @@ export const commands: Command[] = [
         <Accent>Kazi Hakika</Accent> — a free job-application tracker, a public “Is this job real?” checker and a
         shared board of checked roles, built first for tech job seekers in Kenya (kazi hakika is Kiswahili for
         “verified work”). The checks are written rules with no AI, the same for everyone, and nothing pasted is kept.
-        A context pack to paste into any chatbot lets a person’s own AI coach them; a connector for Claude and ChatGPT
-        is built but not on yet. Each person’s applications stay private, enforced by the database as well as the code;
+        The app runs no AI model of its own. A person’s own AI account answers in two chats, one about the board and one
+        on their tracker, where every change waits for their approval; Claude or ChatGPT can be connected with only the
+        permissions they tick; and a context pack works in any chatbot. Each person’s applications stay private, enforced by the database as well as the code;
         it never applies for anyone or promises a job, and every cost has a hard cap. In early development. <Link href={LINKS.kazihakika} of="Kazi Hakika">live</Link> ·{' '}
         {sourceOf('kazi-hakika')} ·{' '}
         <Cmd>cat projects/kazi-hakika/README.md</Cmd>

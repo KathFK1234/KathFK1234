@@ -1516,12 +1516,14 @@ describe('updates', () => {
     const { run } = shell();
     const output = (await run('projects')).replace(/\s+/g, ' ');
     expect(output).toContain('a public “Is this job real?” checker and a shared board of checked roles');
-    expect(output).toContain('a connector for Claude and ChatGPT is built but not on yet');
+    expect(output).toContain('Claude or ChatGPT can be connected with only the permissions they tick');
+    expect(output).toContain('every change waits for their approval');
     expect(output).not.toMatch(/\bdira\b/i);
-    // The note names the features that are built and off, and must say so until they are on
+    // The note names what is built and off, and must say so until it is on
     const note = (await run('cat projects/kazi-hakika/README.md')).replace(/\s+/g, ' ');
-    expect(note).toContain('a connector for Claude and ChatGPT, and Dira, opt-in career check-ins and a career map: both built, and switched off for now');
-    expect(note).toContain('A connector is built too, and switched off: no app can connect');
+    expect(note).toContain('Dira, opt-in career check-ins and a career map: built, and switched off for now');
+    expect(note).not.toMatch(/connector is built|no app can connect|no moderator can overrule/);
+    expect(note).toContain('nothing happens until you approve it');
     expect(note).toContain('only reading the tracker starts ticked');
     expect(note).not.toContain('can untick');
   });

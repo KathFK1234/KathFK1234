@@ -187,7 +187,7 @@ Built at Chakula (now Nawiri) with Ben and Emmanuel · source is private
 
 ### Kazi Hakika
 
-A free job-application tracker for tech job seekers in Kenya, with a public "Is this job real?" checker and a shared board of checked roles; *kazi hakika* is Kiswahili for "verified work". The checks are written rules with no AI, and the database itself keeps each person's applications private. A context pack lets your own chatbot coach you; a connector for Claude and ChatGPT is built but not on yet. In early development.
+A free job-application tracker for tech job seekers in Kenya, with a public "Is this job real?" checker and a shared board of checked roles; *kazi hakika* is Kiswahili for "verified work". The checks are written rules with no AI, and the database itself keeps each person's applications private. It runs no AI model of its own: ask about the board or your own tracker through an AI account you already have, approving every change it makes, or connect Claude or ChatGPT with only the permissions you tick. In early development.
 
 `Python` `FastAPI` `PostgreSQL` `React` `TypeScript` `Railway`
 
