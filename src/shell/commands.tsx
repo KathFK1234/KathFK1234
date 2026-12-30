@@ -1611,11 +1611,11 @@ export const commands: Command[] = [
     run: (args, ctx) => {
       const refused = refuseOption('history', args, 'c');
       if (refused) return refused;
-      if (args.includes('-c')) {
+      const { flags, operands } = splitFlags(args);
+      if (flags.includes('c')) {
         ctx.state.history.length = 0;
         return <Dim>history cleared. a fresh start.</Dim>;
       }
-      const operands = args.filter(arg => arg !== '--');
       const extra = refuseExtra('history', args, operands);
       if (extra) return extra;
       const last = operands[0] ?? '';
@@ -1745,9 +1745,10 @@ export const commands: Command[] = [
     run: args => {
       const refused = refuseOption('date', args, 'u');
       if (refused) return refused;
-      if (args.some(arg => !arg.startsWith('-'))) return <><Warn>date: only the time right now here.</Warn> <Cmd>date</Cmd> <Cmd>date -u</Cmd></>;
+      const { flags, operands } = splitFlags(args);
+      if (operands.length) return <><Warn>date: only the time right now here.</Warn> <Cmd>date</Cmd> <Cmd>date -u</Cmd></>;
       const now = new Date();
-      return <Accent>{args.includes('-u') ? now.toUTCString() : now.toString()}</Accent>;
+      return <Accent>{flags.includes('u') ? now.toUTCString() : now.toString()}</Accent>;
     },
   },
   {

@@ -499,6 +499,17 @@ describe('commands', () => {
     expect(walk([]).filter(({ node }) => /[[\]{}\\]/.test(node.name))).toEqual([]);
   });
 
+  it('reads the options of history and date as every other command does', async () => {
+    const { ctx, run } = shell();
+    expect(await run('date -uu')).toMatch(/GMT$/);
+    expect(await run('date -- -u')).toMatch(/^date: only the time right now/);
+    ctx.state.history.push('ls');
+    expect(await run('history -- -c')).toBe('history: -c: not a number of commands. history 5');
+    expect(ctx.state.history).toEqual(['ls']);
+    expect(await run('history -cc')).toMatch(/history cleared/);
+    expect(ctx.state.history).toEqual([]);
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [
