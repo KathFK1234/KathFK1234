@@ -1095,7 +1095,8 @@ class WritingTheToolbox(unittest.TestCase):
         self.assertEqual(len(colours), 8)
         self.assertEqual(len(set(colours.values())), 8)
         self.assertEqual(colours["Other"], languages.OTHER_COLOUR)
-        self.assertEqual(len(self.chart_colours({f"Lang{n}": 9 - n for n in range(8)})[1]), 8)
+        # Exactly as many languages as colours: each keeps its own name
+        self.assertEqual(list(self.chart_colours({f"Lang{n}": 9 - n for n in range(8)})[1]), [f"Lang{n}" for n in range(8)])
         self.assertNotIn("Empty", self.chart_colours({"Python": 2, "Empty": 0})[1])
 
     def test_every_chart_colour_stands_out_on_github_in_light_and_dark(self):
