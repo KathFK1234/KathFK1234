@@ -491,6 +491,14 @@ describe('commands', () => {
     }
   });
 
+  it('says find has no [ ] or { } patterns, rather than that nothing matched', async () => {
+    const { run } = shell();
+    for (const line of ['find . -name "[a-c]*"', 'find "*.{md,py}"', 'find . -name "\\*"']) {
+      expect(await run(line), line).toMatch(/^find: only \* and \? stand for other letters here\. find \. -name/);
+    }
+    expect(walk([]).filter(({ node }) => /[[\]{}\\]/.test(node.name))).toEqual([]);
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [

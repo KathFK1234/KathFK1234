@@ -1327,6 +1327,10 @@ export const commands: Command[] = [
         names.push(...(isFolder ? operands.slice(1) : operands));
         if (!isFolder) folder = '.';
       }
+      // No name here holds one of these, so "no paths matched" would pass for an answer to `[a-c]*`
+      if (names.some(name => /[[\]{}\\]/.test(name))) {
+        return <><Warn>find: only * and ? stand for other letters here.</Warn> <Cmd>find . -name "*.py"</Cmd></>;
+      }
       const start = resolvePath(ctx.state.cwd, folder);
       const from = start && getNode(start);
       if (!start || !from) return <Warn>find: {folder}: No such file or directory</Warn>;
