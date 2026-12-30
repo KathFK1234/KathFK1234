@@ -1208,6 +1208,13 @@ describe('mood', () => {
     expect(calls).toEqual([]);
   });
 
+  it('never suggests half a line when vs stands where a place belongs', async () => {
+    serve({});
+    for (const line of ['mood nairobi vs vs tokyo', 'mood week vs tokyo', 'mood picnic in vs tokyo']) {
+      expect(await shell().run(line), line).not.toContain('start with');
+    }
+  });
+
   it('compares one pair when three places are named, and says so', async () => {
     const calls = serve({});
     expect(await shell().run('mood nairobi vs cape town versus cairo')).toBe('mood vs: two places at a time. start with mood nairobi vs cape town');
