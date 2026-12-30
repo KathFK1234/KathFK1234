@@ -1103,7 +1103,7 @@ export async function mood(args: string[], ctx: Ctx): Promise<ReactNode> {
 
 async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   const session = ctx.state.mood;
-  const words = args.filter(Boolean);
+  const words = args.map(word => word.trim()).filter(Boolean);
   // "mood in nairobi", "mood for tokyo": the first word is not part of the place.
   if (words.length > 1 && BEFORE_PLACE.test(words[0])) words.shift();
   // Every use starts by asking the service what it offers (once per visit), so
@@ -1120,6 +1120,19 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   const asksForPlace = first === 'week' || found.some(candidate => candidate.name === first && isPlace(candidate));
   if (asksForPlace && words.length > 2 && BEFORE_PLACE.test(words[1])) words.splice(1, 1);
   const rest = words.slice(1).join(' ');
+  const isVersus = (word: string) => /^(vs\.?|versus)$/i.test(word);
+  const split = words.findIndex(isVersus);
+  const aboutWeek = first === 'week' || first === 'forecast';
+  const inAt = words.findIndex((word, index) => index > 0 && word.toLowerCase() === 'in');
+  // Only two readings can be put side by side. "week nairobi vs tokyo" is not the week in a place called "nairobi vs tokyo"
+  if (split > 1 && (asksForPlace || aboutWeek || (inAt > 0 && inAt < split - 1))) {
+    return (
+      <>
+        <Warn>mood vs: it compares how two places feel right now, and nothing else.</Warn> <Dim>start with</Dim>{' '}
+        <Cmd>{`mood ${words.slice(0, split).join(' ')}`}</Cmd>
+      </>
+    );
+  }
   if (words.length === 1 && (first === 'api' || first === 'features')) return api(session);
 
   if (rest) {
@@ -1129,7 +1142,6 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
     if (endpoint?.name === 'activities') return ideas(rest, ctx);
     if (endpoint && !(endpoint.name in BUILT_IN)) return other(endpoint, words.slice(1), ctx);
   }
-  const aboutWeek = first === 'week' || first === 'forecast';
   // Endpoints that are not about one place: `mood activities`, `mood locations nai`.
   const general = found.find(candidate => candidate.name === first && !isPlace(candidate));
   if (general && (!rest || !found.some(candidate => candidate.name === first && isPlace(candidate)))) {
@@ -1150,12 +1162,9 @@ async function answer(args: string[], ctx: Ctx): Promise<ReactNode> {
   if (aboutWeek) return rest ? week(rest, ctx) : whichPlace(first, 'mood week', session);
 
   // "picnic in cape town", "can i go for a run in kigali"
-  const inAt = words.findIndex((word, index) => index > 0 && word.toLowerCase() === 'in');
   if (inAt > 0 && inAt < words.length - 1) {
     return plan(words.slice(0, inAt).join(' '), words.slice(inAt + 1).join(' '), ctx);
   }
-  const isVersus = (word: string) => /^(vs\.?|versus)$/i.test(word);
-  const split = words.findIndex(isVersus);
   if (split >= 0) {
     const third = words.findIndex((word, index) => index > split && isVersus(word));
     // "nairobi vs tokyo vs cairo": one pair at a time, not a place called "tokyo vs cairo"

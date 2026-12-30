@@ -1196,6 +1196,18 @@ describe('mood', () => {
     expect(await run('mood nairobi vs')).toMatch(/takes two places.*mood nairobi vs [a-z]/s);
   });
 
+  it('says vs is for how two places feel now, rather than look both up as one place', async () => {
+    const calls = serve({});
+    for (const [line, first] of [
+      ['mood week nairobi vs tokyo', 'mood week nairobi'], ['mood forecast cape town versus cairo', 'mood forecast cape town'],
+      ['mood activities mombasa vs lamu', 'mood activities mombasa'], ['mood picnic in nairobi vs. tokyo', 'mood picnic in nairobi'],
+    ]) {
+      expect(await shell().run(line), line).toBe(`mood vs: it compares how two places feel right now, and nothing else. start with ${first}`);
+    }
+    expect(await shell().run('mood "  "')).toMatch(/It needs a place/);
+    expect(calls).toEqual([]);
+  });
+
   it('compares one pair when three places are named, and says so', async () => {
     const calls = serve({});
     expect(await shell().run('mood nairobi vs cape town versus cairo')).toBe('mood vs: two places at a time. start with mood nairobi vs cape town');
