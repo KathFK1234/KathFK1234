@@ -1098,6 +1098,17 @@ class WritingTheToolbox(unittest.TestCase):
         self.assertEqual(len(self.chart_colours({f"Lang{n}": 9 - n for n in range(8)})[1]), 8)
         self.assertNotIn("Empty", self.chart_colours({"Python": 2, "Empty": 0})[1])
 
+    def test_every_chart_colour_stands_out_on_github_in_light_and_dark(self):
+        def light(colour):
+            red, green, blue = ((c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+                                for c in (int(colour[at:at + 2], 16) / 255 for at in (1, 3, 5)))
+            return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+        for colour in (*languages.CHART_COLOURS, languages.OTHER_COLOUR):
+            for page in ("#ffffff", "#0d1117"):
+                dark, bright = sorted((light(colour), light(page)))
+                self.assertGreaterEqual((bright + 0.05) / (dark + 0.05), 3, f"{colour} on {page}")
+
     def test_tools_are_grouped_with_the_most_used_first(self):
         self.assertEqual(self.fetcher.tools_by_category(), [("Backend", ["FastAPI", "Django"]), ("Testing", ["pytest"])])
 

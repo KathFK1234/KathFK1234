@@ -109,7 +109,7 @@ flowchart TD
 HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 
 ```mermaid
-%%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#d28e05", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#9887ef"}}}%%
+%%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#c58505", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#ec4647"}}}%%
 pie title Share of code across my repositories
     "Python · 46.9%" : 2703.6
     "TypeScript · 26.4%" : 1519.9

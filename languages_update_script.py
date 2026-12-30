@@ -147,9 +147,9 @@ LANGUAGE_ICONS = {
 }
 
 # Pie slices, in the order they are given out. Neighbours are told apart with colour-blind sight too, and
-# every one is clear on GitHub's white and near-black pages. The languages here keep their colour whatever
+# every one has a contrast of at least 3:1 with GitHub's white and near-black pages (WCAG 1.4.11). The languages here keep their colour whatever
 # their share; any other takes the first one free.
-CHART_COLOURS = ["#257de0", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#008a17", "#9887ef", "#ec4647"]
+CHART_COLOURS = ["#257de0", "#e76624", "#00a888", "#c58505", "#e24d8b", "#008a17", "#ec4647", "#a83084"]
 CHART_LANGUAGES = ["Python", "TypeScript", "JavaScript", "CSS", "HTML", "C", "Ruby"]
 OTHER_COLOUR = "#7d8590"
 
