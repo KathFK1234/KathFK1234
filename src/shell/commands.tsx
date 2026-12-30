@@ -216,6 +216,12 @@ export function tokenize(line: string): string[] {
   return tokens;
 }
 
+/** A word as it has to be typed to be read as one word again: `my file` needs its quotes back. */
+function quoted(word: string): string {
+  if (/^[^\s"'|;&<>]+$/.test(word)) return word;
+  return word.includes('"') ? `'${word}'` : `"${word}"`;
+}
+
 function splitFlags(args: string[]): { flags: string; operands: string[] } {
   const operands: string[] = [];
   let flags = '';
@@ -251,7 +257,7 @@ function refuseExtra(command: string, args: string[], operands: string[]): React
   const first = args.filter(arg => arg !== operands[next] || next++ === 0);
   return (
     <>
-      <Warn>{command}: one at a time here.</Warn> <Dim>start with</Dim> <Cmd>{[command, ...first].join(' ')}</Cmd>
+      <Warn>{command}: one at a time here.</Warn> <Dim>start with</Dim> <Cmd>{[command, ...first.map(quoted)].join(' ')}</Cmd>
     </>
   );
 }
@@ -1221,7 +1227,7 @@ export const commands: Command[] = [
         );
       }
       if (operands.length > 2) {
-        return <><Warn>grep: one word or phrase, in one place.</Warn> <Dim>quotes keep a phrase together:</Dim> <Cmd>{`grep "${operands.join(' ')}"`}</Cmd></>;
+        return <><Warn>grep: one word or phrase, in one place.</Warn> <Dim>quotes keep a phrase together:</Dim> <Cmd>{`grep ${quoted(operands.join(' '))}`}</Cmd></>;
       }
       const base = resolvePath(ctx.state.cwd, target);
       const baseNode = base && getNode(base);

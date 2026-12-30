@@ -478,6 +478,19 @@ describe('commands', () => {
     expect(await run('find notes projects -name "*.md"')).toMatch(/^find: one at a time here\. start with find notes -name /);
   });
 
+  it('keeps the quotes in the line it suggests, so the line can be run as it stands', async () => {
+    const { run } = shell();
+    for (const [line, first] of [
+      ['ls "a b" c', 'ls "a b"'], ['cd \'a "b\' c', 'cd \'a "b\''], ['head -n 3 "a;b" c', 'head -n 3 "a;b"'], ['cat -n "a b"', ''],
+      ['find notes research -name "* v2*"', 'find notes -name "* v2*"'], ['grep a b c', 'grep "a b c"'], ['grep \'a"b\' c d', 'grep \'a"b c d\''],
+    ]) {
+      const said = (await run(line)).replaceAll('&quot;', '"').replaceAll('&#x27;', "'");
+      if (!first) { expect(said).toMatch(/No such file/); continue; }
+      expect(said.endsWith(` ${first}`), said).toBe(true);
+      expect(await run(first), first).not.toMatch(/one at a time|one word or phrase|not wired up/);
+    }
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [
