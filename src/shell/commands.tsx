@@ -1281,7 +1281,7 @@ export const commands: Command[] = [
     group: 'files',
     run: (args, ctx) => {
       let kind: 'dir' | 'file' | null = null;
-      let name: string | undefined;
+      const names: string[] = [];
       let deepest = Infinity;
       const operands: string[] = [];
       for (let i = 0; i < args.length; i++) {
@@ -1292,8 +1292,9 @@ export const commands: Command[] = [
         }
         else if (args[i] === '-name' || args[i] === '-iname') {
           const option = args[i];
-          name = args[++i];
+          const name = args[++i];
           if (!name) return <><Warn>find: {option}: say which name to look for.</Warn> <Cmd>find . -name "*.py"</Cmd></>;
+          names.push(name);
         }
         else if (args[i] === '-maxdepth') {
           const levels = args[++i] ?? '';
@@ -1309,20 +1310,24 @@ export const commands: Command[] = [
       const exists = (path: string) => resolvePath(ctx.state.cwd, path) !== null;
       // As in a real shell, what comes before the options is where to look. Here a word on its own is a name:
       // `find mood` searches for it, while `find notes -type f`, `find .` and `find ~/notes` look in that folder.
+      // More words narrow the name down: `find healing hive` wants both of them in it, as two -name options do.
       let folder = operands[0] ?? '.';
-      if (name === undefined && operands.length) {
+      if (names.length) {
+        const extra = refuseExtra('find', args, operands);
+        if (extra) return extra;
+      } else if (operands.length) {
         const only = operands.length === 1;
         const isFolder = exists(folder) && (!only || (args[0] === folder && args.length > 1) || /^[.~]|\//.test(folder));
-        if (!only || !isFolder) name = operands[operands.length - 1];
+        names.push(...(isFolder ? operands.slice(1) : operands));
         if (!isFolder) folder = '.';
       }
       const start = resolvePath(ctx.state.cwd, folder);
       const from = start && getNode(start);
       if (!start || !from) return <Warn>find: {folder}: No such file or directory</Warn>;
 
-      const query = name ?? '';
+      const query = names.join(' ');
       const below = from.type === 'dir' ? walk(start) : [{ node: from, segments: start }];
-      const matches = below.filter(entry => nameMatches(entry.node.name, query)
+      const matches = below.filter(entry => names.every(name => nameMatches(entry.node.name, name))
         && (!kind || entry.node.type === kind) && entry.segments.length - start.length <= deepest);
       if (!matches.length) return <Dim>{query ? `find: no paths matched “${query}”.` : 'find: nothing there to list.'}</Dim>;
       // Each path starts with the folder as it was typed, so it can be read from here

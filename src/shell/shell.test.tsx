@@ -466,6 +466,18 @@ describe('commands', () => {
     expect(ctx.state.history).toEqual([]);
   });
 
+  it('uses every word find is given: one folder, then what the name has to hold', async () => {
+    const { run } = shell();
+    expect(await run('find mood ai')).toBe('./projects/moodforecast-ai\n');
+    expect(await run('find . -name "*mood*" -name "*.py"')).toBe(await run('find . -name "*mood*.py"'));
+    expect(await run('find projects healing hive')).toBe('projects/healing-hive\n');
+    for (const [line, asked] of [['find nowhere README.md', 'nowhere README.md'], ['find notes projects README', 'projects README']]) {
+      expect(await run(line), line).toBe(`find: no paths matched “${asked}”.`);
+    }
+    expect(await run('find "*.md" notes')).toMatch(/^(\S*notes\S*\.md\n)+$/);
+    expect(await run('find notes projects -name "*.md"')).toMatch(/^find: one at a time here\. start with find notes -name /);
+  });
+
   it('says it reads one file or folder at a time, rather than leave the second out', async () => {
     const { ctx, run } = shell();
     for (const [line, first] of [
