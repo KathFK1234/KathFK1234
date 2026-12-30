@@ -87,7 +87,7 @@ flowchart TD
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-29</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-30</sub>
 <!-- stack:end -->
 
 <br>
@@ -111,9 +111,9 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#c58505", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#ec4647"}}}%%
 pie title Share of code across my repositories
-    "Python · 46.9%" : 2703.6
-    "TypeScript · 26.4%" : 1519.9
-    "JavaScript · 16.6%" : 958.8
+    "Python · 47.0%" : 2710.4
+    "TypeScript · 26.4%" : 1523.3
+    "JavaScript · 16.7%" : 961.9
     "CSS · 6.2%" : 359.9
     "HTML · 2.5%" : 143.7
     "C · 1.1%" : 62.7
@@ -208,10 +208,10 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 | Project | Last change | What changed |
 | --- | --- | --- |
-| Kazi Hakika | 2026-12-29 | Get the chat on /ask to its first answer sooner |
-| Healing Hive | 2026-12-28 | Update vite to 8.4.5 |
-| MoodForecast AI | 2026-12-28 | Update Starlette to 1.11.2 |
-| Murengeti Lab System | 2026-12-28 | Upgrade: vite 8.4.4 -&gt; 8.4.5 |
+| Healing Hive | 2026-12-30 | Update lucide-react to 1.96.0 |
+| MoodForecast AI | 2026-12-30 | Update Pygments to 2.21.1 |
+| Murengeti Lab System | 2026-12-30 | Upgrade: pygments 2.21.0 -&gt; 2.21.1 |
+| Kazi Hakika | 2026-12-30 | Confirm a role only with the warnings the moderator saw |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->

@@ -7,9 +7,37 @@
       "url": "https://github.com/KathFK1234/Healing-Hive",
       "team": false,
       "started": "2026-10-06",
-      "updated": "2026-12-28",
-      "commits": 385,
+      "updated": "2026-12-30",
+      "commits": 392,
       "recent": [
+        {
+          "date": "2026-12-30",
+          "subject": "Update lucide-react to 1.96.0"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Update @vitejs/plugin-react to 6.4.0"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Update globals to 17.15.1"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Update minimatch to 11.0.22"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Update @anthropic-ai/sdk to 1.25.0"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Update nodemailer to 11.1.0"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Update hono to 4.13.28"
+        },
         {
           "date": "2026-12-28",
           "subject": "Update vite to 8.4.5"
@@ -29,34 +57,6 @@
         {
           "date": "2026-12-28",
           "subject": "Update mongodb-memory-server to 12.1.0"
-        },
-        {
-          "date": "2026-12-28",
-          "subject": "Update @modelcontextprotocol/sdk to 1.32.3"
-        },
-        {
-          "date": "2026-12-28",
-          "subject": "Update the Railway SDK to 3.26.0"
-        },
-        {
-          "date": "2026-12-28",
-          "subject": "Update @tanstack/react-query to 5.108.9"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Remove a leftover mongodb entry from the lock file"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Don't let an institution blank its name when editing its profile"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Refuse to confirm a session with someone who has deleted their account"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Keep nothing of a companion chat when the account is deleted meanwhile"
         }
       ]
     },
@@ -67,9 +67,17 @@
       "url": "https://github.com/KathFK1234/moodforecast_ai",
       "team": false,
       "started": "2026-06-05",
-      "updated": "2026-12-28",
-      "commits": 421,
+      "updated": "2026-12-30",
+      "commits": 423,
       "recent": [
+        {
+          "date": "2026-12-30",
+          "subject": "Update Pygments to 2.21.1"
+        },
+        {
+          "date": "2026-12-28",
+          "subject": "Update FastAPI to 0.168.4"
+        },
         {
           "date": "2026-12-28",
           "subject": "Update Starlette to 1.11.2"
@@ -109,14 +117,6 @@
         {
           "date": "2026-12-24",
           "subject": "Keep tips within the activity advice's wind and heat limits"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Keep Nominatim requests a second apart after a stall"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Correct two small mistakes in the docs"
         }
       ]
     },
@@ -127,9 +127,21 @@
       "url": null,
       "team": false,
       "started": "2026-09-20",
-      "updated": "2026-12-28",
-      "commits": 541,
+      "updated": "2026-12-30",
+      "commits": 544,
       "recent": [
+        {
+          "date": "2026-12-30",
+          "subject": "Upgrade: pygments 2.21.0 -> 2.21.1"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Upgrade: @vitejs/plugin-react 6.3.1 -> 6.4.0"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Upgrade: fastapi 0.168.1 -> 0.168.4"
+        },
         {
           "date": "2026-12-28",
           "subject": "Upgrade: vite 8.4.4 -> 8.4.5"
@@ -165,18 +177,6 @@
         {
           "date": "2026-12-24",
           "subject": "Upgrade: python-multipart 0.0.34 -> 0.0.36"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Upgrade: puppeteer-core 26.2.0 -> 26.3.0"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Upgrade: opentelemetry-api 1.46.1 -> 1.46.2"
-        },
-        {
-          "date": "2026-12-24",
-          "subject": "Lessons, projects: of equal requests sent at the same moment only one is saved (the group or project row is locked while the rule is checked)"
         }
       ]
     },
@@ -187,9 +187,41 @@
       "url": "https://github.com/KathFK1234/Kazi-Hakika",
       "team": false,
       "started": "2026-11-20",
-      "updated": "2026-12-29",
-      "commits": 480,
+      "updated": "2026-12-30",
+      "commits": 488,
       "recent": [
+        {
+          "date": "2026-12-30",
+          "subject": "Confirm a role only with the warnings the moderator saw"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Say so when a date on the tracker's form is only half typed"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Refuse a future applied date on the site too"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Block the tools before the page opens in the test of /ask without them"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Refuse a link with a space in it"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Take only a date written as one"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Upgrade mcp and mcp-types to 2.4.1"
+        },
+        {
+          "date": "2026-12-30",
+          "subject": "Upgrade pygments to 2.21.1"
+        },
         {
           "date": "2026-12-29",
           "subject": "Get the chat on /ask to its first answer sooner"
@@ -205,38 +237,6 @@
         {
           "date": "2026-12-29",
           "subject": "Take the applied date and the link in the connector's tools"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Show a role a moderator confirmed as Verified"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Let a moderator confirm a role the checks didn't pass"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Know more hiring platforms, and which company their links name"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Check the ad's text when a moderator edits a role"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Say when an edit form starts again"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Let people report the company behind a role"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Note a missing location and applications by email"
-        },
-        {
-          "date": "2026-12-29",
-          "subject": "Show the roles as soon as a filter is chosen"
         }
       ]
     },
