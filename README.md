@@ -111,10 +111,10 @@ HTML · Python · CSS · JavaScript · TypeScript · C · Ruby
 ```mermaid
 %%{init: {"themeVariables": {"pieSectionTextSize": "0px", "pieOpacity": "1", "pieStrokeColor": "#ffffff", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pie1": "#257de0", "pie2": "#e76624", "pie3": "#00a888", "pie4": "#c58505", "pie5": "#e24d8b", "pie6": "#008a17", "pie7": "#ec4647"}}}%%
 pie title Share of code across my repositories
-    "Python · 47.0%" : 2710.4
-    "TypeScript · 26.4%" : 1523.3
-    "JavaScript · 16.7%" : 961.9
-    "CSS · 6.2%" : 359.9
+    "Python · 46.9%" : 2714.9
+    "TypeScript · 26.5%" : 1532.6
+    "JavaScript · 16.6%" : 961.9
+    "CSS · 6.2%" : 360.1
     "HTML · 2.5%" : 143.7
     "C · 1.1%" : 62.7
     "Ruby · 0.2%" : 10.1
@@ -211,7 +211,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 | Healing Hive | 2026-12-30 | Update lucide-react to 1.96.0 |
 | MoodForecast AI | 2026-12-30 | Update Pygments to 2.21.1 |
 | Murengeti Lab System | 2026-12-30 | Upgrade: pygments 2.21.0 -&gt; 2.21.1 |
-| Kazi Hakika | 2026-12-30 | Confirm a role only with the warnings the moderator saw |
+| Kazi Hakika | 2026-12-30 | Say in the evaluation report that results now give the day posted |
 
 <sub>Read from each project's repository several times a day.</sub>
 <!-- projects:end -->
