@@ -1572,6 +1572,7 @@ describe('updates', () => {
 });
 
 describe('open source', () => {
+  const readmeSection = () => readFileSync('README.md', 'utf8').match(/\*\*Open source\*\*([\s\S]*?)<br>/)?.[1] ?? '';
   const stories = () => walk(['open-source']).map(({ node, segments }) => ({ path: segments.join('/'), text: node.type === 'file' ? node.content : '' }));
 
   it('lists every contribution with its pull request and a story that can be read from any folder', async () => {
@@ -1582,6 +1583,9 @@ describe('open source', () => {
     for (const { project, pull, site, story, what } of CONTRIBUTIONS) {
       expect(text).toContain(project);
       expect(text).toContain(what);
+      expect(text).toContain('[merged]');
+      // Read on its own, as in a screen reader's list of links, it says which pull request of which project
+      expect(text).toContain(`pull request #${pull.split('/').pop()}, ${project}`);
       expect(list).toContain(`href="${pull}"`);
       expect(list).toContain(`href="${site}"`);
       expect(text).toContain(`cat ~/${story}`);
@@ -1592,7 +1596,7 @@ describe('open source', () => {
   it('says the same in the terminal, its stories and the README, with nothing left out of any', () => {
     const pulls = (text: string) => [...new Set(text.match(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g) ?? [])].sort();
     const listed = CONTRIBUTIONS.map(({ pull }) => pull).sort();
-    const section = readFileSync('README.md', 'utf8').match(/\*\*Open source\*\*([\s\S]*?)<br>/)?.[1] ?? '';
+    const section = readmeSection();
     expect(pulls(stories().map(({ text }) => text).join('\n'))).toEqual(listed);
     expect(pulls(section)).toEqual(listed);
     expect([...new Set(CONTRIBUTIONS.map(({ story }) => story))].sort()).toEqual(stories().map(({ path }) => path).sort());
@@ -1607,7 +1611,7 @@ describe('open source', () => {
 
   it('claims no faster score, and no role in the projects it helped', async () => {
     const { run } = shell();
-    const all = [await run('opensource'), ...stories().map(({ text }) => text)].join('\n');
+    const all = [await run('opensource'), readmeSection(), ...stories().map(({ text }) => text)].join('\n');
     expect(all).toMatch(/performance score stayed about where it was/);
     expect(all).not.toMatch(/\bLFX\b|Linux Foundation|Layer5|mentee|mentorship|maintainer|faster/i);
   });
@@ -1624,7 +1628,7 @@ describe('open source', () => {
         for (const line of [word, `open ${word}`]) expect(await run(line), line).toContain(`cat ~/${story}`);
       }
     }
-    expect(await run('kan')).not.toContain('open-source');
+    for (const word of ['kan', 'site']) expect(await run(word), word).not.toContain('open-source');
     // Opening something else is not taken for it
     expect(await run('open source code')).toMatch(/no link or file called/);
     expect(await run('open open-source')).toMatch(/is a directory/);
