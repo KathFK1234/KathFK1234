@@ -4,17 +4,17 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 2780044,
+      "bytes": 2780481,
       "repos": 14
     },
     {
       "name": "TypeScript",
-      "bytes": 1569397,
+      "bytes": 1578383,
       "repos": 5
     },
     {
       "name": "JavaScript",
-      "bytes": 984944,
+      "bytes": 985006,
       "repos": 10
     },
     {
