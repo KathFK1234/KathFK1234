@@ -220,7 +220,7 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 **Open source**
 
-- **[Kanvas website](https://www.kanvas.new)**, the Hugo site of a Meshery extension: removed the Font Awesome rules for icons no template names, taking that CSS from 106 KB to 16 KB (23 KB to 3 KB gzipped). The 37 icons it does name look the same. [Merged in December 2026](https://github.com/meshery-extensions/kanvas-site/pull/292).
+- **[Kanvas website](https://www.kanvas.new)**, the Hugo site of a Meshery extension: removed the Font Awesome rules for icons no template names, taking that CSS from 106 KB to 16 KB (23 KB to 3 KB gzipped). The 37 icons it does name look the same. I am contributing to LFX, a Linux Foundation platform: this pull request is my contribution of 31 December 2026. [Merged in December 2026](https://github.com/meshery-extensions/kanvas-site/pull/292).
 
 <br>
 

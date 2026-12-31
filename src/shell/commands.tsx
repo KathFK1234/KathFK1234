@@ -475,13 +475,15 @@ const CERTIFICATIONS = [
 /* Pull requests merged in repositories that are not mine, newest first. To add one: a line here, its story in
    content/home/open-source/ (one file for each repository) and a line under "Open source" in README.md. A test
    keeps the three together. Only what was measured, and no role or title that nobody gave me. */
-export const CONTRIBUTIONS: { when: string; project: string; site: string; pull: string; what: string; story: string }[] = [
+export const CONTRIBUTIONS: { when: string; project: string; site: string; pull: string; what: string; why?: string; story: string }[] = [
   {
     when: 'Dec 2026',
     project: 'Kanvas website',
     site: 'https://www.kanvas.new',
     pull: 'https://github.com/meshery-extensions/kanvas-site/pull/292',
     what: 'The Hugo site of Kanvas, a Meshery extension. Removed the Font Awesome rules for icons no template names, so that CSS went from 106 KB to 16 KB (23 KB to 3 KB gzipped). The 37 icons it does name look the same, compared pixel by pixel.',
+    // Contributing is all it says, no role or status. Said here and in README.md only, so change both together.
+    why: 'I am contributing to LFX, a Linux Foundation platform: this pull request is my contribution of 31 December 2026.',
     story: 'open-source/kanvas-site.md',
   },
 ];
@@ -677,13 +679,14 @@ export const commands: Command[] = [
         <Dim>$ git log --author=katheu   # in repositories that are not mine</Dim>{'\n\n'}
         <Rows
           stack
-          rows={CONTRIBUTIONS.map(({ when, project, site, pull, what, story }) => [
+          rows={CONTRIBUTIONS.map(({ when, project, site, pull, what, why, story }) => [
             <Dim>{when}</Dim>,
             <>
               <Accent>{project}</Accent> <Dim>[merged]</Dim>
               {'\n'}
               {what}
               {'\n'}
+              {why ? `${why}\n` : null}
               <Link href={pull} of={project}>pull request #{pull.split('/').pop()}</Link> ·{' '}
               <Link href={site} of={project}>site</Link> · <Cmd>{`cat ~/${story}`}</Cmd>
             </>,

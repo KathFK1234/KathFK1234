@@ -1634,9 +1634,14 @@ describe('open source', () => {
 
   it('claims no faster score, and no role in the projects it helped', async () => {
     const { run } = shell();
-    const all = [await run('opensource'), readmeSection(), ...stories().map(({ text }) => text)].join('\n');
+    const plain = (text: string) => text.replace(/’/g, "'");
+    const [list, section] = [plain(await run('opensource')), plain(readmeSection())];
+    // Contributing is all there is to say of LFX, once in each place, so it is easy to change
+    const contributing = 'I am contributing to LFX, a Linux Foundation platform: this pull request is my contribution of 31 December 2026.';
+    for (const text of [list, section]) expect(text.split(contributing)).toHaveLength(2);
+    const all = [list, section, ...stories().map(({ text }) => text)].join('\n').replaceAll(contributing, '');
     expect(all).toMatch(/performance score stayed about where it was/);
-    expect(all).not.toMatch(/\bLFX\b|Linux Foundation|Layer5|mentee|mentorship|maintainer|faster/i);
+    expect(all).not.toMatch(/\bLFX\b|Linux Foundation|Layer5|mentee|mentorship|maintainer|accepted|selected|appl(y|ied|ication)|intern\b|faster/i);
   });
 
   it('is found by every name for it, and from the commands beside it', async () => {
