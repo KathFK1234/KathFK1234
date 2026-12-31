@@ -1599,9 +1599,10 @@ describe('open source', () => {
     // The sizes are rounded from the exact figures in the story
     const [before, after, zippedBefore, zippedAfter] = [106320, 16447, 22863, 3093].map(bytes => Math.round(bytes / 1000));
     const sizes = `from ${before} KB to ${after} KB (${zippedBefore} KB to ${zippedAfter} KB gzipped)`;
-    expect(CONTRIBUTIONS.find(({ story }) => story.includes('kanvas'))?.what).toContain(sizes);
+    const kanvas = CONTRIBUTIONS.find(({ story }) => story === 'open-source/kanvas-site.md')!;
+    expect(kanvas.what).toContain(sizes);
     expect(section).toContain(sizes);
-    expect(stories()[0].text).toMatch(/106,320 to 16,447 bytes \(22,863 to 3,093 gzipped\)/);
+    expect(stories().find(({ path }) => path === kanvas.story)?.text).toMatch(/106,320 to 16,447 bytes \(22,863 to 3,093 gzipped\)/);
   });
 
   it('claims no faster score, and no role in the projects it helped', async () => {
@@ -1618,7 +1619,10 @@ describe('open source', () => {
     // The project's own name leads to its story, as a project of mine does to its notes
     for (const { story } of CONTRIBUTIONS) {
       const name = story.split('/').pop()!.replace('.md', '');
-      for (const line of [name, name.split('-')[0], `open ${name}`]) expect(await run(line), line).toContain(`cat ~/${story}`);
+      // Under four letters a word names no project, as with my own
+      for (const word of [name, name.split('-')[0]].filter(word => word.replace(/-/g, '').length >= 4)) {
+        for (const line of [word, `open ${word}`]) expect(await run(line), line).toContain(`cat ~/${story}`);
+      }
     }
     expect(await run('kan')).not.toContain('open-source');
     // Opening something else is not taken for it
