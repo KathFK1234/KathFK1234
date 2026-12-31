@@ -567,7 +567,7 @@ export const commands: Command[] = [
         flow quality.{'\n\n'}
         The question is never only “can this work technically?” It is also “why would someone keep using it, trust it,
         and understand it?”{'\n\n'}
-        <Dim>more in</Dim> <Cmd>ls research</Cmd>
+        <Dim>more in</Dim> <Cmd>ls ~/research</Cmd>
       </>
     ),
   },
@@ -641,7 +641,7 @@ export const commands: Command[] = [
         MindConnect, built with a team (<Link href={LINKS.mindconnect} of="MindConnect">v1</Link>); in October 2026 I kept building it
         on my own as v2: an API tested on every push and a twenty-six-page web app, for clients, professionals,
         institutions, and admins.{' '}
-        {sourceOf('healing-hive')} · <Cmd>cat projects/healing-hive/what-changed.md</Cmd>
+        {sourceOf('healing-hive')} · <Cmd>cat ~/projects/healing-hive/what-changed.md</Cmd>
         {'\n\n'}
         <Accent>Kazi Hakika</Accent> — a free job-application tracker, a public “Is this job real?” checker and a
         shared board of checked roles, built first for tech job seekers in Kenya (kazi hakika is Kiswahili for
@@ -651,15 +651,15 @@ export const commands: Command[] = [
         permissions they tick; and a context pack works in any chatbot. Each person’s applications stay private, enforced by the database as well as the code;
         it never applies for anyone or promises a job, and every cost has a hard cap. In early development. <Link href={LINKS.kazihakika} of="Kazi Hakika">live</Link> ·{' '}
         {sourceOf('kazi-hakika')} ·{' '}
-        <Cmd>cat projects/kazi-hakika/README.md</Cmd>
+        <Cmd>cat ~/projects/kazi-hakika/README.md</Cmd>
         {'\n\n'}
         <Accent>Chema</Accent>: a RAG backend for food-system intelligence, built at Chakula (now Nawiri) in 2026 with
         Ben and Emmanuel. A Llama model served through Groq answers from retrieval over agricultural datasets, so
         it stays grounded in real data; when prompt instructions alone couldn’t stop it adding confidence scores,
         the rule was enforced on its output instead. Around it: SARIMAX price forecasting, ETL, role-based access
-        and rate limiting, shipped in Docker on Railway. <Dim>(source is private)</Dim> · <Cmd>cat projects/chema-backend/README.md</Cmd>
+        and rate limiting, shipped in Docker on Railway. <Dim>(source is private)</Dim> · <Cmd>cat ~/projects/chema-backend/README.md</Cmd>
         {'\n\n'}
-        <Dim>go deeper:</Dim> <Cmd>cd projects</Cmd> <Dim>then</Dim> <Cmd>ls</Cmd> <Dim>or</Dim> <Cmd>tree projects</Cmd>
+        <Dim>go deeper:</Dim> <Cmd>cd ~/projects</Cmd> <Dim>then</Dim> <Cmd>ls</Cmd> <Dim>or</Dim> <Cmd>tree ~/projects</Cmd>
         {'\n'}
         <Dim>what changed lately:</Dim> <Cmd>updates</Cmd>
         {'\n'}
@@ -2041,19 +2041,20 @@ export const commands: Command[] = [
 ];
 
 /* Shown by `man`, each one clickable. A test runs every line, so they stay true. */
+/* Files and folders are written from ~, so an example works from whatever folder it is clicked in. */
 export const EXAMPLES: Record<string, string[]> = {
-  ls: ['ls -l', 'ls -a', 'ls projects'],
-  cd: ['cd projects', 'cd projects/moodforecast-ai', 'cd ..', 'cd -'],
-  cat: ['cat README.md', 'cat -n contact.txt', 'cat projects/moodforecast-ai/README.md'],
-  head: ['head README.md', 'head -n 3 contact.txt'],
-  tail: ['tail contact.txt', 'tail -n 2 README.md'],
-  wc: ['wc README.md'],
-  grep: ['grep psychology', 'grep friction notes'],
-  find: ['find mood', 'find . -name "*.py"', 'find notes -type f', 'find . -maxdepth 1'],
-  tree: ['tree projects', 'tree -L 1'],
+  ls: ['ls -l', 'ls -a', 'ls ~/projects'],
+  cd: ['cd ~/projects', 'cd ~/projects/moodforecast-ai', 'cd ..', 'cd -'],
+  cat: ['cat ~/README.md', 'cat -n ~/contact.txt', 'cat ~/projects/moodforecast-ai/README.md'],
+  head: ['head ~/README.md', 'head -n 3 ~/contact.txt'],
+  tail: ['tail ~/contact.txt', 'tail -n 2 ~/README.md'],
+  wc: ['wc ~/README.md'],
+  grep: ['grep psychology', 'grep friction ~/notes'],
+  find: ['find mood', 'find . -name "*.py"', 'find ~/notes -type f', 'find . -maxdepth 1'],
+  tree: ['tree ~/projects', 'tree -L 1'],
   open: ['open github', 'open linkedin', 'open moodforecast'],
   man: ['man mood', 'man grep', 'man man'],
-  opensource: ['opensource', 'cat open-source/kanvas-site.md', 'ls open-source'],
+  opensource: ['opensource', 'cat ~/open-source/kanvas-site.md', 'ls ~/open-source'],
   updates: ['updates', 'updates healing-hive', 'updates moodforecast-ai'],
   date: ['date', 'date -u'],
   history: ['history', 'history 5', 'history -c'],

@@ -275,10 +275,13 @@ describe('commands', () => {
       const manual = await run(`man ${name}`);
       for (const example of examples) {
         expect(manual, name).toContain(example.replace(/"/g, '&quot;'));
-        // Each from home, as a visitor clicking it would usually be.
-        const fresh = shell();
-        if (example === 'cd -' || example === 'cd ..') await fresh.run('cd projects');
-        expect(await fresh.warnings(example), example).not.toMatch(broken);
+        // From home, and from a folder with none of the same files in it
+        for (const folder of ['~', '~/notes/build-journal']) {
+          const fresh = shell();
+          await fresh.run(`cd ${folder}`);
+          if (example === 'cd -' || example === 'cd ..') await fresh.run('cd ~/projects');
+          expect(await fresh.warnings(example), `${example} in ${folder}`).not.toMatch(broken);
+        }
       }
     }
     vi.unstubAllGlobals();
@@ -1516,7 +1519,7 @@ describe('updates', () => {
     expect(output).toContain(`and admins. ${note('healing-hive')} ·`);
     expect(output).toContain(`private workspace. ${note('murengeti-lab')}\n`);
     expect(output).toContain(
-      `In early development. live, Kazi Hakika (opens in a new tab) · ${note('kazi-hakika')} · cat projects/kazi-hakika/README.md`,
+      `In early development. live, Kazi Hakika (opens in a new tab) · ${note('kazi-hakika')} · cat ~/projects/kazi-hakika/README.md`,
     );
   });
 
@@ -1568,6 +1571,26 @@ describe('updates', () => {
     expect(html).toContain('href="https://github.com/x/kazi-hakika"');
     vi.doUnmock('../data/projects.json');
     vi.resetModules();
+  });
+});
+
+describe('suggestions', () => {
+  it('lead to files and folders that are there, whatever folder they are clicked in', async () => {
+    const { run, markup } = shell();
+    await run('cd ~/notes/build-journal');
+    let tried = 0;
+    for (const { name } of commands) {
+      if (name === 'mood') continue; // its suggestions are places
+      const { markup: fresh, run: enter } = shell();
+      await enter('cd ~/notes/build-journal');
+      for (const [, text] of (await fresh(name)).matchAll(/<button[^>]*class="cmd"[^>]*>([^<]*)<\/button>/g)) {
+        if (!/^(cat|ls|cd|tree|head|tail|wc|grep|find) /.test(text)) continue;
+        tried++;
+        expect(await markup(text), `${name}: ${text}`).not.toMatch(/No such file|Not a directory/);
+        await run('cd ~/notes/build-journal');
+      }
+    }
+    expect(tried).toBeGreaterThan(8);
   });
 });
 
