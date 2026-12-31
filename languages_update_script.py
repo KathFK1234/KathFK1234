@@ -103,6 +103,7 @@ KNOWN_PACKAGES = {
     # AI
     "openai": ("OpenAI API", "AI", None),
     "anthropic": ("Claude API", "AI", None),
+    "@anthropic-ai/sdk": ("Claude API", "AI", None),
     "groq": ("Groq", "AI", None),
     "langchain": ("LangChain", "AI", None),
     "transformers": ("Hugging Face Transformers", "AI", None),

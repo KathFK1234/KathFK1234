@@ -552,6 +552,13 @@ class Tools(unittest.TestCase):
         for path in ["railway.toml", "backend/railway.json", ".railway/railway.ts", ".railway/railway.py"]:
             self.assertIn("Railway", languages.detect_tools([path], {}), path)
 
+    def test_the_claude_api_is_found_from_its_python_and_its_javascript_package(self):
+        for path, text in [
+            ("requirements.txt", "anthropic==1.0.0\n"),
+            ("server/package.json", '{"dependencies": {"@anthropic-ai/sdk": "1.25.0"}}'),
+        ]:
+            self.assertEqual(languages.detect_tools([path], {path: text}), {"Claude API": ("AI", None)}, path)
+
     def test_a_file_merely_named_like_railway_is_not_railway(self):
         for path in ["src/railway.ts", ".railway/other.ts", "notrailway.toml"]:
             self.assertNotIn("Railway", languages.detect_tools([path], {}), path)
