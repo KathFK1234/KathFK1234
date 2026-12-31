@@ -17,7 +17,7 @@ import puppeteer from 'puppeteer-core';
 const url = process.argv[2];
 if (!url) throw new Error('Usage: node e2e/check.mjs <url>');
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const commands = ['help', 'about', 'experience', 'education', 'volunteer', 'writing', 'resume', 'whois', 'ls -l', 'tree projects', 'projects', 'skills', 'stack', 'updates', 'cat README.md', 'cat projects/kazi-hakika/README.md', 'cat projects/healing-hive/README.md', 'cat projects/moodforecast-ai/README.md', 'cat projects/murengeti-lab/README.md', 'grep psychology', 'man mood', 'history', 'cat privacy.txt', 'nosuchcommand', 'mood nairobi', 'mood nairobi vs tokyo', 'mood week nairobi'];
+const commands = ['help', 'about', 'experience', 'education', 'volunteer', 'writing', 'opensource', 'cat open-source/kanvas-site.md', 'resume', 'whois', 'ls -l', 'tree projects', 'projects', 'skills', 'stack', 'updates', 'cat README.md', 'cat projects/kazi-hakika/README.md', 'cat projects/healing-hive/README.md', 'cat projects/moodforecast-ai/README.md', 'cat projects/murengeti-lab/README.md', 'grep psychology', 'man mood', 'history', 'cat privacy.txt', 'nosuchcommand', 'mood nairobi', 'mood nairobi vs tokyo', 'mood week nairobi'];
 
 // MoodForecast AI stands in here with fixed answers, so the check needs no network and tests what the page does with them.
 const place = (location, score, temp) => ({
@@ -257,7 +257,7 @@ if ((await lines()) !== linesBefore + 1) problems.push('keyboard: Enter did not 
 await ime.detach();
 
 // Lists with the longest names keep every character on a phone, at the text's own size and at twice it (WCAG 1.4.4)
-for (const command of ['ls notes/build-journal', 'ls -l notes/build-journal', 'ls -l projects', 'help', 'updates', 'stack', 'mood nairobi vs tokyo']) {
+for (const command of ['ls notes/build-journal', 'ls -l notes/build-journal', 'ls -l projects', 'help', 'opensource', 'updates', 'stack', 'mood nairobi vs tokyo']) {
   await run('clear');
   await run(command);
   for (const width of [320, 390]) {

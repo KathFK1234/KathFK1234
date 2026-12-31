@@ -472,6 +472,20 @@ const CERTIFICATIONS = [
   'Next Generation Tech Booster Scholarship, Udacity and Bertelsmann (Feb 2024)',
 ];
 
+/* Pull requests merged in repositories that are not mine, newest first. To add one: a line here, its story in
+   content/home/open-source/ (one file for each repository) and a line under "Open source" in README.md. A test
+   keeps the three together. Only what was measured, and no role or title that nobody gave me. */
+export const CONTRIBUTIONS: { when: string; project: string; site: string; pull: string; what: string; story: string }[] = [
+  {
+    when: 'Dec 2026',
+    project: 'Kanvas website',
+    site: 'https://www.kanvas.new',
+    pull: 'https://github.com/meshery-extensions/kanvas-site/pull/292',
+    what: 'The Hugo site of Kanvas, a Meshery extension. Removed the Font Awesome rules for icons no template names, so that CSS went from 106 KB to 16 KB (23 KB to 3 KB gzipped). The 37 icons it does name look the same, compared pixel by pixel.',
+    story: 'open-source/kanvas-site.md',
+  },
+];
+
 /* ---------- command registry ---------- */
 
 const GROUP_TITLES: Record<Group, string> = {
@@ -648,6 +662,35 @@ export const commands: Command[] = [
         <Dim>go deeper:</Dim> <Cmd>cd projects</Cmd> <Dim>then</Dim> <Cmd>ls</Cmd> <Dim>or</Dim> <Cmd>tree projects</Cmd>
         {'\n'}
         <Dim>what changed lately:</Dim> <Cmd>updates</Cmd>
+        {'\n'}
+        <Dim>in other people’s repositories:</Dim> <Cmd>opensource</Cmd>
+      </>
+    ),
+  },
+  {
+    name: 'opensource',
+    summary: 'changes I have made to other people’s projects',
+    group: 'profile',
+    aliases: ['open-source', 'contributions', 'oss'],
+    run: () => (
+      <>
+        <Dim>$ git log --author=katheu   # in repositories that are not mine</Dim>{'\n\n'}
+        <Rows
+          stack
+          rows={CONTRIBUTIONS.map(({ when, project, site, pull, what, story }) => [
+            <Dim>{when}</Dim>,
+            <>
+              <Accent>{project}</Accent> <Dim>[merged]</Dim>
+              {'\n'}
+              {what}
+              {'\n'}
+              <Link href={pull} of={project}>pull request #{pull.split('/').pop()}</Link> ·{' '}
+              <Link href={site} of={project}>site</Link> · <Cmd>{`cat ~/${story}`}</Cmd>
+            </>,
+          ])}
+        />
+        {'\n'}
+        <Dim>my own projects:</Dim> <Cmd>projects</Cmd>
       </>
     ),
   },
@@ -930,8 +973,8 @@ export const commands: Command[] = [
         {'\n  '}
         <Link href={LINKS.github}>github</Link>
         {'\n\n'}
-        <Dim>the long version:</Dim> <Cmd>experience</Cmd> <Cmd>education</Cmd> <Cmd>volunteer</Cmd>{' '}
-        <Cmd>writing</Cmd>
+        <Dim>the long version:</Dim> <Cmd>experience</Cmd> <Cmd>education</Cmd> <Cmd>opensource</Cmd>{' '}
+        <Cmd>volunteer</Cmd> <Cmd>writing</Cmd>
       </>
     ),
   },
@@ -1425,6 +1468,8 @@ export const commands: Command[] = [
     completes: Object.keys(LINKS),
     run: (args, ctx) => {
       const asked = (args[0] ?? '').toLowerCase();
+      // The two words are the subject, not a request to open something called source
+      if (args.length === 1 && asked === 'source') return findCommand('opensource')!.run([], ctx, '');
       // `kazi-hakika` and `kazi hakika` are the link kazihakika
       const target = linkNamed(asked) ?? linkNamed(args.join('')) ?? asked;
       // `open github now` is plain enough; a later word that could be opened as well is not left out unsaid
@@ -1454,9 +1499,9 @@ export const commands: Command[] = [
       return (
         <>
           <Warn>{args[0] ? `open: no link or file called “${args[0]}”` : 'open: say what to open'}</Warn>{'\n'}
-          {args[0] && projectNamed(args[0]) ? (
+          {args[0] && notesOn(args[0]) ? (
             <>
-              <Dim>the project's notes:</Dim> <Cmd>{lookInto(`~/projects/${projectNamed(args[0])}`)}</Cmd>
+              <Dim>the project's notes:</Dim> <Cmd>{notesOn(args[0])!}</Cmd>
               {'\n'}
             </>
           ) : null}
@@ -2008,6 +2053,7 @@ export const EXAMPLES: Record<string, string[]> = {
   tree: ['tree projects', 'tree -L 1'],
   open: ['open github', 'open linkedin', 'open moodforecast'],
   man: ['man mood', 'man grep', 'man man'],
+  opensource: ['opensource', 'cat open-source/kanvas-site.md', 'ls open-source'],
   updates: ['updates', 'updates healing-hive', 'updates moodforecast-ai'],
   date: ['date', 'date -u'],
   history: ['history', 'history 5', 'history -c'],
@@ -2164,12 +2210,22 @@ function lookInto(path: string): string {
   return segments ? `cat ${path}/README.md` : `ls ${path}`;
 }
 
+/** What to read about the project a word names: one of mine, or one I have contributed to (`kanvas`). */
+function notesOn(word: string): string | undefined {
+  const project = projectNamed(word);
+  if (project) return lookInto(`~/projects/${project}`);
+  const wanted = squeezed(word);
+  const contribution = CONTRIBUTIONS.find(({ story }) => squeezed(story.split('/').pop()!).startsWith(wanted));
+  return contribution && wanted.length >= 4 ? `cat ~/${contribution.story}` : undefined;
+}
+
 /** What answers a word that is not a command but names a link, a project or a reason to be here. */
 function commandsFor(word: string): string[] {
   if (HIRING_WORDS.has(word.toLowerCase())) return ['hire-me', 'experience'];
   const project = projectNamed(word);
   const link = linkNamed(word) ?? (project && Object.keys(LINKS).find(name => squeezed(project).startsWith(name)));
-  return [...(project ? [lookInto(`~/projects/${project}`)] : []), ...(link ? [`open ${link}`] : [])];
+  const notes = notesOn(word);
+  return [...(notes ? [notes] : []), ...(link ? [`open ${link}`] : [])];
 }
 
 function unknownCommand(name: string): ReactNode {
@@ -2215,7 +2271,7 @@ function unknownCommand(name: string): ReactNode {
 /* What a shared ?cmd= link may run: commands that only read, so a link cannot put its own words on the page
    with echo, change a visitor's theme or history, or open a window. */
 const DEEP_LINK_COMMANDS = new Set([
-  'about', 'psychology', 'thinking', 'projects', 'updates', 'skills', 'stack', 'experience', 'education', 'volunteer',
+  'about', 'psychology', 'thinking', 'projects', 'opensource', 'updates', 'skills', 'stack', 'experience', 'education', 'volunteer',
   'writing', 'resume', 'contact', 'hire-me', 'whois', 'ls', 'cat', 'head', 'tail', 'wc', 'grep', 'find', 'tree', 'help', 'man',
   'mood',
 ]);

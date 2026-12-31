@@ -1,9 +1,10 @@
 import { Fragment, type ReactNode } from 'react';
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import projectData from '../data/projects.json';
 import { DEFAULT_PREFS, loadHistory, loadPrefs, saveHistory } from '../prefs';
-import { canDeepLink, commandNames, commands, createShellState, EXAMPLES, execute, tokenize, type Ctx } from './commands';
+import { canDeepLink, commandNames, commands, CONTRIBUTIONS, createShellState, EXAMPLES, execute, tokenize, type Ctx } from './commands';
 import { commonPrefix, complete, ghostFor, menuStatus } from './complete';
 import { safetyReplyFor, type Helpline } from './crisis';
 import { readEndpoints } from './mood';
@@ -1567,6 +1568,68 @@ describe('updates', () => {
     expect(html).toContain('href="https://github.com/x/kazi-hakika"');
     vi.doUnmock('../data/projects.json');
     vi.resetModules();
+  });
+});
+
+describe('open source', () => {
+  const stories = () => walk(['open-source']).map(({ node, segments }) => ({ path: segments.join('/'), text: node.type === 'file' ? node.content : '' }));
+
+  it('lists every contribution with its pull request and a story that can be read from any folder', async () => {
+    const { run, markup } = shell();
+    const list = await markup('opensource');
+    const text = await run('opensource');
+    await run('cd notes');
+    for (const { project, pull, site, story, what } of CONTRIBUTIONS) {
+      expect(text).toContain(project);
+      expect(text).toContain(what);
+      expect(list).toContain(`href="${pull}"`);
+      expect(list).toContain(`href="${site}"`);
+      expect(text).toContain(`cat ~/${story}`);
+      expect(await run(`cat ~/${story}`), story).toContain(pull);
+    }
+  });
+
+  it('says the same in the terminal, its stories and the README, with nothing left out of any', () => {
+    const pulls = (text: string) => [...new Set(text.match(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g) ?? [])].sort();
+    const listed = CONTRIBUTIONS.map(({ pull }) => pull).sort();
+    const section = readFileSync('README.md', 'utf8').match(/\*\*Open source\*\*([\s\S]*?)<br>/)?.[1] ?? '';
+    expect(pulls(stories().map(({ text }) => text).join('\n'))).toEqual(listed);
+    expect(pulls(section)).toEqual(listed);
+    expect([...new Set(CONTRIBUTIONS.map(({ story }) => story))].sort()).toEqual(stories().map(({ path }) => path).sort());
+    // The sizes are rounded from the exact figures in the story
+    const [before, after, zippedBefore, zippedAfter] = [106320, 16447, 22863, 3093].map(bytes => Math.round(bytes / 1000));
+    const sizes = `from ${before} KB to ${after} KB (${zippedBefore} KB to ${zippedAfter} KB gzipped)`;
+    expect(CONTRIBUTIONS.find(({ story }) => story.includes('kanvas'))?.what).toContain(sizes);
+    expect(section).toContain(sizes);
+    expect(stories()[0].text).toMatch(/106,320 to 16,447 bytes \(22,863 to 3,093 gzipped\)/);
+  });
+
+  it('claims no faster score, and no role in the projects it helped', async () => {
+    const { run } = shell();
+    const all = [await run('opensource'), ...stories().map(({ text }) => text)].join('\n');
+    expect(all).toMatch(/performance score stayed about where it was/);
+    expect(all).not.toMatch(/\bLFX\b|Linux Foundation|Layer5|mentee|mentorship|maintainer|faster/i);
+  });
+
+  it('is found by every name for it, and from the commands beside it', async () => {
+    const { run } = shell();
+    const list = await run('opensource');
+    for (const line of ['open-source', 'contributions', 'oss', 'open source', 'OpenSource']) expect(await run(line), line).toBe(list);
+    // The project's own name leads to its story, as a project of mine does to its notes
+    for (const { story } of CONTRIBUTIONS) {
+      const name = story.split('/').pop()!.replace('.md', '');
+      for (const line of [name, name.split('-')[0], `open ${name}`]) expect(await run(line), line).toContain(`cat ~/${story}`);
+    }
+    expect(await run('kan')).not.toContain('open-source');
+    // Opening something else is not taken for it
+    expect(await run('open source code')).toMatch(/no link or file called/);
+    expect(await run('open open-source')).toMatch(/is a directory/);
+    for (const line of ['projects', 'resume', 'help']) expect(await run(line), line).toMatch(/opensource/);
+    expect(await run('cat ~/README.md')).toMatch(/open-source\//);
+    expect(complete('opens', []).lines).toEqual(['opensource ']);
+    expect(complete('open', []).labels).toEqual(['opensource', 'open']);
+    expect(complete('cat open', []).lines).toEqual(['cat open-source/']);
+    expect(canDeepLink('opensource')).toBe(true);
   });
 });
 

@@ -218,6 +218,12 @@ A free job-application tracker for tech job seekers in Kenya, with a public "Is 
 
 <br>
 
+**Open source**
+
+- **[Kanvas website](https://www.kanvas.new)**, the Hugo site of a Meshery extension: removed the Font Awesome rules for icons no template names, taking that CSS from 106 KB to 16 KB (23 KB to 3 KB gzipped). The 37 icons it does name look the same. [Merged in December 2026](https://github.com/meshery-extensions/kanvas-site/pull/292).
+
+<br>
+
 **Research and community**
 
 - **Personality and friendship selection research** — worked in a five-person team, coordinated survey collection from 150+ respondents, and led the analysis.
@@ -284,6 +290,7 @@ Beyond code, I write poetry: two poems published in 2024 (type `writing` in the 
 | `man mood` · `man grep` | a manual for every command, with examples you can click |
 | `theme` · `font` · `crt` | change how the terminal looks |
 | `stack` | languages and tools measured across my repositories |
+| `opensource` | changes I have made to other people's projects |
 | `updates` · `updates healing-hive` | the latest work on each project, read from its repository |
 | `fortune` · `neofetch` · `coffee` · `sudo hire-me` | for the curious |
 
@@ -353,6 +360,8 @@ python3 projects_sync_script.py --mark-reviewed      # every project at its newe
 A named commit older than the project's current mark is refused, and then nothing is marked, so a stale list cannot make `--check` report revised work as new.
 
 To add a project, add a line to `PROJECTS` in the script and a folder for it under `content/home/projects/`.
+
+To add an open source contribution, add an entry to `CONTRIBUTIONS` in [src/shell/commands.tsx](src/shell/commands.tsx), its story under [content/home/open-source/](content/home/open-source/) (one file for each repository), and a line under *Open source* in this README. A test checks that the three agree.
 
 To try MoodForecast AI changes that are not merged or deployed yet, run its backend locally and point both halves at it:
 

@@ -6,8 +6,9 @@ Most of it is Python, FastAPI and PostgreSQL, with LLMs where they earn their pl
 
 ## Where to look
 
-  projects/   things I have built or am building
-  notes/      how I think while building
-  research/   the psychology underneath the engineering
+  projects/      things I have built or am building
+  open-source/   changes I have made to other people's projects
+  notes/         how I think while building
+  research/      the psychology underneath the engineering
 
 Try `tree`, `cat projects/chema-backend/README.md`, or `grep friction`.
