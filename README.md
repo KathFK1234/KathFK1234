@@ -84,10 +84,11 @@ flowchart TD
 | **Backend** | FastAPI · SQLAlchemy · Pydantic · Django · Express · SQLModel |
 | **Frontend** | React · Vite · Tailwind CSS |
 | **Data & databases** | PostgreSQL · MongoDB |
+| **AI** | Claude API |
 | **Testing** | pytest · Vitest · Playwright |
 | **Infrastructure** | GitHub Actions · Railway · Docker · Docker Compose · Vercel |
 
-<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-30</sub>
+<sub>Detected automatically from 32 repositories (public and private) · last changed 2026-12-31</sub>
 <!-- stack:end -->
 
 <br>
